@@ -97,6 +97,22 @@ export default function AdminAuthorPage() {
             {f.hint && <span className="mt-1 block text-xs text-slate-500">{f.hint}</span>}
           </label>
         ))}
+        <label className="flex items-start gap-2.5 rounded-md border border-slate-200 px-3 py-2.5">
+          <input
+            type="checkbox"
+            checked={values.author_public === "yes"}
+            onChange={(e) => setValues({ ...values, author_public: e.target.checked ? "yes" : "" })}
+            className="mt-0.5"
+          />
+          <span className="text-sm text-slate-700">
+            Make the author page public
+            <span className="block text-xs text-slate-500">
+              Only tick this when the real name is written and you want guides to link to
+              /author and the page added to the sitemap. Unticked, guides show the editorial
+              team name with no author link.
+            </span>
+          </span>
+        </label>
         <button
           type="submit"
           disabled={saving}

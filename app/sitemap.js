@@ -1,4 +1,5 @@
-import { getPublishedPages, getTranslations, getLanguages } from "@/lib/data";
+import { getPublishedPages, getTranslations, getLanguages, getPageBySlug } from "@/lib/data";
+import { authorFromPage, displayAuthor } from "@/lib/author";
 import { pageUrl, hreflangEntries } from "@/lib/languages";
 import { siteUrl } from "@/lib/site-url";
 
@@ -56,6 +57,14 @@ async function cmsEntries(base) {
       alternates: { languages: langs },
     });
   }
+  // Author page joins the sitemap only after a real name is
+  // written in the panel AND its public switch is on.
+  try {
+    const author = displayAuthor(authorFromPage(await getPageBySlug("author")));
+    if (author.isPublic && !seen.has(`${root}/author`)) {
+      entries.push({ url: `${root}/author`, lastModified: new Date() });
+    }
+  } catch {}
   return entries;
 }
 
@@ -73,5 +82,13 @@ export default async function sitemap() {
     seen.add(url.replace(/\/+$/, ""));
     entries.push({ url, lastModified: new Date() });
   }
+  // Author page joins the sitemap only after a real name is
+  // written in the panel AND its public switch is on.
+  try {
+    const author = displayAuthor(authorFromPage(await getPageBySlug("author")));
+    if (author.isPublic && !seen.has(`${root}/author`)) {
+      entries.push({ url: `${root}/author`, lastModified: new Date() });
+    }
+  } catch {}
   return entries;
 }

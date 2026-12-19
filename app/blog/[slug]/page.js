@@ -5,6 +5,12 @@ import { BLOGS } from "@/lib/blogs";
 import { siteUrl } from "@/lib/site-url";
 import { ArrowRightIcon } from "@/components/Icons";
 import BlogCtaBanner from "@/components/BlogCtaBanner";
+import { AuthorByline, AuthorBox } from "@/components/AuthorBits";
+import { getPageBySlug } from "@/lib/data";
+import { authorFromPage, displayAuthor } from "@/lib/author";
+
+// Author name comes from Admin Panel > Author at request time.
+export const dynamic = "force-dynamic";
 
 // Blog CTA banner copy (20 Dec 2026 spec, exact wording). Same banner
 // at all three placements in a guide; only heading, line, button text
@@ -98,10 +104,11 @@ function formatDate(iso) {
   });
 }
 
-export default function BlogPostPage({ params }) {
+export default async function BlogPostPage({ params }) {
   const post = BLOGS.find((p) => p.slug === params.slug);
   if (!post) notFound();
   const related = BLOGS.filter((p) => p.slug !== post.slug);
+  const author = displayAuthor(authorFromPage(await getPageBySlug("author").catch(() => null)));
   // Free launch: every letter and tool is free for a limited period,
   // behind the email gate. No price and no locked wording.
   const CTA = {
@@ -133,7 +140,7 @@ export default function BlogPostPage({ params }) {
       "@type": "Article",
       headline: post.title,
       description: post.metaDescription || post.excerpt,
-      author: { "@type": "Organization", name: "WaitSupport editorial team" },
+      author: author.realName ? { "@type": "Person", name: author.name } : { "@type": "Organization", name: "WaitSupport editorial team" },
       publisher: { "@type": "Organization", name: "WaitSupport" },
       datePublished: post.date,
       dateModified: post.updated || post.date,
@@ -176,24 +183,7 @@ export default function BlogPostPage({ params }) {
             <h1 className="mt-3 text-[32px] font-bold leading-[1.15] tracking-tight text-[#0C2D4D] sm:text-[40px]">
               {post.title}
             </h1>
-            <p className="mt-4 flex items-center gap-2.5 text-sm text-slate-500">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0C2D4D] text-xs font-bold tracking-wide text-white ring-2 ring-[#0E9488]/30"
-              >
-                WS
-              </span>
-              <span>
-                By the{" "}
-                <Link
-                  href="/about-us#how-we-write-and-review-our-guides"
-                  className="font-semibold text-[#0b7a70] underline decoration-[#0E9488]/40 underline-offset-2 hover:decoration-[#0E9488]"
-                >
-                  WaitSupport editorial team
-                </Link>{" "}
-                · Last reviewed 20 December 2026
-              </span>
-            </p>
+            <AuthorByline author={author} />
             <p className="ws-lead mt-4">{post.excerpt}</p>
             {/* Guide body with the CTA banner at its three marked
                 placements: after the short answer, after the
@@ -219,6 +209,7 @@ export default function BlogPostPage({ params }) {
               letter strengthens a request by making it clear, specific, and
               written down.
             </p>
+            <AuthorBox author={author} />
           </article>
 
           <div className="ws-card mt-6 p-6 text-center sm:p-8">

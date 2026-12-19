@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { BLOGS } from "@/lib/blogs";
 import { ArrowRightIcon, MailIcon } from "@/components/Icons";
+import { AuthorChip } from "@/components/AuthorBits";
+import { getPageBySlug } from "@/lib/data";
+import { authorFromPage, displayAuthor } from "@/lib/author";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Guides — WaitSupport",
@@ -16,10 +21,11 @@ function formatDate(iso) {
   });
 }
 
-export default function BlogListPage() {
+export default async function BlogListPage() {
   // Approved Design v1: the first guide is the large featured panel at
   // the top of the Guides page; the remaining guides sit in the card
   // grid below it (featured guide is not duplicated in the grid).
+  const author = displayAuthor(authorFromPage(await getPageBySlug("author").catch(() => null)));
   const featured =
     BLOGS.find((post) => post.slug === "sen-support-without-diagnosis") ||
     BLOGS[0];
@@ -41,8 +47,11 @@ export default function BlogListPage() {
       </span>
       <span className="ws-h3 mt-2">{post.title}</span>
       <span className="ws-muted mt-2">{post.excerpt}</span>
-      <span className="mt-auto flex items-center justify-between gap-3 pt-5">
-        <span className="text-sm text-slate-500">{formatDate(post.date)}</span>
+      <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+        <span className="flex min-w-0 flex-col gap-1.5">
+          <AuthorChip author={author} />
+          <span className="text-sm text-slate-500">{formatDate(post.date)}</span>
+        </span>
         <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70]">
           Read this guide
           <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -75,6 +84,10 @@ export default function BlogListPage() {
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-200">
               {featured.excerpt}
             </p>
+            <span className="mt-5 flex items-center gap-2 text-sm text-slate-200">
+              <span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold tracking-wide text-[#0C2D4D]">{author.initials}</span>
+              <span className="font-medium">{author.name}</span>
+            </span>
             <Link
               href={`/blog/${featured.slug}`}
               className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-bold text-[#0C2D4D] transition-colors duration-150 hover:bg-[#D9F2EE]"

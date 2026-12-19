@@ -13,6 +13,7 @@ const FIELDS = [
   "author_bio_1",
   "author_bio_2",
   "author_bio_3",
+  "author_public",
 ];
 
 async function requireAdmin() {

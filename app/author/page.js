@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BLOGS } from "../../lib/blogs";
 import { getPageBySlug } from "../../lib/data";
-import { authorFromPage } from "../../lib/author";
+import { authorFromPage, displayAuthor } from "../../lib/author";
 
 // Author profile placeholder. NOT public yet: noindex, not in the
 // sitemap, and nothing on the site links here. Name, optional role,
@@ -10,11 +10,17 @@ import { authorFromPage } from "../../lib/author";
 // byline keeps pointing to About until the name is final.
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "[Author name] — WaitSupport",
-  description: "",
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
-};
+export async function generateMetadata() {
+  const author = displayAuthor(authorFromPage(await getPageBySlug("author").catch(() => null)));
+  return {
+    title: author.realName ? `${author.name} — WaitSupport` : "[Author name] — WaitSupport",
+    description: "",
+    // noindex until the panel public switch is on with a real name.
+    ...(author.isPublic
+      ? {}
+      : { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } }),
+  };
+}
 
 export default async function AuthorPage() {
   const page = await getPageBySlug("author").catch(() => null);
