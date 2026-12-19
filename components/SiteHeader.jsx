@@ -76,9 +76,9 @@ export default function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`ws-nav-pill whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] transition-colors duration-150 hover:bg-[#0C2D4D] hover:text-white focus-visible:bg-[#0C2D4D] focus-visible:text-white ${
+                className={`ws-nav-pill whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] transition-colors duration-150 hover:bg-[#E6F4F1] hover:text-[#0C2D4D] focus-visible:bg-[#E6F4F1] focus-visible:text-[#0C2D4D] ${
                   active
-                    ? "bg-[#0C2D4D] font-bold text-white"
+                    ? "bg-[#0C2D4D] font-bold text-white hover:bg-[#0C2D4D] hover:text-white focus-visible:bg-[#0C2D4D] focus-visible:text-white"
                     : "font-medium text-slate-600"
                 }`}
               >
@@ -129,9 +129,9 @@ export default function SiteHeader() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`ws-nav-pill rounded-full px-4 py-2.5 text-[15px] transition-colors duration-150 hover:bg-[#0C2D4D] hover:text-white focus-visible:bg-[#0C2D4D] focus-visible:text-white ${
+                  className={`ws-nav-pill rounded-full px-4 py-2.5 text-[15px] transition-colors duration-150 hover:bg-[#E6F4F1] hover:text-[#0C2D4D] focus-visible:bg-[#E6F4F1] focus-visible:text-[#0C2D4D] ${
                     active
-                      ? "bg-[#0C2D4D] font-bold text-white"
+                      ? "bg-[#0C2D4D] font-bold text-white hover:bg-[#0C2D4D] hover:text-white focus-visible:bg-[#0C2D4D] focus-visible:text-white"
                       : "font-medium text-slate-700"
                   }`}
                 >
