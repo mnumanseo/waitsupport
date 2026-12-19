@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Terms and Conditions — WaitSupport",
   description:
-    "Terms for using WaitSupport: the free School SENCO letter, the Support Pack, template use, and what our letters can and cannot do.",
+    "Terms for using WaitSupport: letters and tools free for a limited launch period, the Support Pack, template use, and what our letters can and cannot do.",
 };
 
 export default function TermsPage() {
@@ -19,36 +19,38 @@ export default function TermsPage() {
           plain English on purpose.
         </p>
 
-        <h2>The free letter</h2>
+        <h2>Free for a limited launch period</h2>
         <p>
-          The first School SENCO letter is free, in exchange for an email address. Email
-          delivery is not connected yet, so today your address is not sent to us or stored by
-          us, and no emails are sent — download or copy your letter before you close the tab.
-          When email delivery goes live, we will use that address to send you the letter and a
-          few short follow-up emails, each with an unsubscribe link. See our{" "}
-          <Link href="/privacy-policy">Privacy Policy</Link> for how your email address is handled.
+          Every letter and tool on WaitSupport is free for a limited launch period, behind a
+          short email and consent step. There is no card and no charge during the launch
+          period. Email delivery is not connected yet, so your address is not sent to us or
+          stored by us, and no emails are sent — it only unlocks the tool in your browser.
+          Download or copy your letter before you close the tab. See our{" "}
+          <Link href="/privacy-policy">Privacy Policy</Link> for how your information is handled.
         </p>
 
         <h2>The Support Pack</h2>
         <p>
-          The Support Pack is a one-time payment; the price is shown on the Support Pack page.
-          It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP
-          Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation
-          Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist,
-          the Developmental Timeline and the Documents Checklist. The School SENCO letter is
-          free and is not part of the paid pack.
+          The Support Pack is free for a limited launch period and will become paid later;
+          the normal price is shown on the Support Pack page. It includes nine pieces: the
+          Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the
+          Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the
+          School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline
+          and the Documents Checklist. The School SENCO letter is free for everyone and is
+          not counted in the nine pieces.
         </p>
         <p>
-          Checkout is not live yet, so no payment is taken today. When checkout goes live,
-          payment will be taken at checkout, and how long pack access lasts will be shown
-          before you pay. The pack is for your own personal use.
+          Free access is for the launch period only, and the launch period is limited and
+          will end. Letters and tools you download or copy while it lasts are yours to keep.
+          If the pack becomes paid later, the price and terms will be shown on the Support
+          Pack page before you decide whether to buy. The pack is for your own personal use.
         </p>
 
-        <h2>Refunds</h2>
+        <h2>Payments and refunds</h2>
         <p>
-          Our refund policy will be confirmed when checkout launches. Until then, no payments are
-          taken, so there is nothing to refund. When checkout is live, the refund terms will be
-          shown on the checkout page before you pay.
+          No payment is taken during the free launch period, so there is nothing to refund.
+          If the Support Pack becomes paid later, the price and the terms that apply to a
+          purchase will be shown before you decide whether to buy.
         </p>
 
         <h2>What our letters are — and are not</h2>
@@ -95,7 +97,7 @@ export default function TermsPage() {
 
         <h2>Changes to these terms</h2>
         <p>
-          We may update these terms, for example when checkout launches. If we do, we will update
+          We may update these terms, for example when the launch period ends and the Support Pack becomes paid. If we do, we will update
           this page and change the date at the top.
         </p>
       </article>

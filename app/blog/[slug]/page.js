@@ -1,8 +1,82 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOGS } from "@/lib/blogs";
 import { siteUrl } from "@/lib/site-url";
 import { ArrowRightIcon } from "@/components/Icons";
+import BlogCtaBanner from "@/components/BlogCtaBanner";
+
+// Blog CTA banner copy (20 Dec 2026 spec, exact wording). Same banner
+// at all three placements in a guide; only heading, line, button text
+// and destination change per guide. No price in the banner: every
+// letter and tool is free during the launch period, behind the email
+// gate. The follow-up banner copy from the spec is not used yet
+// because there is no separate follow-up guide; the school-says-no
+// guide uses the SENCO banner, as the spec groups it with the SEN
+// guide.
+const BANNERS = {
+  "sen-support-without-diagnosis": {
+    heading: "Turn this into a letter to your child's school",
+    line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter.",
+    buttonText: "Build my free SENCO letter",
+    href: "/letter-generator?letter=school",
+  },
+  "what-to-do-if-school-says-no": {
+    heading: "Turn this into a letter to your child's school",
+    line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter.",
+    buttonText: "Build my free SENCO letter",
+    href: "/letter-generator?letter=school",
+  },
+  "how-to-request-ehcp-assessment": {
+    heading: "Write your EHCP assessment request",
+    line: "Answer a few questions about your child's needs and build your section 36 request letter online.",
+    buttonText: "Build my EHCP request letter",
+    href: "/letter-generator?letter=ehcp",
+  },
+  "workplace-reasonable-adjustments": {
+    heading: "Ask for adjustments at work, in writing",
+    line: "Tick the difficulties that apply, choose the adjustments that would help, and download your letter.",
+    buttonText: "Build my workplace letter",
+    href: "/letter-generator?letter=workplace",
+  },
+  "access-to-work-adhd-autism-without-diagnosis": {
+    heading: "Build your Access to Work wording online",
+    line: "Tick the barriers that apply at work and turn them into clear wording for your application.",
+    buttonText: "Build my Access to Work wording",
+    href: "/access-to-work-builder",
+  },
+  "how-to-keep-an-evidence-diary": {
+    heading: "Start your evidence diary",
+    line: "Record what happened, what it affected and what helped — then use it in your letters and meetings.",
+    buttonText: "Open the Evidence Pack Builder",
+    href: "/evidence-pack-builder",
+  },
+};
+
+const CTA_MARKER = "<!--ws-cta-banner-->";
+
+// Split a guide body into the segments between banner placements.
+// Guides mark the three placements in lib/blogs.js (after the short
+// answer, after the example/template section, before Sources). The
+// fallback keeps the same three placements for a future guide that
+// has no markers yet, so tables, sidebar and schema are untouched.
+function splitGuideBody(bodyHtml) {
+  if (bodyHtml.includes(CTA_MARKER)) return bodyHtml.split(CTA_MARKER);
+  let html = bodyHtml.replace("</div>", `</div>${CTA_MARKER}`);
+  const exampleAt = html.search(/<h2>[^<]*[Ee]xample[^<]*<\/h2>/);
+  if (exampleAt !== -1) {
+    const nextSection = html.indexOf("<h2>", exampleAt + 10);
+    if (nextSection !== -1) {
+      html =
+        html.slice(0, nextSection) + CTA_MARKER + html.slice(nextSection);
+    }
+  }
+  html = html.replace(
+    "<h2>Sources</h2>",
+    `${CTA_MARKER}<h2>Sources</h2>`
+  );
+  return html.split(CTA_MARKER);
+}
 
 export function generateStaticParams() {
   return BLOGS.map((post) => ({ slug: post.slug }));
@@ -12,8 +86,8 @@ export async function generateMetadata({ params }) {
   const post = BLOGS.find((p) => p.slug === params.slug);
   if (!post) return { title: "Not found — WaitSupport" };
   return {
-    title: `${post.title} — WaitSupport`,
-    description: post.excerpt,
+    title: post.seoTitle || `${post.title} — WaitSupport`,
+    description: post.metaDescription || post.excerpt,
   };
 }
 
@@ -29,31 +103,37 @@ export default function BlogPostPage({ params }) {
   const post = BLOGS.find((p) => p.slug === params.slug);
   if (!post) notFound();
   const related = BLOGS.filter((p) => p.slug !== post.slug);
+  // Free launch: every letter and tool is free for a limited period,
+  // behind the email gate. No price and no locked wording.
   const CTA = {
-    "sen-support-without-diagnosis": { text: "Your first School SENCO letter is free, in exchange for an email address.", href: "/letter-generator?letter=school", label: "Create my free SENCO letter" },
-    "how-to-request-ehcp-assessment": { text: "The EHCP request letter is in the Support Pack. Start with the free School SENCO letter first if you have not sent one yet.", href: "/letter-generator?letter=ehcp", label: "Preview the EHCP request letter" },
-    "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=workplace", label: "Preview the Workplace letter" },
-    "what-to-do-if-school-says-no": { text: "The Follow-up / Escalation letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=followup", label: "Preview the Follow-up letter" },
-    "how-to-keep-an-evidence-diary": { text: "The Evidence Diary is in the Support Pack. You can preview the Evidence Pack Builder now.", href: "/evidence-pack-builder", label: "Preview the Evidence Pack Builder" },
+    "sen-support-without-diagnosis": { text: "The School SENCO letter is free during the launch period, in exchange for an email address. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school", label: "Build my free SENCO letter" },
+    "how-to-request-ehcp-assessment": { text: "The EHCP request letter is free during the launch period, in exchange for an email address. Answer a few questions about your child's needs and build your section 36 request letter online.", href: "/letter-generator?letter=ehcp", label: "Build my EHCP request letter" },
+    "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments letter is free during the launch period, in exchange for an email address. Tick the difficulties that apply and download your letter.", href: "/letter-generator?letter=workplace", label: "Build my workplace letter" },
+    "what-to-do-if-school-says-no": { text: "The Follow-up / Escalation letter is free during the launch period, in exchange for an email address. Build a polite follow-up letter that restates your request and asks for a response.", href: "/letter-generator?letter=followup", label: "Build my follow-up letter" },
+    "how-to-keep-an-evidence-diary": { text: "The Evidence Pack Builder is free during the launch period. Record what happened, what it affected and what helped, then use it in your letters and meetings.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
+    "access-to-work-adhd-autism-without-diagnosis": { text: "The Access to Work wording builder is free during the launch period, in exchange for an email address. Tick the barriers that apply at work and turn them into clear wording for your application.", href: "/access-to-work-builder", label: "Build my Access to Work wording" },
   };
   const cta = CTA[post.slug] || CTA["sen-support-without-diagnosis"];
   // Sidebar card follows the guide's audience: the workplace guide
   // points to the workplace letter, never the school SENCO letter.
   const SIDEBAR = {
-    "sen-support-without-diagnosis": { heading: "Start with the free letter", text: "Ask the school for SEN support based on need while assessment is still pending.", href: "/letter-generator?letter=school", label: "Create free SENCO letter" },
-    "how-to-request-ehcp-assessment": { heading: "Request an assessment", text: "The EHCP request letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=ehcp", label: "Preview the EHCP letter" },
-    "workplace-reasonable-adjustments": { heading: "Ask for adjustments", text: "The Workplace Reasonable Adjustments letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=workplace", label: "Preview the Workplace letter" },
-    "what-to-do-if-school-says-no": { heading: "Follow up in writing", text: "The Follow-up / Escalation letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=followup", label: "Preview the Follow-up letter" },
-    "how-to-keep-an-evidence-diary": { heading: "Start your diary", text: "Build dated notes of what happened, what it affected and what helped.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
+    "sen-support-without-diagnosis": { heading: "Start with the free letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free during the launch period.", href: "/letter-generator?letter=school", label: "Build my free SENCO letter" },
+    "how-to-request-ehcp-assessment": { heading: "Request an assessment", text: "Build your section 36 EHCP request letter online. Free during the launch period.", href: "/letter-generator?letter=ehcp", label: "Build my EHCP letter" },
+    "workplace-reasonable-adjustments": { heading: "Ask for adjustments", text: "Build your Workplace Reasonable Adjustments letter online. Free during the launch period.", href: "/letter-generator?letter=workplace", label: "Build my workplace letter" },
+    "what-to-do-if-school-says-no": { heading: "Follow up in writing", text: "Build a polite follow-up letter that restates your request. Free during the launch period.", href: "/letter-generator?letter=followup", label: "Build my follow-up letter" },
+    "how-to-keep-an-evidence-diary": { heading: "Start your diary", text: "Build dated notes of what happened, what it affected and what helped. Free during the launch period.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
+    "access-to-work-adhd-autism-without-diagnosis": { heading: "Build your wording", text: "Tick the barriers that apply at work and turn them into clear Access to Work wording. Free during the launch period.", href: "/access-to-work-builder", label: "Build my Access to Work wording" },
   };
   const sidebar = SIDEBAR[post.slug] || SIDEBAR["sen-support-without-diagnosis"];
+  const banner = BANNERS[post.slug] || BANNERS["sen-support-without-diagnosis"];
+  const bodySegments = splitGuideBody(post.bodyHtml);
   const base = siteUrl();
   const schema = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: post.title,
-      description: post.excerpt,
+      description: post.metaDescription || post.excerpt,
       author: { "@type": "Organization", name: "WaitSupport" },
       publisher: { "@type": "Organization", name: "WaitSupport" },
       datePublished: post.date,
@@ -102,10 +182,22 @@ export default function BlogPostPage({ params }) {
               {formatDate(post.updated || post.date)}
             </p>
             <p className="ws-lead mt-4">{post.excerpt}</p>
-            <div
-              className="content-html mt-6"
-              dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
-            />
+            {/* Guide body with the CTA banner at its three marked
+                placements: after the short answer, after the
+                example/template section, and before Sources. */}
+            <div className="mt-6">
+              {bodySegments.map((segment, index) => (
+                <Fragment key={index}>
+                  <div
+                    className="content-html"
+                    dangerouslySetInnerHTML={{ __html: segment }}
+                  />
+                  {index < bodySegments.length - 1 && (
+                    <BlogCtaBanner {...banner} />
+                  )}
+                </Fragment>
+              ))}
+            </div>
             {/* AdSense slot — add your publisher code here after organic proof.
                 AdSense only ever belongs on blog/guide pages like this one,
                 never on the letter generator. No live ad code yet. */}
@@ -142,7 +234,7 @@ export default function BlogPostPage({ params }) {
               </p>
               <Link
                 href={sidebar.href}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0C2D4D] transition-colors duration-150 hover:bg-[#D9F2EE]"
+                className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0C2D4D] transition-colors duration-150 hover:bg-[#D9F2EE]"
               >
                 {sidebar.label}
                 <ArrowRightIcon className="h-4 w-4" />

@@ -5,7 +5,7 @@ import { siteUrl } from "../../lib/site-url";
 export const metadata = {
   title: "FAQs — WaitSupport",
   description:
-    "Frequently asked questions about WaitSupport: do you need a diagnosis, how do the letters help, who decides on support, what is in the Support Pack, and is your data stored?",
+    "Frequently asked questions about WaitSupport: do you need a diagnosis, how do the letters help, who decides on support, what is in the Support Pack, is everything free for a limited launch period, and is your data stored?",
 };
 
 const FAQS = [
@@ -22,16 +22,16 @@ const FAQS = [
     a: "A school, an employer, or a Local Authority makes its own decision. A letter makes your request clear, specific, and written down, so the person deciding can see exactly what is hard, what helps, and when to review it.",
   },
   {
-    q: "Is the first letter really free?",
-    a: "Yes. The first School SENCO letter is free, in exchange for an email address. There is no card, no trial, and no charge. Email delivery is not connected yet, so today your address only unlocks the letter in your browser — download or copy it before you close the tab. When email delivery goes live, we will send you the letter and a few short follow-up emails, each with an unsubscribe link.",
+    q: "Is everything really free?",
+    a: "Yes — free for a limited launch period. Every letter and tool is behind a short email and consent step, with no card and no charge. Email delivery is not connected yet, so your address is not sent to us or stored by us; it only unlocks the tool in your browser. Download or copy your letter before you close the tab. The Support Pack will become paid later.",
   },
   {
     q: "What is in the Support Pack?",
-    a: "The Support Pack is a one-time payment — the price is shown on the Support Pack page. It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents Checklist. The School SENCO letter is free and is not part of the paid pack.",
+    a: "The Support Pack is free for a limited launch period and will become paid later; the normal price is shown on the Support Pack page. It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine pieces.",
   },
   {
     q: "Is my data stored?",
-    a: "No. The letters are made in your browser, on your own device. The details you type into a letter — names, difficulties, school or employer details — are not sent to a server and are not stored by us. Email delivery is not connected yet, so the email address you type for the free letter is not sent to us or stored by us either. See our Privacy Policy for the full detail.",
+    a: "No. The letters are made in your browser, on your own device. The details you type into a letter — names, difficulties, school or employer details — are not sent to a server and are not stored by us. Email delivery is not connected yet, so the email address you type to unlock a letter or tool is not sent to us or stored by us either. See our Privacy Policy for the full detail.",
   },
   {
     q: "Can I edit the letter?",
@@ -55,7 +55,7 @@ const FAQS = [
   },
   {
     q: "Do I need to create an account?",
-    a: "No. There are no accounts on WaitSupport. You use the generator in your browser, download or copy your letter, and that is it. The only thing we ask for is an email address for the free letter — today it only unlocks the letter in your browser, and when email delivery goes live it will be used to send you the letter and a few short follow-up emails.",
+    a: "No. There are no accounts on WaitSupport. You use the tools in your browser, download or copy your letter, and that is it. The only thing we ask for is an email address and your consent to unlock each letter or tool — email delivery is not connected yet, so your address is not sent to us or stored by us and no emails are sent.",
   },
   {
     q: "Do I have to tell my employer I'm waiting for an assessment?",
@@ -100,8 +100,8 @@ export default function FaqsPage() {
             Ready to ask for support?
           </h2>
           <p>
-            Your first School SENCO letter is free — no diagnosis needed, because
-            support is based on need.
+            Every letter and tool is free for a limited launch period — no
+            diagnosis needed, because support is based on need.
           </p>
           <p style={{ marginTop: "1rem" }}>
             <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">

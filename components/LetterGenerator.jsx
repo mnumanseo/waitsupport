@@ -3,6 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LETTER_TYPES, CONDITIONS, buildLetterBlocks, blocksToText } from "../lib/letters";
+import EmailGate, {
+  isValidEmail,
+  gateMessageFor,
+  copyTextToClipboard,
+  downloadPdfText,
+  downloadWordText,
+} from "./EmailGate";
 
 function formatDate(value) {
   if (!value) return "";
@@ -18,17 +25,6 @@ function formatDate(value) {
 
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
-}
-
-function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function Icon({ children, className = "h-5 w-5" }) {
@@ -49,12 +45,6 @@ function Icon({ children, className = "h-5 w-5" }) {
   );
 }
 
-const MailIcon = ({ className }) => (
-  <Icon className={className}>
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="m3 7 9 6 9-6" />
-  </Icon>
-);
 const LockIcon = ({ className }) => (
   <Icon className={className}>
     <rect x="4" y="11" width="16" height="10" rx="2" />
@@ -178,30 +168,20 @@ export default function LetterGenerator({ initialLetter = "school" }) {
   const stepsRef = useRef(null);
   const emailRef = useRef(null);
   const letterScrollRef = useRef(null);
-  const [gateMessage, setGateMessage] = useState("");
   const [gateAttempted, setGateAttempted] = useState(false);
   // Child name/age and adult name are kept separately so a round
   // trip child -> workplace -> child restores them, while the
   // child's name never appears in the adult letter.
   const savedChildRef = useRef({ personName: "", childAge: "" });
   const savedAdultRef = useRef({ personName: "" });
-  const [emailBlurred, setEmailBlurred] = useState(false);
 
   const selectedType = LETTER_TYPES.find((t) => t.id === letterType) || LETTER_TYPES[0];
   const conditionData = CONDITIONS[condition] || CONDITIONS.autism;
-  const isFree = selectedType.free;
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const exportUnlocked = isFree && emailValid && consent;
-  // Specific gate validation, shown on email blur or any export
-  // attempt (including clicking a locked button), and updated live
-  // as the user fixes it — never a silent locked state.
-  const liveGateMessage =
-    isFree && !exportUnlocked && (gateAttempted || emailBlurred)
-      ? !emailValid
-        ? "Please enter a valid email address to unlock Copy, PDF and Word for your free letter."
-        : "Please tick the consent box to unlock Copy, PDF and Word for your free letter."
-      : "";
-  const shownGateMessage = liveGateMessage || gateMessage;
+  // Free-launch period: every letter (SENCO, Workplace, EHCP and
+  // Follow-up) is free. The full preview is always shown, and
+  // Copy / PDF / Word unlock after the email + consent gate.
+  const emailValid = isValidEmail(email);
+  const exportUnlocked = emailValid && consent;
 
   const generated = useMemo(() => {
     try {
@@ -241,13 +221,8 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     });
   }, [generated, edits, letterType]);
 
-  // Paid letters are preview-locked: only the opening and the legal
-  // wording are rendered. The rest of the body is not in the page.
-  const visibleBlocks = isFree
-    ? displayBlocks
-    : displayBlocks.filter((b) =>
-        ["header", "greeting", "subject", "intro", "legal"].includes(b.id)
-      );
+  // Every letter shows its full preview during the free launch.
+  const visibleBlocks = displayBlocks;
 
   const hasEdits =
     editStarted ||
@@ -276,7 +251,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
   // Once unlocked, no stale gate error may remain beside the buttons.
   useEffect(() => {
     if (exportUnlocked) {
-      setGateMessage("");
       setGateAttempted(false);
       setStatus((prev) =>
         prev.startsWith("Please enter a valid email") ||
@@ -316,15 +290,13 @@ export default function LetterGenerator({ initialLetter = "school" }) {
       setDifficulties([]);
       setAdjustments([]);
     }
-    setGateMessage("");
     setGateAttempted(false);
-    setEmailBlurred(false);
     setLetterType(id);
     if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
     if (id === "workplace") setForWho("adult");
     if (id === "school" || id === "ehcp") setForWho("child");
     setEditStarted(false);
-    // Clear any stale status (e.g. a paid-lock message) immediately,
+    // Clear any stale status immediately,
     // and keep the URL in sync with the chosen letter.
     setStatus("");
     // Write ?letter= through the Next router (NOT history.replaceState)
@@ -446,65 +418,30 @@ export default function LetterGenerator({ initialLetter = "school" }) {
       setStatus("The letter could not be built. Please check your choices.");
       return false;
     }
-    if (!isFree) {
-      setStatus(
-        "This letter is in the Support Pack and checkout is not live yet, so it cannot be copied or downloaded from the preview. No purchase has been made."
-      );
-      return false;
-    }
-    if (!emailValid || !consent) {
+    if (!exportUnlocked) {
       setGateAttempted(true);
-      const msg = !emailValid
-        ? "Please enter a valid email address to unlock Copy, PDF and Word for your free letter."
-        : "Please tick the consent box to unlock Copy, PDF and Word for your free letter.";
-      setGateMessage(msg);
-      setStatus(msg);
+      setStatus(gateMessageFor(email, consent));
       if (emailRef.current) emailRef.current.focus();
       return false;
     }
-    setGateMessage("");
     setGateAttempted(false);
     return true;
   }
 
   async function handleCopy() {
     if (!guardExport()) return;
-    const text = editedLetterText();
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus("Letter copied to your clipboard.");
-    } catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        setStatus("Letter copied to your clipboard.");
-      } catch (err) {
-        setStatus("Copy did not work in this browser — please select the letter text and copy it by hand.");
-      }
-      ta.remove();
-    }
+    const ok = await copyTextToClipboard(editedLetterText());
+    setStatus(
+      ok
+        ? "Letter copied to your clipboard."
+        : "Copy did not work in this browser — please select the letter text and copy it by hand."
+    );
   }
 
   async function handleDownloadPdf() {
     if (!guardExport()) return;
     try {
-      const { jsPDF } = await import("jspdf");
-      const doc = new jsPDF();
-      doc.setFontSize(11);
-      const lines = doc.splitTextToSize(editedLetterText(), 170);
-      let y = 20;
-      lines.forEach((line) => {
-        if (y > 280) {
-          doc.addPage();
-          y = 20;
-        }
-        doc.text(line, 15, y);
-        y += 6;
-      });
-      doc.save(letterType + "-letter.pdf");
+      await downloadPdfText(editedLetterText(), letterType + "-letter.pdf");
       setStatus("PDF downloaded.");
     } catch (e) {
       setStatus("The PDF download did not work in this browser. Please use Copy, then paste into a document.");
@@ -513,21 +450,12 @@ export default function LetterGenerator({ initialLetter = "school" }) {
 
   async function handleDownloadWord() {
     if (!guardExport()) return;
-    const text = editedLetterText();
-    try {
-      const { Document, Packer, Paragraph, TextRun } = await import("docx");
-      const paras = text
-        .split("\n")
-        .map((line) => new Paragraph({ children: [new TextRun(line.trim() === "" ? " " : line)] }));
-      const doc = new Document({ sections: [{ children: paras }] });
-      const blob = await Packer.toBlob(doc);
-      downloadBlob(blob, letterType + "-letter.docx");
-      setStatus("Word document downloaded.");
-    } catch (e) {
-      const blob = new Blob(["\ufeff" + text], { type: "application/msword" });
-      downloadBlob(blob, letterType + "-letter.doc");
-      setStatus("Word download fell back to a .doc file — it will open in Word.");
-    }
+    const kind = await downloadWordText(editedLetterText(), letterType + "-letter");
+    setStatus(
+      kind === "docx"
+        ? "Word document downloaded."
+        : "Word download fell back to a .doc file — it will open in Word."
+    );
   }
 
   function renderBlock(block) {
@@ -610,7 +538,9 @@ export default function LetterGenerator({ initialLetter = "school" }) {
       <h2 className="ws-h2">Build your letter</h2>
       <p className="ws-lead">
         Tick what applies, add your details, and edit the letter in the live
-        preview. Your letter is made in your browser — nothing you type is sent
+        preview. Every letter is free for a limited launch period — Copy, PDF
+        and Word unlock after the email and consent gate beside the preview.
+        Your letter is made in your browser — nothing you type is sent
         or stored from this page. Nothing is saved — download or copy your letter before closing this tab.
       </p>
 
@@ -648,18 +578,13 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                     <span className="text-xs font-bold uppercase tracking-wide text-[#0E9488]">
                       {CARD_LABELS[t.id] || t.title}
                     </span>
-                    {t.free ? (
-                      <span className="ws-badge ws-badge-free">FREE</span>
-                    ) : (
-                      <span className="ws-badge ws-badge-pack">SUPPORT PACK</span>
-                    )}
+                    <span className="ws-badge ws-badge-free">FREE</span>
                   </span>
                   <span className="mt-1 block font-bold text-[#0C2D4D]">{t.title}</span>
                   <span className="mt-1 block text-sm text-slate-600">{t.audience}</span>
                   <span className="mt-2 block text-sm font-medium text-slate-700">
-                    {t.free
-                      ? "Free for your email — copy, PDF and Word unlock below."
-                      : "Preview here — the full letter is in the Support Pack. Checkout is not live yet."}
+                    Free for a limited launch period — copy, PDF and Word
+                    unlock with your email beside the preview.
                   </span>
                 </label>
               ))}
@@ -974,11 +899,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                   {generated ? generated.title : selectedType.title}
                 </h3>
               </div>
-              {isFree ? (
-                <span className="ws-badge ws-badge-free">FREE</span>
-              ) : (
-                <span className="ws-badge ws-badge-pack">SUPPORT PACK</span>
-              )}
+              <span className="ws-badge ws-badge-free">FREE</span>
             </div>
 
             <button
@@ -1013,30 +934,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
               <div ref={letterScrollRef} className="mt-4 max-h-[55vh] min-h-[320px] space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-800 shadow-sm">
                 {visibleBlocks.map(renderBlock)}
 
-                {!isFree && (
-                  <div className="rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50 p-5 text-center">
-                    <LockIcon className="mx-auto h-8 w-8 text-amber-600" />
-                    <p className="mt-2 font-bold text-[#0C2D4D]">
-                      The rest of this letter is in the Support Pack
-                    </p>
-                    <p className="mt-1 text-sm text-slate-700">
-                      You have ticked {difficulties.length}{" "}
-                      {difficulties.length === 1 ? "difficulty" : "difficulties"} and{" "}
-                      {adjustments.length}{" "}
-                      {adjustments.length === 1 ? "adjustment" : "adjustments"} — those
-                      paragraphs, the closing and the sign-off are in the full letter.
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-amber-800">
-                      Checkout is not live yet. No purchase has been made, and this
-                      preview cannot be copied or downloaded.
-                    </p>
-                    {letterType === "workplace" && selectedType.note && (
-                      <p className="mt-3 text-left text-sm text-slate-700">
-                        {selectedType.note}
-                      </p>
-                    )}
-                  </div>
-                )}
               </div>
             ) : (
               <p className="mt-4 text-sm text-slate-600">
@@ -1044,63 +941,19 @@ export default function LetterGenerator({ initialLetter = "school" }) {
               </p>
             )}
 
-            {isFree && (
-              <div className="mt-5 rounded-2xl border border-teal-200 bg-teal-50 p-4">
-                <p className="flex items-center gap-2 font-bold text-[#0C2D4D]">
-                  <MailIcon className="h-5 w-5 text-[#0E9488]" />
-                  Get your free letter
-                </p>
-                <p className="mt-1 text-sm text-slate-700">
-                  Enter your email and tick consent to unlock Copy, PDF and Word.
-                  We would send your letter on Day 0, a check-in on Day 3, and a
-                  follow-up help email on Day 7. Unsubscribe anytime.
-                </p>
-                <div className="mt-3">
-                  <label className="ws-label" htmlFor="ws-email">
-                    Email address
-                  </label>
-                  <input
-                    id="ws-email"
-                    ref={emailRef}
-                    type="email"
-                    value={email}
-                    onChange={(e) => { setEmail(e.target.value); setGateMessage(""); }}
-                    onBlur={() => setEmailBlurred(true)}
-                    aria-invalid={shownGateMessage && !emailValid ? true : undefined}
-                    aria-describedby={shownGateMessage ? "ws-gate-message" : undefined}
-                    className="ws-input"
-                    placeholder="Your email address"
-                    autoComplete="email"
-                  />
-                </div>
-                <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm text-slate-800">
-                  <input
-                    type="checkbox"
-                    checked={consent}
-                    onChange={(e) => { setConsent(e.target.checked); setGateMessage(""); if (emailValid) setGateAttempted(true); }}
-                    className="ws-checkbox mt-0.5 shrink-0"
-                  />
-                  <span>
-                    I agree to receive my free letter and the Day 0, Day 3 and Day 7
-                    emails. I can unsubscribe anytime.
-                  </span>
-                </label>
-                {shownGateMessage && !exportUnlocked && (
-                  <p id="ws-gate-message" role="alert" className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
-                    {shownGateMessage}
-                  </p>
-                )}
-                {exportUnlocked && (
-                  <p role="status" className="mt-3 rounded-xl bg-white px-3 py-2 text-sm font-medium text-[#0b7a70]">
-                    Unlocked — Copy, PDF and Word below are ready to use.
-                  </p>
-                )}
-                <p className="mt-3 text-xs text-slate-600">
-                  Email delivery is not connected yet — nothing is sent or stored
-                  from this page; your letter is made in your browser.
-                </p>
-              </div>
-            )}
+            <div className="mt-5">
+              <EmailGate
+                idPrefix="ws"
+                heading="Get your free letter"
+                what="Copy, PDF and Word for this letter"
+                email={email}
+                consent={consent}
+                onEmailChange={setEmail}
+                onConsentChange={setConsent}
+                attempted={gateAttempted}
+                inputRef={emailRef}
+              />
+            </div>
 
             <div className="mt-4 grid grid-cols-3 gap-2.5">
               {[
@@ -1117,11 +970,9 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                     onClick={btn.onClick}
                     aria-disabled={locked}
                     title={
-                      !isFree
-                        ? "In the Support Pack — checkout is not live yet"
-                        : locked
-                          ? "Enter your email and tick consent to unlock"
-                          : undefined
+                      locked
+                        ? "Enter your email and tick consent to unlock"
+                        : undefined
                     }
                     className={
                       "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
@@ -1144,9 +995,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
             </div>
             {!exportUnlocked && (
               <p className="mt-2 text-center text-xs font-medium text-slate-500">
-                {isFree
-                  ? "Locked until you enter your email and tick consent above."
-                  : "Locked — this letter is in the Support Pack and checkout is not live yet."}
+                Locked until you enter your email and tick consent above.
               </p>
             )}
 

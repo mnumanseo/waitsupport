@@ -6,7 +6,7 @@ import { CheckIcon, ScaleIcon } from "../../components/Icons";
 export const metadata = {
   title: "Support Letter Generator — WaitSupport",
   description:
-    "Create a support letter while you wait for an autism or ADHD assessment. The School SENCO letter is free for an email address. Nothing you type is stored.",
+    "Create a support letter while you wait for an autism or ADHD assessment. Every letter is free for a limited launch period for an email address. Nothing you type is stored.",
 };
 
 const VALID_LETTERS = ["school", "workplace", "ehcp", "followup"];
@@ -35,13 +35,13 @@ const LETTER_GUIDE = [
       "I am writing to ask for SEN support for my child. My child is waiting for an autism or ADHD assessment, and needs support now, while we wait.",
     jurisdiction:
       "This guide covers England. SEN law is different in Scotland, Wales and Northern Ireland.",
-    cta: "Start the free School SENCO letter",
+    cta: "Start the School SENCO letter — free for a limited launch period",
   },
   {
     id: "ehcp",
     title: "EHC Needs Assessment Request Letter",
-    badge: "SUPPORT PACK",
-    badgeClass: "ws-badge ws-badge-pack",
+    badge: "FREE",
+    badgeClass: "ws-badge ws-badge-free",
     audience: "For parents",
     description:
       "For parents asking their Local Authority for an EHC needs assessment when school support on its own is not enough. It sets out your child's difficulties, the support that would help, and what the school has already tried, and asks for the decision in writing.",
@@ -49,26 +49,26 @@ const LETTER_GUIDE = [
       "I am writing to request an EHC needs assessment for my child. My child is waiting for an autism or ADHD assessment, and needs more support than the school can give on its own.",
     jurisdiction:
       "This guide covers England. SEN law is different in Scotland, Wales and Northern Ireland.",
-    cta: "Preview the EHCP letter",
+    cta: "Start the EHCP letter — free for a limited launch period",
   },
   {
     id: "workplace",
     title: "Workplace Reasonable Adjustments Letter",
-    badge: "SUPPORT PACK",
-    badgeClass: "ws-badge ws-badge-pack",
+    badge: "FREE",
+    badgeClass: "ws-badge ws-badge-free",
     audience: "For adults",
     description:
       "For adults waiting for an autism or ADHD assessment who need small changes at work to do their job well. It asks your employer for the reasonable adjustments you tick, and for a discussion and a review date.",
     sample:
       "I am writing to ask for reasonable adjustments at work. I am waiting for an autism or ADHD assessment, and some small changes would help me do my job well while I wait.",
     jurisdiction: "Equality Act 2010 — England, Scotland and Wales.",
-    cta: "Preview the workplace letter",
+    cta: "Start the workplace letter — free for a limited launch period",
   },
   {
     id: "followup",
     title: "Follow-up / Escalation Letter",
-    badge: "SUPPORT PACK",
-    badgeClass: "ws-badge ws-badge-pack",
+    badge: "FREE",
+    badgeClass: "ws-badge ws-badge-free",
     audience: "For parents · For adults",
     description:
       "For parents or adults who have already sent a letter and have not had a full reply, or whose request was turned down. It follows up your first letter, asks for the reasons for the decision in writing, and asks what the next step is.",
@@ -76,7 +76,7 @@ const LETTER_GUIDE = [
       "I am writing to follow up on my earlier letter. I have not yet had a full reply, and I would like to know what happens next.",
     jurisdiction:
       "School follow-ups: this guide covers England. SEN law is different in Scotland, Wales and Northern Ireland. Workplace follow-ups: Equality Act 2010 — England, Scotland and Wales.",
-    cta: "Preview the follow-up letter",
+    cta: "Start the follow-up letter — free for a limited launch period",
   },
 ];
 
@@ -117,9 +117,10 @@ export default function LetterGeneratorPage({ searchParams }) {
           <h1 className="ws-h1 mt-3">Create your letter here</h1>
           <p className="ws-lead mt-4">
             Choose a letter, tick what applies, edit your own details, then
-            copy or download it. The School SENCO letter is free for an
-            email address. The other letters are part of the Support Pack — you
-            can preview them here, but checkout is not live yet.
+            copy or download it. Every letter — School SENCO, Workplace,
+            EHCP and Follow-up — is free for a limited launch period.
+            Copy, PDF and Word unlock after you enter your email and tick
+            consent beside the preview.
           </p>
           <ul className="ws-tick-row mt-6">
             {TICKS.map((tick) => (
@@ -211,10 +212,11 @@ export default function LetterGeneratorPage({ searchParams }) {
         </div>
 
         <p className="ws-muted mt-8 max-w-4xl">
-          The School SENCO letter is free for an email address. The EHCP,
-          workplace and follow-up letters are part of the Support Pack — you
-          can preview each one in the generator above, and checkout is not
-          live yet. Nothing you type is stored. Nothing is saved — download or copy your letter before closing this tab.
+          Every letter is free for a limited launch period for an email
+          address and consent — the School SENCO, EHCP, workplace and
+          follow-up letters all unlock Copy, PDF and Word in the generator
+          above. Email delivery is not connected yet, so nothing is sent or
+          stored. Nothing you type is stored. Nothing is saved — download or copy your letter before closing this tab.
         </p>
       </section>
     </main>

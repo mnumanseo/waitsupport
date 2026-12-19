@@ -4,7 +4,7 @@ import { siteUrl } from "../../lib/site-url";
 export const metadata = {
   title: "About Us — WaitSupport",
   description:
-    "WaitSupport helps parents and adults waiting for an NHS autism or ADHD assessment get support based on need, not diagnosis. Support First.",
+    "WaitSupport helps parents and adults waiting for an NHS autism or ADHD assessment get support based on need, not diagnosis. Every letter and tool is free for a limited launch period. Support First.",
 };
 
 export default function AboutUsPage() {
@@ -132,14 +132,17 @@ export default function AboutUsPage() {
 
         <h2>How it works</h2>
         <p>
-          Use the <Link href="/letter-generator?letter=school">Support Letter Generator</Link> to make your first School SENCO
-          letter free, in exchange for an email address. The{" "}
-          <Link href="/pack">Support Pack</Link> adds the Workplace letter, the EHCP
-          Section 36 request, the Access to Work Helper, a Follow-up / Escalation letter, the
-          Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the
-          Developmental Timeline and the Documents Checklist. The{" "}
-          <Link href="/evidence-pack-builder">Evidence Pack Builder</Link> helps you gather your
-          notes, timeline and documents in one place.
+          Every letter and tool is free for a limited launch period, behind a short email
+          and consent step, and the Support Pack will become paid later. Use the{" "}
+          <Link href="/letter-generator?letter=school">Support Letter Generator</Link> to make
+          your School SENCO letter. The <Link href="/pack">Support Pack</Link> adds nine
+          pieces: the Workplace letter, the EHCP Section 36 request, the Access to Work
+          Helper, a Follow-up / Escalation letter, the Evidence Diary, the School Meeting
+          Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents
+          Checklist. The <Link href="/evidence-pack-builder">Evidence Pack Builder</Link>{" "}
+          helps you gather your notes, timeline and documents in one place, and the{" "}
+          <Link href="/access-to-work-builder">Access to Work Builder</Link> helps you prepare
+          an Access to Work application.
         </p>
         <p>
           Read more in our <Link href="/blog">Guides</Link>, or see the{" "}

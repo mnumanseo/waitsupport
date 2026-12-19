@@ -5,7 +5,7 @@ import { ArrowRightIcon, MailIcon } from "@/components/Icons";
 export const metadata = {
   title: "Guides — WaitSupport",
   description:
-    "Plain-English guides on SEN support without a diagnosis, EHC needs assessments, reasonable adjustments at work, what to do if the school says no, and keeping an evidence diary.",
+    "Plain-English guides on SEN support without a diagnosis, EHC needs assessments, reasonable adjustments at work, Access to Work for ADHD and autism without a diagnosis, what to do if the school says no, and keeping an evidence diary.",
 };
 
 function formatDate(iso) {
@@ -122,8 +122,8 @@ export default function BlogListPage() {
         <div className="ws-card mt-10 p-6 text-center sm:p-8">
           <h2 className="ws-h2">Need to ask for support now?</h2>
           <p className="ws-lead mx-auto mt-3 max-w-xl">
-            Your first School SENCO letter is free — support is based on need,
-            not a diagnosis.
+            Every letter and tool is free during the launch period — support
+            is based on need, not a diagnosis.
           </p>
           <Link
             href="/letter-generator?letter=school"

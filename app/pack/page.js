@@ -6,7 +6,7 @@ import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 export const metadata = {
   title: "Support Pack — WaitSupport",
   description:
-    "The free School SENCO letter for everyone, plus the Support Pack — £19 one-time, nine pieces: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist.",
+    "The Support Pack is free for a limited launch period. Nine pieces: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine.",
 };
 
 // Who each item is for. Teaser copy only — no full letter text.
@@ -28,7 +28,7 @@ const FORMAT = {
   school: "Letter generator — copy, or download as PDF or Word",
   workplace: "Letter generator — copy, or download as PDF or Word",
   ehcp: "Letter generator — copy, or download as PDF or Word",
-  "access-to-work": "Guided helper in the Evidence Pack Builder",
+  "access-to-work": "Access to Work Builder — guided prompts in your browser",
   followup: "Letter generator — copy, or download as PDF or Word",
   "evidence-diary": "Printable diary template in the Evidence Pack Builder",
   "meeting-script": "Script and checklist in the Evidence Pack Builder",
@@ -37,10 +37,12 @@ const FORMAT = {
   "documents-checklist": "Checklist in the Evidence Pack Builder",
 };
 
-// The nine paid pieces, each listed separately. The Assessment Prep
-// Checklist, Developmental Timeline and Documents Checklist are three
-// separate pieces, so the combined catalogue entry is expanded here.
-// The free School SENCO letter is shown first and is not counted.
+// The nine Support Pack pieces, each listed separately. The Assessment
+// Prep Checklist, Developmental Timeline and Documents Checklist are
+// three separate pieces, so the combined catalogue entry is expanded
+// here. The School SENCO letter is shown first and is not counted.
+// Everything is free for a limited launch period; the pack will become
+// paid later. Each piece links straight to its tool.
 const DISPLAY_ITEMS = PACK_ITEMS.flatMap((item) => {
   if (item.id === "ehcp") {
     return [
@@ -59,26 +61,40 @@ const DISPLAY_ITEMS = PACK_ITEMS.flatMap((item) => {
     {
       id: "assessment-prep",
       title: "Assessment Prep Checklist",
-      free: false,
-      paid: true,
+      free: true,
+      paid: false,
       teasers: ["A checklist of what to take to an assessment."],
     },
     {
       id: "developmental-timeline",
       title: "Developmental Timeline",
-      free: false,
-      paid: true,
+      free: true,
+      paid: false,
       teasers: ["Timeline prompts from pregnancy and birth through nursery and school."],
     },
     {
       id: "documents-checklist",
       title: "Documents Checklist",
-      free: false,
-      paid: true,
+      free: true,
+      paid: false,
       teasers: ["A documents checklist: reports, referral letter, diary and meeting notes."],
     },
   ];
 });
+
+// Direct link to the tool for each piece.
+const TOOL_LINKS = {
+  school: "/letter-generator?letter=school",
+  workplace: "/letter-generator?letter=workplace",
+  ehcp: "/letter-generator?letter=ehcp",
+  "access-to-work": "/access-to-work-builder",
+  followup: "/letter-generator?letter=followup",
+  "evidence-diary": "/evidence-pack-builder",
+  "meeting-script": "/evidence-pack-builder",
+  "assessment-prep": "/evidence-pack-builder",
+  "developmental-timeline": "/evidence-pack-builder",
+  "documents-checklist": "/evidence-pack-builder",
+};
 
 function Tick() {
   return (
@@ -106,8 +122,8 @@ export default function PackPage() {
       { "@type": "ListItem", position: 2, name: "Support Pack", item: `${base}/pack` },
     ],
   };
-  const paidCount = DISPLAY_ITEMS.filter((item) => item.paid).length;
-  let paidIndex = 0;
+  const pieceCount = DISPLAY_ITEMS.filter((item) => item.id !== "school").length;
+  let pieceIndex = 0;
   return (
     <main className="ws-container">
       <script
@@ -116,21 +132,27 @@ export default function PackPage() {
       />
       <section className="ws-section">
         <p className="ws-eyebrow">The Support Pack</p>
-        <h1 className="ws-h1">The free letter, plus the Support Pack</h1>
+        <h1 className="ws-h1">The Support Pack, free for a limited launch period</h1>
         <p className="ws-lead">
-          The free School SENCO letter is for everyone. The Support Pack adds the letters
+          The School SENCO letter is free for everyone. The Support Pack adds the letters
           and tools for school, work and assessment — support while you wait, not
-          assessment-only.
+          assessment-only. Everything is free for a limited launch period, behind a
+          short email and consent step.
         </p>
 
         <div className="ws-card" style={{ marginTop: "1.5rem" }}>
           <p className="ws-h2" style={{ marginTop: 0 }}>
-            £19 one-time
+            Free for a limited launch period
           </p>
-          <p>£19 in total, nothing added. One payment — not a subscription, and not per letter.</p>
+          <p>
+            No card and no payment during the launch period. The Support Pack will
+            become paid later.
+          </p>
+          <p>The normal price will be £19.</p>
           <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
-            Checkout is not live yet — nothing on this page takes payment. This page
-            shows exactly what is included.
+            Email delivery is not connected yet, so the email address you enter is
+            not sent to us or stored by us — it only unlocks the tool in your
+            browser. Download or copy your letter before you close the tab.
           </p>
           <p style={{ marginTop: "1rem" }}>
             <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
@@ -144,23 +166,24 @@ export default function PackPage() {
         <p className="ws-eyebrow">What is inside</p>
         <h2 className="ws-h2 mt-3">What is inside the pack — nine pieces</h2>
         <p>
-          The School SENCO letter below is free for everyone and is not part of the
-          paid pack. The Support Pack contains the nine pieces numbered 1 to 9 below,
-          each listed separately. School and EHCP pieces cover England; workplace
-          pieces cover England, Scotland and Wales.
+          The School SENCO letter below is free for everyone and is not counted in
+          the nine pieces. The Support Pack contains the nine pieces numbered 1 to 9
+          below, each listed separately, and every piece is free for a limited
+          launch period. School and EHCP pieces cover England; workplace pieces
+          cover England, Scotland and Wales.
         </p>
         <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
           {DISPLAY_ITEMS.map((item) => {
-            const pieceNumber = item.paid ? ++paidIndex : null;
+            const pieceNumber = item.id !== "school" ? ++pieceIndex : null;
             return (
             <article key={item.id} className="ws-card">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="ws-h3 min-w-0">{item.title}</h3>
-                {item.free ? (
-                  <span className="ws-badge ws-badge-free">Free for everyone</span>
+                {item.id === "school" ? (
+                  <span className="ws-badge ws-badge-free">Free — launch period</span>
                 ) : (
                   <span className="ws-badge ws-badge-pack">
-                    Piece {pieceNumber} of {paidCount}
+                    Piece {pieceNumber} of {pieceCount} · Free
                   </span>
                 )}
               </div>
@@ -176,13 +199,11 @@ export default function PackPage() {
                   </li>
                 ))}
               </ul>
-              {item.free && (
-                <p style={{ marginTop: "1rem" }}>
-                  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
-                    Get this letter free
-                  </Link>
-                </p>
-              )}
+              <p style={{ marginTop: "1rem" }}>
+                <Link href={TOOL_LINKS[item.id]} className="ws-btn ws-btn-primary">
+                  {item.id === "school" ? "Get this letter free" : "Use this piece free"}
+                </Link>
+              </p>
             </article>
             );
           })}
@@ -193,9 +214,10 @@ export default function PackPage() {
         <p className="ws-eyebrow">Inside the pack</p>
         <h2 className="ws-h2">Inside the Evidence Pack Builder</h2>
         <p>
-          The Evidence Pack Builder is part of the Support Pack. It helps you gather your
-          own notes and documents in one place, ready for a school meeting or an
-          assessment. You can preview it now —{" "}
+          The Evidence Pack Builder is part of the Support Pack and is free for a
+          limited launch period. It helps you gather your own notes and documents in
+          one place, ready for a school meeting or an assessment. You can open it
+          now —{" "}
           <Link href="/evidence-pack-builder">open the Evidence Pack Builder →</Link>
         </p>
         <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
@@ -238,10 +260,9 @@ export default function PackPage() {
         <p className="ws-eyebrow">After the free letter</p>
         <h2 className="ws-h2">What happens after you get the free letter</h2>
         <p>
-          Email delivery is not connected yet, so no emails are sent today — download
-          or copy your letter before you close the tab. When email delivery goes live,
-          your letter and a few short follow-up emails will be sent to the address you
-          give, each with an unsubscribe link.
+          Email delivery is not connected yet, so no emails are sent and the address
+          you enter is not sent to us or stored by us — it only unlocks the letter in
+          your browser. Download or copy your letter before you close the tab.
         </p>
         <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
           <article className="ws-card">
@@ -271,25 +292,27 @@ export default function PackPage() {
         </div>
       </section>
 
-      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Before you buy">
+      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Before you start">
         <div className="ws-card">
-          <p className="ws-eyebrow">Honest, before you buy</p>
+          <p className="ws-eyebrow">Honest, before you start</p>
           <h2 className="ws-h2" style={{ marginTop: 0 }}>
-            Before you buy
+            Before you start
           </h2>
           <ul className="ws-tick-list ws-tick-list-2">
             <li className="ws-tick">
               <Tick />
               <span>
-                <strong>One pack, one payment.</strong> £19 once — not a subscription,
-                and not per letter.
+                <strong>Free for a limited launch period.</strong> No card and no
+                payment during the launch period. The Support Pack will become paid
+                later.
               </span>
             </li>
             <li className="ws-tick">
               <Tick />
               <span>
-                <strong>Checkout is not live yet.</strong> Nothing on this page takes
-                payment.
+                <strong>The email step stays in your browser.</strong> Email
+                delivery is not connected yet, so your address is not sent to us or
+                stored by us — it only unlocks the tool.
               </span>
             </li>
             <li className="ws-tick">
@@ -312,9 +335,9 @@ export default function PackPage() {
             <li className="ws-tick">
               <Tick />
               <span>
-                <strong>Access and refunds.</strong> How long pack access lasts and
-                the refund terms will be confirmed and shown before you pay, when
-                checkout goes live. Nothing is taken today.
+                <strong>Free access is for the launch period.</strong> The launch
+                period is limited and will end. Letters and tools you download or
+                copy while it lasts are yours to keep.
               </span>
             </li>
           </ul>
@@ -323,7 +346,7 @@ export default function PackPage() {
               Start with the free School SENCO letter
             </Link>{" "}
             <Link href="/evidence-pack-builder" className="ws-btn ws-btn-ghost">
-              Preview the Evidence Pack Builder
+              Open the Evidence Pack Builder
             </Link>
           </p>
         </div>

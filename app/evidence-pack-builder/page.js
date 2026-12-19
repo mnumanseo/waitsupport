@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import EmailGate, {
+  isValidEmail,
+  gateMessageFor,
+  copyTextToClipboard,
+  downloadPdfText,
+  downloadWordText,
+} from "../../components/EmailGate";
 import {
   DIARY_HINTS,
   DIARY_EXAMPLE,
@@ -39,7 +46,14 @@ export default function EvidencePackBuilderPage() {
   const [entry, setEntry] = useState({ when: "", where: "", what: "", affected: "", helped: "" });
   const [rows, setRows] = useState([]);
   const [entryError, setEntryError] = useState("");
-  const [lockNotice, setLockNotice] = useState("");
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [gateAttempted, setGateAttempted] = useState(false);
+  const [exportStatus, setExportStatus] = useState("");
+  const [followUpEmail, setFollowUpEmail] = useState(MEETING_SCRIPT.afterMeeting.template);
+  const gateRef = useRef(null);
+  const emailRef = useRef(null);
+  const exportUnlocked = isValidEmail(email) && consent;
   const [timelineAnswers, setTimelineAnswers] = useState({});
   const [documentsChecked, setDocumentsChecked] = useState({});
   const [assessmentChecked, setAssessmentChecked] = useState({});
@@ -81,9 +95,179 @@ export default function EvidencePackBuilderPage() {
     setter((prev) => ({ ...prev, [key]: !prev[key] }));
   }
 
-  function showLockNotice(what) {
-    setLockNotice(
-      `${what} is part of the Support Pack. Checkout is not live yet, so nothing can be bought or downloaded from this preview.`
+  // Free-launch gate: every export on this page (diary, meeting
+  // replies, follow-up email, Access to Work answers and the whole
+  // evidence pack) unlocks after email + consent, in the browser.
+  function guardExport() {
+    if (exportUnlocked) {
+      setGateAttempted(false);
+      return true;
+    }
+    setGateAttempted(true);
+    setExportStatus(gateMessageFor(email, consent));
+    if (gateRef.current) {
+      gateRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (emailRef.current) emailRef.current.focus({ preventScroll: true });
+    return false;
+  }
+
+  async function copyExport(text, doneMessage) {
+    if (!guardExport()) return;
+    const ok = await copyTextToClipboard(text);
+    setExportStatus(
+      ok
+        ? doneMessage
+        : "Copy did not work in this browser — please select the text and copy it by hand."
+    );
+  }
+
+  async function pdfExport(text, filename, doneMessage) {
+    if (!guardExport()) return;
+    try {
+      await downloadPdfText(text, filename);
+      setExportStatus(doneMessage);
+    } catch (e) {
+      setExportStatus("The PDF download did not work in this browser. Please use Copy, then paste into a document.");
+    }
+  }
+
+  async function wordExport(text, filenameBase, doneMessage) {
+    if (!guardExport()) return;
+    const kind = await downloadWordText(text, filenameBase);
+    setExportStatus(
+      kind === "docx"
+        ? doneMessage
+        : "Word download fell back to a .doc file — it will open in Word."
+    );
+  }
+
+  function diaryText() {
+    const lines = [
+      "Evidence Diary",
+      "Notes about: " + diaryContext,
+      "",
+    ];
+    if (rows.length === 0) {
+      lines.push("No entries yet.");
+    } else {
+      rows.forEach((r, i) => {
+        lines.push("Entry " + (i + 1));
+        lines.push("When: " + (r.when || "-"));
+        lines.push("Where: " + (r.where || "-"));
+        lines.push("What happened: " + (r.what || "-"));
+        lines.push("What it affected: " + (r.affected || "-"));
+        lines.push("What helped: " + (r.helped || "-"));
+        lines.push("");
+      });
+    }
+    lines.push(
+      "Your diary is supporting evidence, never proof of diagnosis. Entries must be your own real events."
+    );
+    return lines.join("\n");
+  }
+
+  function readyRepliesText() {
+    return [
+      "School Meeting Script — ready replies",
+      "",
+      'If you hear "no diagnosis yet":',
+      MEETING_SCRIPT.readyReplies.noDiagnosis,
+      "",
+      'If you hear "no resources":',
+      MEETING_SCRIPT.readyReplies.noResources,
+      "",
+      'If you hear "just wait":',
+      MEETING_SCRIPT.readyReplies.justWait,
+    ].join("\n");
+  }
+
+  function evidencePackText() {
+    const parts = ["Evidence Pack", "", diaryText(), "", "Developmental Timeline"];
+    TIMELINE_PROMPTS.forEach((prompt, i) => {
+      parts.push(prompt.stage + ": " + ((timelineAnswers[i] || "").trim() || "-"));
+    });
+    parts.push("", "Documents Checklist");
+    DOCUMENTS_CHECKLIST.forEach((d) => {
+      parts.push("- [" + (documentsChecked[d.label] ? "x" : " ") + "] " + d.label);
+    });
+    parts.push("", MEETING_SCRIPT.title, MEETING_SCRIPT.intro, "", "Before the meeting:");
+    MEETING_SCRIPT.before.forEach((b) => parts.push("- " + b));
+    parts.push("", "Adjustments to ask for:");
+    MEETING_SCRIPT.adjustmentsToAsk.forEach((a) => parts.push("- " + a));
+    parts.push(
+      "",
+      "The first two minutes — what to say:",
+      MEETING_SCRIPT.firstTwoMinutes,
+      "",
+      "Agree a review date:",
+      MEETING_SCRIPT.review,
+      "",
+      readyRepliesText(),
+      "",
+      MEETING_SCRIPT.afterMeeting.title + ":",
+      followUpEmail,
+      "",
+      ASSESSMENT_CHECKLIST.title
+    );
+    ASSESSMENT_CHECKLIST.items.forEach((item) => {
+      parts.push("- [" + (assessmentChecked[item.label] ? "x" : " ") + "] " + item.label);
+    });
+    parts.push("", ACCESS_TO_WORK.title, ACCESS_TO_WORK.intro);
+    ACCESS_TO_WORK.questions.forEach((q, i) => {
+      parts.push("", q.question, (atwAnswers[i] || "").trim() || "-");
+    });
+    parts.push(
+      "",
+      ACCESS_TO_WORK.note,
+      "",
+      "This is general information, not legal or medical advice."
+    );
+    return parts.join("\n");
+  }
+
+  function exportButtons({ text, filenameBase, label }) {
+    const locked = !exportUnlocked;
+    const btnClass = (kind) =>
+      "ws-btn " +
+      (locked
+        ? "ws-btn-ghost"
+        : kind === "copy"
+          ? "ws-btn-primary"
+          : "ws-btn-navy");
+    return (
+      <span style={{ display: "inline-flex", flexWrap: "wrap", gap: "0.75rem" }}>
+        <button
+          type="button"
+          className={btnClass("copy")}
+          aria-disabled={locked}
+          title={locked ? "Enter your email and tick consent to unlock" : undefined}
+          onClick={() => copyExport(text(), label + " copied to your clipboard.")}
+        >
+          {locked && <LockIcon />}
+          Copy {label.toLowerCase()}
+        </button>
+        <button
+          type="button"
+          className={btnClass("pdf")}
+          aria-disabled={locked}
+          title={locked ? "Enter your email and tick consent to unlock" : undefined}
+          onClick={() => pdfExport(text(), filenameBase + ".pdf", label + " PDF downloaded.")}
+        >
+          {locked && <LockIcon />}
+          Download PDF
+        </button>
+        <button
+          type="button"
+          className={btnClass("word")}
+          aria-disabled={locked}
+          title={locked ? "Enter your email and tick consent to unlock" : undefined}
+          onClick={() => wordExport(text(), filenameBase, label + " Word document downloaded.")}
+        >
+          {locked && <LockIcon />}
+          Download Word
+        </button>
+      </span>
     );
   }
 
@@ -131,7 +315,7 @@ export default function EvidencePackBuilderPage() {
   return (
     <main className="ws-container">
       <section className="ws-section">
-        <p className="ws-eyebrow">Evidence Pack Builder · Preview</p>
+        <p className="ws-eyebrow">Evidence Pack Builder · Free for a limited launch period</p>
         <h1 className="ws-h1">Evidence Pack Builder</h1>
         <p className="ws-lead">
           Gather your own notes and documents in one place, ready for a school
@@ -159,21 +343,36 @@ export default function EvidencePackBuilderPage() {
             ))}
           </div>
         </nav>
-        <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
-          <strong>Preview:</strong> the Evidence Pack Builder is part of the Support Pack.
-          Checkout is not live yet, so you can look around and try the diary here,
-          but downloads and exports unlock with the pack.{" "}
-          <Link href="/pack">See what is in the Support Pack →</Link>
+        <p className="ws-notice" style={{ marginTop: "1rem" }}>
+          <strong>Free for a limited launch period:</strong> every export on
+          this page — diary download and export, meeting replies, the
+          follow-up email, Access to Work answers and the whole evidence
+          pack — unlocks after you enter your email and tick consent below.
+        </p>
+        <div ref={gateRef} style={{ marginTop: "1rem", scrollMarginTop: "6rem" }}>
+          <EmailGate
+            idPrefix="ws-evidence"
+            heading="Free launch access — unlock every export"
+            what="Copy, PDF and Word for the diary, meeting replies, follow-up email and evidence pack"
+            email={email}
+            consent={consent}
+            onEmailChange={setEmail}
+            onConsentChange={setConsent}
+            attempted={gateAttempted}
+            inputRef={emailRef}
+          />
+        </div>
+        <p style={{ marginTop: "1rem", display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+          {exportButtons({ text: evidencePackText, filenameBase: "evidence-pack", label: "Evidence pack" })}
         </p>
         <p className="ws-notice" style={{ marginTop: "0.75rem" }}>
           Your diary is supporting evidence, never proof of diagnosis. Entries must
           be your own real events — write what actually happened, in your own words.
           This is general information, not legal or medical advice.
         </p>
-        {lockNotice && (
-          <p role="status" className="ws-notice ws-notice-amber" style={{ marginTop: "0.75rem" }}>
-            <LockIcon />
-            {lockNotice}
+        {exportStatus && (
+          <p role="status" aria-live="polite" className="ws-notice" style={{ marginTop: "0.75rem" }}>
+            {exportStatus}
           </p>
         )}
       </section>
@@ -330,25 +529,17 @@ export default function EvidencePackBuilderPage() {
           </div>
         )}
 
-        <p style={{ marginTop: "1.25rem", display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-          <button type="button" className="ws-btn ws-btn-navy" aria-disabled="true"
-            onClick={() => showLockNotice("Downloading your diary")}>
-            <LockIcon />
-            Download diary — in the Support Pack
-          </button>
-          <button type="button" className="ws-btn ws-btn-ghost" aria-disabled="true"
-            onClick={() => showLockNotice("Exporting your diary")}>
-            <LockIcon />
-            Export diary — in the Support Pack
-          </button>
+        <p style={{ marginTop: "1.25rem" }}>
+          {exportButtons({ text: diaryText, filenameBase: "evidence-diary", label: "Diary" })}
         </p>
         <p>
-          Diary download and export unlock with the Support Pack. Checkout is not live
-          yet, so there is nothing to buy on this page today.
+          Diary copy, PDF and Word are free for a limited launch period and
+          unlock after the email and consent gate at the top of this page.
+          Your entries are exported exactly as you typed them.
         </p>
 
         <div className="ws-card" style={{ marginTop: "1.5rem" }}>
-          <span className="ws-badge ws-badge-pack">Teaching example</span>
+          <span className="ws-badge ws-badge-free">Teaching example</span>
           <h3>{DIARY_EXAMPLE.label}</h3>
           <dl className="ws-grid-2" style={{ margin: 0 }}>
             <div><dt><strong>When</strong></dt><dd style={{ margin: 0 }}>{DIARY_EXAMPLE.date}</dd></div>
@@ -435,37 +626,49 @@ export default function EvidencePackBuilderPage() {
         </article>
 
         <article className="ws-card" style={{ marginTop: "1rem" }}>
-          <span className="ws-badge ws-badge-pack">In the Support Pack</span>
-          <h3>Ready replies — teaser</h3>
+          <span className="ws-badge ws-badge-free">FREE</span>
+          <h3>Ready replies</h3>
           <p>
-            The full script includes ready-made replies for the answers parents hear
-            most, so you are not stuck for words in the room:
+            Ready-made replies for the answers parents hear most, so you are
+            not stuck for words in the room:
           </p>
-          <ul className="ws-tick-list">
-            <li className="ws-tick"><Tick /><span>If you hear “no diagnosis yet” — a calm reply that brings it back to need.</span></li>
-            <li className="ws-tick"><Tick /><span>If you hear “no resources” — a reply that asks for the smallest change first.</span></li>
-            <li className="ws-tick"><Tick /><span>If you hear “just wait” — a reply that asks what support can start now.</span></li>
-          </ul>
-          <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
-            <LockIcon />
-            The full ready replies are in the Support Pack. Checkout is not live yet.
+          <h4>If you hear “no diagnosis yet”</h4>
+          <blockquote style={{ margin: 0, borderLeft: "4px solid #0E9488", paddingLeft: "1rem" }}>
+            {MEETING_SCRIPT.readyReplies.noDiagnosis}
+          </blockquote>
+          <h4>If you hear “no resources”</h4>
+          <blockquote style={{ margin: 0, borderLeft: "4px solid #0E9488", paddingLeft: "1rem" }}>
+            {MEETING_SCRIPT.readyReplies.noResources}
+          </blockquote>
+          <h4>If you hear “just wait”</h4>
+          <blockquote style={{ margin: 0, borderLeft: "4px solid #0E9488", paddingLeft: "1rem" }}>
+            {MEETING_SCRIPT.readyReplies.justWait}
+          </blockquote>
+          <p style={{ marginTop: "1rem" }}>
+            {exportButtons({ text: readyRepliesText, filenameBase: "meeting-ready-replies", label: "Ready replies" })}
           </p>
         </article>
 
         <article className="ws-card" style={{ marginTop: "1rem" }}>
-          <span className="ws-badge ws-badge-pack">In the Support Pack</span>
-          <h3>{MEETING_SCRIPT.afterMeeting.title} — teaser</h3>
+          <span className="ws-badge ws-badge-free">FREE</span>
+          <h3>{MEETING_SCRIPT.afterMeeting.title}</h3>
           <p>
-            After the meeting, the pack gives you a short follow-up email template
-            that confirms what was agreed and the review date, so there is a written
-            record.
+            After the meeting, send a short follow-up email that confirms what
+            was agreed and the review date, so there is a written record.
+            Edit it in your own words, then copy or download it.
           </p>
-          <p>
-            <button type="button" className="ws-btn ws-btn-ghost" aria-disabled="true"
-              onClick={() => showLockNotice("Copying the follow-up email")}>
-              <LockIcon />
-              Copy follow-up email — in the Support Pack
-            </button>
+          <label className="ws-label" htmlFor="follow-up-email">
+            Follow-up email — edit before you copy or download
+          </label>
+          <textarea
+            id="follow-up-email"
+            className="ws-input"
+            rows={12}
+            value={followUpEmail}
+            onChange={(e) => setFollowUpEmail(e.target.value)}
+          />
+          <p style={{ marginTop: "1rem" }}>
+            {exportButtons({ text: () => followUpEmail, filenameBase: "meeting-follow-up-email", label: "Follow-up email" })}
           </p>
         </article>
       </section>
@@ -501,19 +704,48 @@ export default function EvidencePackBuilderPage() {
           ))}
         </div>
         <p className="ws-notice" style={{ marginTop: "1rem" }}>{ACCESS_TO_WORK.note}</p>
+        <p style={{ marginTop: "1rem" }}>
+          Prefer tick boxes?{" "}
+          <Link href="/access-to-work-builder">
+            Build my Access to Work wording online →
+          </Link>{" "}
+          Tick the difficulties that apply to you. Your wording is built in
+          your browser — nothing is stored.
+        </p>
+        <p style={{ marginTop: "1rem" }}>
+          {exportButtons({
+            text: () =>
+              [
+                ACCESS_TO_WORK.title,
+                ACCESS_TO_WORK.intro,
+                ...ACCESS_TO_WORK.questions.flatMap((q, i) => [
+                  "",
+                  q.question,
+                  (atwAnswers[i] || "").trim() || "-",
+                ]),
+                "",
+                ACCESS_TO_WORK.note,
+              ].join("\n"),
+            filenameBase: "access-to-work-answers",
+            label: "Access to Work answers",
+          })}
+        </p>
 
         <div className="ws-card" style={{ marginTop: "2rem", textAlign: "center" }}>
-          <h2 className="ws-h2" style={{ marginTop: 0 }}>Start with the free letter</h2>
+          <h2 className="ws-h2" style={{ marginTop: 0 }}>Everything here is free for a limited launch period</h2>
           <p>
-            The Evidence Pack Builder is part of the Support Pack, and checkout is not
-            live yet. Your first School SENCO letter is free today.
+            Copy or download your evidence pack above after the email and
+            consent gate, then build a letter or your Access to Work wording.
+          </p>
+          <p style={{ marginTop: "1rem" }}>
+            {exportButtons({ text: evidencePackText, filenameBase: "evidence-pack", label: "Evidence pack" })}
           </p>
           <p style={{ marginTop: "1rem", display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
               Get my free School SENCO letter
             </Link>
-            <Link href="/pack" className="ws-btn ws-btn-ghost">
-              See the Support Pack
+            <Link href="/access-to-work-builder" className="ws-btn ws-btn-ghost">
+              Build my Access to Work wording online
             </Link>
           </p>
         </div>

@@ -25,14 +25,14 @@ export const metadata = {
   title:
     "WaitSupport — Support First | Support letters while you wait for an autism or ADHD assessment",
   description:
-    "WaitSupport helps parents in England and adults at work in England, Scotland and Wales who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Your first School SENCO letter is free.",
+    "WaitSupport helps parents in England and adults at work in England, Scotland and Wales who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Every letter and tool is free for a limited launch period.",
 };
 
 const LETTER_CARDS = [
   {
     id: "school",
     icon: SchoolIcon,
-    badge: "Free",
+    badge: "Free — launch period",
     badgeClass: "ws-badge-free",
     audience: "For parents",
     title: "School SENCO Letter",
@@ -41,8 +41,8 @@ const LETTER_CARDS = [
   {
     id: "workplace",
     icon: BriefcaseIcon,
-    badge: "Support Pack",
-    badgeClass: "ws-badge-pack",
+    badge: "Free — launch period",
+    badgeClass: "ws-badge-free",
     audience: "For adults at work",
     title: "Workplace Adjustments Letter",
     line: "Ask your employer for reasonable adjustments, in plain English.",
@@ -50,8 +50,8 @@ const LETTER_CARDS = [
   {
     id: "ehcp",
     icon: FileIcon,
-    badge: "Support Pack",
-    badgeClass: "ws-badge-pack",
+    badge: "Free — launch period",
+    badgeClass: "ws-badge-free",
     audience: "For parents",
     title: "EHCP Request Letter",
     line: "Ask your Local Authority for an EHC needs assessment (section 36).",
@@ -59,8 +59,8 @@ const LETTER_CARDS = [
   {
     id: "followup",
     icon: FollowupIcon,
-    badge: "Support Pack",
-    badgeClass: "ws-badge-pack",
+    badge: "Free — launch period",
+    badgeClass: "ws-badge-free",
     audience: "For parents & adults",
     title: "Follow-up Letter",
     line: "Follow up clearly when the answer is no, or there is no reply.",
@@ -69,7 +69,7 @@ const LETTER_CARDS = [
 
 const HERO_TICKS = [
   "No diagnosis needed to ask",
-  "First school letter free for an email",
+  "All letters free for a limited launch period",
   "Nothing you type is stored",
 ];
 
@@ -98,7 +98,7 @@ const STEPS = [
   {
     icon: MailIcon,
     title: "Choose your letter",
-    line: "Pick the letter you need. The School SENCO letter is free for an email address.",
+    line: "Pick the letter you need. Every letter is free for a limited launch period, behind a short email and consent step.",
   },
   {
     icon: ChecklistIcon,
@@ -130,8 +130,10 @@ const WHAT_NEXT = [
   },
 ];
 
-// The nine pieces in the paid pack. The free School SENCO letter is for
-// everyone and is not part of the pack, so it is not listed here.
+// The nine pieces in the Support Pack. The School SENCO letter is free
+// for everyone and is not counted in the nine, so it is not listed here.
+// The whole pack is free for a limited launch period and will become
+// paid later.
 const PACK_PIECES = [
   "Workplace Reasonable Adjustments Letter",
   "EHCP Section 36 Request Letter",
@@ -189,8 +191,8 @@ const FAQ_PREVIEW = [
     a: "A school, employer or Local Authority makes its own decision. A clear, specific, written request shows exactly what is hard, what helps, and when to review it.",
   },
   {
-    q: "Is the first letter really free?",
-    a: "Yes. The first School SENCO letter is free, in exchange for an email address. There is no card, no trial, and no charge.",
+    q: "Is everything really free?",
+    a: "Yes — free for a limited launch period. Every letter and tool is behind a short email and consent step, with no card and no charge. Email delivery is not connected yet, so your address is not sent to us or stored by us; it only unlocks the tool in your browser.",
   },
 ];
 
@@ -452,13 +454,14 @@ export default function HomePage() {
               The Support Pack
             </p>
             <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[34px]">
-              Nine pieces, paid once
+              Nine pieces, free for a limited launch period
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-300">
-              The School SENCO letter is free for everyone — you do not need
-              the pack for it, and it is not part of the paid pack. The pack
-              is for the next steps: work, EHCP, evidence, meetings and
-              assessment prep.
+              The School SENCO letter is free for everyone and is not
+              counted in the nine pieces. During the launch period the
+              whole Support Pack is free too — it will become paid later.
+              The pack is for the next steps: work, EHCP, evidence,
+              meetings and assessment prep.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/pack" className="ws-btn ws-btn-primary">
@@ -473,8 +476,9 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="mt-4 text-sm text-slate-400">
-              Checkout is not live yet — the pack page shows exactly what is
-              included.
+              Free for a limited launch period — no card and no payment. A
+              short email and consent step unlocks each tool in your
+              browser; nothing you type is sent or stored.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
@@ -501,7 +505,8 @@ export default function HomePage() {
               <p className="ws-lead mt-3">
                 One short entry at a time is enough. Over a few weeks, your
                 notes show what is hard, and what helps — exactly what a
-                school, employer or assessor needs to see.
+                school, employer or assessor needs to see. Free for a
+                limited launch period.
               </p>
               <Link
                 href="/evidence-pack-builder"

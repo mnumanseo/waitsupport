@@ -11,6 +11,7 @@ const STATIC_ROUTES = [
   "letter-generator",
   "pack",
   "evidence-pack-builder",
+  "access-to-work-builder",
   "blog",
   "faqs",
   "about-us",
@@ -24,6 +25,7 @@ const STATIC_ROUTES = [
   "blog/workplace-reasonable-adjustments",
   "blog/what-to-do-if-school-says-no",
   "blog/how-to-keep-an-evidence-diary",
+  "blog/access-to-work-adhd-autism-without-diagnosis",
 ];
 
 // CMS entries are a bonus; the sitemap must never hang or fail because

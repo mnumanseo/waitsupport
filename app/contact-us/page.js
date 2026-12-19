@@ -4,7 +4,7 @@ import { siteUrl } from "../../lib/site-url";
 export const metadata = {
   title: "Contact Us — WaitSupport",
   description:
-    "Contact WaitSupport with a question about a letter, the Support Pack, or the site. We cannot give legal or medical advice.",
+    "Contact WaitSupport with a question about a letter, the Support Pack, or the site. Every letter and tool is free for a limited launch period. We cannot give legal or medical advice.",
 };
 
 // The form is a client component that never submits anywhere:
@@ -32,6 +32,8 @@ export default function ContactUsPage() {
         <h1 className="ws-h1">Contact Us</h1>
         <p>
           Use the form below to prepare a message about the letters, the pack, and the site.
+          Every letter and tool is free for a limited launch period, behind a short email
+          and consent step.
         </p>
         <p className="ws-notice ws-notice-amber">
           If your child has been excluded or is at risk, contact{" "}
@@ -45,8 +47,8 @@ export default function ContactUsPage() {
           first — we cannot act urgently.
         </p>
         <p className="ws-notice ws-notice-amber">
-          Our contact email address will be shown here at launch. Until then, you can
-          prepare your message in the form below — nothing is sent anywhere yet.
+          Our contact email address is not connected yet. Until then, you can prepare your
+          message in the form below — nothing is sent anywhere and nothing is stored.
         </p>
         <h2>What to contact us about</h2>
         <ul>
