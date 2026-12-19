@@ -5,13 +5,15 @@ import {
   verifyAdminPassword,
 } from "@/lib/auth";
 import { setBootstrapCookies, setLoginCookies } from "@/lib/session";
-import { getSupabase, isSupabaseReadable } from "@/lib/supabase";
+import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
-// Public (no auth) — lets the login page show "Supabase not connected".
+// Public (no auth) — lets the login page show a plain unavailable
+// notice. "Configured" means all three Supabase env vars are present;
+// login alone would work with two, but the panel needs the service key.
 export async function GET() {
-  return NextResponse.json({ configured: isSupabaseReadable() });
+  return NextResponse.json({ configured: isSupabaseConfigured() });
 }
 
 export async function POST(req) {
@@ -25,9 +27,10 @@ export async function POST(req) {
     );
   }
 
-  if (!isSupabaseReadable()) {
+  if (!isSupabaseConfigured()) {
+    // Generic on purpose: setup details do not belong on a public page.
     return NextResponse.json(
-      { error: "Supabase not configured — connect Supabase (see DEPLOY.md)." },
+      { error: "Sign-in is not available right now. Please try again later." },
       { status: 503 }
     );
   }

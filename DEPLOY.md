@@ -2,7 +2,7 @@
 
 Ye ek **proper, complete Admin Panel** hai — mockup ya demo nahi. Isay reusable base ke tor par rakha gaya hai: har tool site ke sath is panel ki **ek copy** lagti hai (har copy ki apni database), is liye purani files mein jahan "template" word aya tha, us ka matlab sirf yehi reusable-base wala hai. Panel ki UI (labels, messages, errors) **English only** hai; ye guide Nomi ke liye Roman Urdu + English mein hai.
 
-**WaitSupport** — UK autism/ADHD support letters. Tagline: "Support First". Domain **waitsupport.co.uk abhi khareeda nahi gaya** — jab tak domain khareed kar Vercel se attach na ho, `NEXT_PUBLIC_SITE_URL` mein apna **asal Vercel URL** likhein (e.g. `https://waitsupport.vercel.app`), waitsupport.co.uk nahi.
+**WaitSupport** — UK autism/ADHD support letters. Tagline: "Support First". Domain **waitsupport.co.uk abhi khareeda nahi gaya** — jab tak domain khareed kar Vercel se attach na ho, `NEXT_PUBLIC_SITE_URL` mein apna **asal Vercel URL** likhein (e.g. `https://waitsupport-omega.vercel.app`), waitsupport.co.uk nahi.
 
 Roman Urdu + English, step by step. Total time: ~15–20 minutes.
 
@@ -32,7 +32,7 @@ Roman Urdu + English, step by step. Total time: ~15–20 minutes.
 
 1. [vercel.com](https://vercel.com) par login karo → **Add New → Project** → apna GitHub repo select karo → **Import**.
 2. Framework **Next.js** auto-detect ho jaye ga. **Environment Variables** mein ye lagao:
-   - `NEXT_PUBLIC_SITE_URL` = apna **asal Vercel URL** (e.g. `https://waitsupport.vercel.app`). **ZAROORI:** waitsupport.co.uk mat likho — domain abhi khareeda nahi gaya. Domain khareedne aur Vercel se attach karne ke baad hi isay `https://waitsupport.co.uk` par badlein.
+   - `NEXT_PUBLIC_SITE_URL` = apna **asal Vercel URL** (e.g. `https://waitsupport-omega.vercel.app`). **ZAROORI:** waitsupport.co.uk mat likho — domain abhi khareeda nahi gaya. Domain khareedne aur Vercel se attach karne ke baad hi isay `https://waitsupport.co.uk` par badlein.
    - `NEXT_PUBLIC_SUPABASE_URL` = Supabase Project URL
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = anon key
    - `SUPABASE_SERVICE_ROLE_KEY` = service_role key
@@ -101,7 +101,7 @@ Login ab Supabase Auth se hai — koi ek shared `ADMIN_PASSWORD` nahi hai. Apna 
 - Env vars ke baghair public site **demo data** par chalti hai aur amber banner dikhata hai: "Demo data — connect Supabase to save changes". **Lekin admin login ke liye Supabase zaroori hai** — baghair Supabase ke `/admin/login` par 503 aye ga ("Supabase not configured"), password-only login nahi hota.
 - Admin mein Save dabane par clear error aye ga. Fix: Step 3 ke env vars check karo (spelling + values), phir Vercel par **Redeploy** karo.
 - Dashboard par **DB Connected** status bhi check kar sakte ho (`/api/admin/status`).
-- **"permission denied for table pages" (v4.2):** ye Supabase ki permission ki kami hai, code ka bug nahi — schema mein RLS policy thi lekin table par GRANT nahi tha. Fix, bina redeploy ke: Supabase Dashboard → SQL Editor → New query → `supabase/fix-permissions.sql` ki 3 lines paste kar ke Run karo, phir Blogs page refresh karo. Nayi install mein ye fix pehle se `schema.sql` mein hai. Sath ye bhi check karo: Vercel mein `SUPABASE_SERVICE_ROLE_KEY` mein **service_role** wali key honi chahiye, anon/public wali nahi — dono aik jaisi JWT dikhti hain, Supabase Dashboard → Settings → API mein dono alag likhi hoti hain. Ghalat key ho to sahi key lagao aur Redeploy karo.
+- **"permission denied for table pages":** is ka matlab hai Vercel mein `SUPABASE_SERVICE_ROLE_KEY` mein ghalat key hai — wahan **service_role** wali key honi chahiye, anon/public wali nahi (dono aik jaisi JWT dikhti hain; Supabase Dashboard → Settings → API mein dono alag likhi hoti hain). Sahi key lagao aur Redeploy karo. Permissions jaan boojh kar sirf service_role ke liye hain — anon key public hoti hai, usay table access kabhi mat do. **Purani install par ek dafa** Supabase Dashboard → SQL Editor mein `supabase/fix-permissions.sql` chala do taake purani khuli permissions band ho jayein (idempotent hai, redeploy nahi chahiye).
 
 ## Abhi live nahi hai — What is NOT live yet
 

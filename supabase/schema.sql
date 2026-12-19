@@ -67,25 +67,22 @@ create trigger trg_pages_updated_at
   before update on pages
   for each row execute function set_updated_at();
 
--- ============ Row Level Security ============
--- Simplicity: permissive policies so the panel works out of the
--- box. The admin panel itself is protected by login (Supabase Auth email +
--- password, enforced in middleware and in every admin route), and public
--- pages only read published content.
--- NOTE: Nomi should restrict these policies in production if he wants
--- tighter control (e.g. only the service-role key may write).
+-- ============ Row Level Security (service-role only) ============
+-- All database access in this app is server-side with the service_role
+-- key (lib/data.js, admin API routes). The anon key is only used for
+-- Supabase Auth sign-in and must NEVER be able to read or write these
+-- tables directly — it is public (NEXT_PUBLIC_ in the browser bundle).
+-- So: RLS on, no anon/authenticated policies on content tables, and
+-- grants only to service_role (bottom of this file). An earlier version
+-- granted "allow all" to anon; fix-permissions.sql removes that on
+-- existing installs.
 alter table pages enable row level security;
 alter table sections enable row level security;
 alter table variables enable row level security;
 
 drop policy if exists "allow all" on pages;
-create policy "allow all" on pages for all using (true) with check (true);
-
 drop policy if exists "allow all" on sections;
-create policy "allow all" on sections for all using (true) with check (true);
-
 drop policy if exists "allow all" on variables;
-create policy "allow all" on variables for all using (true) with check (true);
 
 -- ============ languages (multilingual) ============
 -- One row per language. English is the default (no URL prefix); every
@@ -105,7 +102,6 @@ create table if not exists languages (
 );
 alter table languages enable row level security;
 drop policy if exists "allow all" on languages;
-create policy "allow all" on languages for all using (true) with check (true);
 
 -- ============ MIGRATION for existing installs (v3 -> v4) ============
 -- Fresh installs already have everything above. If your project was
@@ -170,17 +166,15 @@ create policy "users can read own profile" on admin_users
   for select to authenticated
   using (id = auth.uid());
 
--- ============ GRANTS (v4.2 fix) ============
--- WHY THIS EXISTS: "permission denied for table pages" on a live deploy.
--- RLS policies alone do NOT give a role access — Postgres checks GRANTs
--- first, then RLS. This schema used to create the "allow all" policies
--- but never granted anything, so a query running as anon/authenticated
--- failed with "permission denied for table pages" even though the policy
--- allowed it. That is also what happened if the anon key was pasted into
--- SUPABASE_SERVICE_ROLE_KEY in Vercel by mistake (both keys look alike).
--- Granting here makes the panel work with the correct service-role key
--- AND with the anon key, for reads and writes, on every table.
-grant all on table pages, sections, variables, languages, admin_users to anon, authenticated, service_role;
-grant all on all sequences in schema public to anon, authenticated, service_role;
+-- ============ GRANTS (service-role only) ============
+-- Postgres checks GRANTs first, then RLS. Only service_role gets table
+-- access; anon/authenticated are explicitly revoked so the public anon
+-- key cannot read drafts or write/delete content through PostgREST.
+-- If the panel ever shows "permission denied for table pages", the
+-- usual cause is the anon key pasted into SUPABASE_SERVICE_ROLE_KEY in
+-- Vercel — fix the key, do not widen these grants.
+revoke all on table pages, sections, variables, languages, admin_users from anon, authenticated;
+grant all on table pages, sections, variables, languages, admin_users to service_role;
+revoke all on all sequences in schema public from anon, authenticated;
+grant all on all sequences in schema public to service_role;
 grant usage on schema public to anon, authenticated, service_role;
-
