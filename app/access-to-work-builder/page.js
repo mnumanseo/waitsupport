@@ -32,7 +32,7 @@ const BARRIER_GROUPS = [
       },
       {
         id: "starting-and-time",
-        label: "Starting tasks and keeping track of time",
+        label: "Struggling to start tasks or keep track of time",
         barrier:
           "I find it hard to start tasks and to judge how long they will take, even when I know they matter.",
         effect:
@@ -52,13 +52,13 @@ const BARRIER_GROUPS = [
       },
       {
         id: "long-writing",
-        label: "Long emails and reports losing their thread",
+        label: "Losing the thread in long emails and reports",
         barrier:
           "Background noise in the open-plan office pulls my attention away when I am writing reports, and long emails and reports lose their thread.",
         effect:
           "A report that should take an hour takes most of the afternoon, and I make more mistakes when I rush to finish.",
         support:
-          "Noise-cancelling headphones and planning software to break writing into steps.",
+          "A quieter place to write, or equipment or software that reduces background noise, and planning software to break writing into steps.",
       },
       {
         id: "missed-deadlines",
@@ -84,7 +84,7 @@ const BARRIER_GROUPS = [
         effect:
           "I find it hard to think or carry on with my work, and I am exhausted by the end of the day.",
         support:
-          "Noise-cancelling headphones, a quieter workspace, or other sensory support that reduces overload.",
+          "A quieter workspace, or equipment or software that reduces background noise, or other sensory support that reduces overload.",
       },
       {
         id: "unclear-instructions",
@@ -261,8 +261,9 @@ export default function AccessToWorkBuilderPage() {
           this tab.
         </p>
         <p style={{ marginTop: "0.75rem" }}>
-          If you have ADHD, autism, or both, you do not need a diagnosis to
-          apply for Access to Work. GOV.UK says: “You do not need to be
+          If you are waiting for an ADHD or autism assessment — or think
+          you may have ADHD, autism, or both — you do not need a diagnosis
+          to apply for Access to Work. GOV.UK says: “You do not need to be
           diagnosed with a condition to apply.” What matters is how your
           condition affects your work and what support would help. This
           builder turns the difficulties you tick into barrier, effect and
@@ -497,8 +498,13 @@ export default function AccessToWorkBuilderPage() {
           </h2>
           <p>
             Access to Work is separate from your employer&rsquo;s duty to
-            consider reasonable adjustments. You do not have to wait for
-            Access to Work before your employer acts.
+            make reasonable adjustments. That duty applies where a person
+            meets the Equality Act disability definition and the employer
+            knows, or could reasonably be expected to know, about it — it
+            does not apply automatically in every case. While you wait, ask
+            your employer about adjustments you need now — you do not have
+            to wait for an Access to Work decision before starting that
+            conversation.
           </p>
           <p
             style={{
