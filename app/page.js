@@ -210,8 +210,12 @@ export default function HomePage() {
   return (
     <main>
       {/* Compact hero — the generator lives on its own page. */}
-      <section className="ws-container pb-10 pt-10 sm:pt-14">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+      <section className="ws-container pb-10 pt-10 sm:pt-[52px]">
+        {/* Columns start at the top (demo hero padding-top 52px): the
+            visual column is taller than the text column, so centring
+            pushed the headline down and left a blank band under the
+            header. Floating-card gap padding stays as QA-passed. */}
+        <div className="grid items-start gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
         <div className="min-w-0">
           <p className="ws-eyebrow">Support First</p>
           <h1 className="ws-h1 mt-3">
