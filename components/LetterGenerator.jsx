@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LETTER_TYPES, CONDITIONS, buildLetterBlocks, blocksToText } from "../lib/letters";
 
 function formatDate(value) {
@@ -138,6 +139,20 @@ const EMPTY_DETAILS = {
 };
 
 export default function LetterGenerator({ initialLetter = "school" }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  // The ?letter= query param is the source of truth for external
+  // navigation (header CTA, homepage cards, guide CTAs, back/forward).
+  // initialLetter only seeds the first render (SSR); after that this
+  // component follows the live param via useSearchParams, and manual
+  // radio switches write the param through router.replace so the
+  // Next router state can never drift from the address bar. (The old
+  // code used history.replaceState for manual switches, so the router
+  // still believed ?letter=school was current and a header-CTA click
+  // to ?letter=school produced no prop/param change at all — the
+  // letter stayed on Workplace/EHCP/Follow-up.)
+  const paramLetter = searchParams?.get("letter");
   const validInitial = LETTER_TYPES.some((t) => t.id === initialLetter)
     ? initialLetter
     : "school";
@@ -242,17 +257,21 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
   }, [letterType]);
 
-  // Header CTA / in-page links change ?letter= without remounting:
-  // follow the query param so radio, preview and lock all switch.
-  const firstRenderRef = useRef(true);
+  // Header CTA / homepage cards / guide CTAs / back-forward change
+  // ?letter= without remounting: follow the live query param so the
+  // radio card, preview heading and lock all switch together. No
+  // first-render skip is needed — on mount paramLetter equals the
+  // seeded letterType, so the equality guard makes this a no-op.
+  // Manual radio switches set letterType first and then write the
+  // same value to the param, so this effect also no-ops for them
+  // (ticks are cleared exactly once, in handleLetterType).
   useEffect(() => {
-    if (firstRenderRef.current) { firstRenderRef.current = false; return; }
-    if (initialLetter && initialLetter !== letterType &&
-        LETTER_TYPES.some((t) => t.id === initialLetter)) {
-      handleLetterType(initialLetter);
+    if (paramLetter && paramLetter !== letterType &&
+        LETTER_TYPES.some((t) => t.id === paramLetter)) {
+      handleLetterType(paramLetter);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialLetter]);
+  }, [paramLetter]);
 
   // Once unlocked, no stale gate error may remain beside the buttons.
   useEffect(() => {
@@ -308,11 +327,13 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     // Clear any stale status (e.g. a paid-lock message) immediately,
     // and keep the URL in sync with the chosen letter.
     setStatus("");
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("letter", id);
-      window.history.replaceState(null, "", url.toString());
-    }
+    // Write ?letter= through the Next router (NOT history.replaceState)
+    // so router state, address bar and letterType always agree; that
+    // is what makes a later header-CTA click to ?letter=school a real
+    // param change the effect above can follow.
+    const params = new URLSearchParams(searchParams?.toString() || "");
+    params.set("letter", id);
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     markUpdated();
   }
 

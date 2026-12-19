@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import LetterGenerator from "../../components/LetterGenerator";
 import { CheckIcon, ScaleIcon } from "../../components/Icons";
 
@@ -55,7 +56,11 @@ export default function LetterGeneratorPage({ searchParams }) {
       </section>
 
       <section className="ws-container pb-14 sm:pb-16">
-        <LetterGenerator initialLetter={initialLetter} />
+        {/* Suspense: LetterGenerator reads useSearchParams so the
+            header CTA / card links can switch letters in-page. */}
+        <Suspense fallback={null}>
+          <LetterGenerator initialLetter={initialLetter} />
+        </Suspense>
       </section>
     </main>
   );
