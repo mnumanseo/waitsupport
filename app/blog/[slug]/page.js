@@ -10,10 +10,9 @@ import BlogCtaBanner from "@/components/BlogCtaBanner";
 // at all three placements in a guide; only heading, line, button text
 // and destination change per guide. No price in the banner: every
 // letter and tool is free during the launch period, behind the email
-// gate. The follow-up banner copy from the spec is not used yet
-// because there is no separate follow-up guide; the school-says-no
-// guide uses the SENCO banner, as the spec groups it with the SEN
-// guide.
+// gate. The school-says-no guide uses the spec's follow-up banner
+// copy, matching its example, sidebar and bottom banner, so the
+// whole guide leads to the Follow-up letter.
 const BANNERS = {
   "sen-support-without-diagnosis": {
     heading: "Turn this into a letter to your child's school",
@@ -22,10 +21,10 @@ const BANNERS = {
     href: "/letter-generator?letter=school",
   },
   "what-to-do-if-school-says-no": {
-    heading: "Turn this into a letter to your child's school",
-    line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter. Free during our launch period — enter your email to download.",
-    buttonText: "Build my SENCO letter",
-    href: "/letter-generator?letter=school",
+    heading: "No reply yet? Send a follow-up",
+    line: "Build a polite follow-up letter that restates your request and asks for a response. Free during our launch period — enter your email to download.",
+    buttonText: "Build my follow-up letter",
+    href: "/letter-generator?letter=followup",
   },
   "how-to-request-ehcp-assessment": {
     heading: "Write your EHCP assessment request",
