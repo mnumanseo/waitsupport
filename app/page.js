@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BLOGS } from "../lib/blogs";
+import FaqAccordion from "../components/FaqAccordion";
 import {
   ArrowRightIcon,
   BriefcaseIcon,
@@ -237,55 +238,49 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Floating letter preview — Approved Design v1 hero right side. */}
-        <div className="min-w-0 px-2 pb-3 pt-1 lg:px-0">
+        {/* Hero letter card — Approved Design v1 demo spec (QA-extracted). */}
+        <div className="ws-hero-letter-wrap">
+          <div className="ws-hero-float ws-hero-float-top">
+            <span className="ws-hero-float-icon"><CheckIcon className="h-[23px] w-[23px]" /></span>
+            <span>
+              <span className="ws-hero-float-title">Based on need</span>
+              <span className="ws-hero-float-text">Not on whether assessment has finished.</span>
+            </span>
+          </div>
           <div className="ws-hero-letter" aria-label="Preview of the free School SENCO letter">
-            <div className="flex items-start justify-between gap-3">
-              <span className="flex items-center gap-2.5">
-                <span className="ws-icon-badge">
-                  <MailIcon />
-                </span>
-                <span>
-                  <span className="block text-[15px] font-bold leading-tight text-[#0C2D4D]">
-                    School SENCO Letter
-                  </span>
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-[#0E9488]">
-                    WaitSupport — Support First
-                  </span>
-                </span>
-              </span>
-              <span className="ws-badge ws-badge-free">Free</span>
+            <div className="flex items-center justify-between gap-3">
+              <span className="ws-hero-kicker">School SENCO Letter</span>
+              <span className="ws-hero-free">Free</span>
             </div>
-            <div className="mt-5 space-y-3 text-[15px] leading-relaxed text-slate-700">
-              <p>Dear SENCO,</p>
-              <p className="font-bold text-[#0C2D4D]">
-                Subject: Request for SEN support for my child
-              </p>
-              <p>
-                I am writing to ask for SEN support for my child. My child is
-                waiting for an autism or ADHD assessment, and needs support
-                now, while we wait.
-              </p>
-              <p className="rounded-xl border-l-4 border-[#0E9488] bg-[#E6F4F2]/70 px-3.5 py-2.5 font-medium text-slate-800">
-                Under the SEND Code of Practice and the Children and Families
-                Act 2014, SEN support should be provided based on need, not a
-                diagnosis.
-              </p>
-              <p>
-                I am asking the school to put SEN support in place now, and to
-                meet with me to agree that support.
-              </p>
+            <p className="ws-hero-subject">
+              Request for SEN support while we <span className="block">wait</span>
+            </p>
+            <div className="ws-hero-skeleton" aria-hidden="true">
+              <span style={{ width: "94%" }} />
+              <span style={{ width: "78%" }} />
+              <span style={{ width: "94%" }} />
+              <span style={{ width: "58%" }} />
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C2D4D] px-3 py-1.5 text-xs font-bold text-white">
-                <CalendarIcon className="h-3.5 w-3.5" />
-                Review date agreed
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE8E2] bg-[#E6F4F2] px-3 py-1.5 text-xs font-bold text-[#0b7a70]">
-                <CheckIcon className="h-3.5 w-3.5" />
-                Editable before you send
-              </span>
+            <p className="ws-hero-legal">
+              <strong>Fixed legal wording:</strong> &ldquo;Under the SEND Code
+              of Practice and the Children and Families Act 2014, SEN support
+              should be provided based on need, not a diagnosis.&rdquo;
+            </p>
+            <div className="ws-hero-chips">
+              <span>Quiet space</span>
+              <span>Visual schedule</span>
+              <span>Clear instructions</span>
             </div>
+            <div className="ws-hero-chips ws-hero-chips-second">
+              <span>Review date</span>
+            </div>
+          </div>
+          <div className="ws-hero-float ws-hero-float-bottom">
+            <span className="ws-hero-float-icon"><ChecklistIcon className="h-[23px] w-[23px]" /></span>
+            <span>
+              <span className="ws-hero-float-title">You choose what applies</span>
+              <span className="ws-hero-float-text">Only ticked difficulties appear in your letter.</span>
+            </span>
           </div>
         </div>
         </div>
@@ -574,17 +569,7 @@ export default function HomePage() {
               <ArrowRightIcon className="h-5 w-5" />
             </Link>
           </div>
-          <div className="grid gap-3">
-            {FAQ_PREVIEW.map((item) => (
-              <details key={item.q} className="ws-card group px-6 py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#0C2D4D] [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <ChevronDownIcon className="h-5 w-5 flex-none text-[#0E9488] transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="ws-muted mt-3">{item.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion items={FAQ_PREVIEW} />
         </div>
       </section>
     </main>

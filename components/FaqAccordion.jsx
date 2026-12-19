@@ -51,7 +51,7 @@ export default function FaqAccordion({ items = [] }) {
                   style={{
                     flexShrink: 0,
                     transform: open ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 0.3s ease",
+                    transition: "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
                   <path
@@ -71,7 +71,7 @@ export default function FaqAccordion({ items = [] }) {
               style={{
                 display: "grid",
                 gridTemplateRows: open ? "1fr" : "0fr",
-                transition: "grid-template-rows 0.35s ease",
+                transition: "grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
               }}
             >
               <div style={{ overflow: "hidden", minHeight: 0 }}>
@@ -81,6 +81,8 @@ export default function FaqAccordion({ items = [] }) {
                     padding: "0 1.25rem 1.25rem",
                     lineHeight: 1.65,
                     color: "#475569",
+                    opacity: open ? 1 : 0,
+                    transition: "opacity 0.35s ease",
                   }}
                 >
                   {item.a}

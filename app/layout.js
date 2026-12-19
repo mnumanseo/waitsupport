@@ -1,6 +1,6 @@
 import "./globals.css";
 import { headers } from "next/headers";
-import { Open_Sans } from "next/font/google";
+import { Lora, Open_Sans } from "next/font/google";
 import { fullCodeForShort } from "@/lib/languages";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -8,6 +8,13 @@ import { siteUrl } from "@/lib/site-url";
 
 // Open Sans: self-hosted at build time by next/font, so no Google
 // Fonts request happens at runtime.
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-lora",
+});
+
 const openSans = Open_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -46,7 +53,7 @@ export default function RootLayout({ children }) {
   const lang = short === "en" ? "en-GB" : fullCodeForShort(short);
   return (
     <html lang={lang}>
-      <body className={`${openSans.className} min-h-screen bg-[#FAF7F2] text-slate-800 antialiased`}>
+      <body className={`${openSans.className} ${lora.variable} min-h-screen bg-[#FAF7F2] text-slate-800 antialiased`}>
         <SiteHeader />
         {children}
         <SiteFooter />
