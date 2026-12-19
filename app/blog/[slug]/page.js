@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }) {
       "@type": "Article",
       headline: post.title,
       description: post.metaDescription || post.excerpt,
-      author: author.realName ? { "@type": "Person", name: author.name } : { "@type": "Organization", name: "WaitSupport editorial team" },
+      author: author.isPublic ? { "@type": "Person", name: author.name } : { "@type": "Organization", name: "WaitSupport editorial team" },
       publisher: { "@type": "Organization", name: "WaitSupport" },
       datePublished: post.date,
       dateModified: post.updated || post.date,

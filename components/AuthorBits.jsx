@@ -21,25 +21,37 @@ function Initials({ initials, size = "md" }) {
   );
 }
 
+// Defensive: a bracketed placeholder must never render in public,
+// whatever object a caller passes in.
+function safeName(author) {
+  const n = String(author?.name || "").trim();
+  return !n || n.startsWith("[") || /author name/i.test(n)
+    ? "WaitSupport editorial team"
+    : n;
+}
+function safeInitials(author) {
+  return safeName(author) === "WaitSupport editorial team" ? "WS" : author.initials;
+}
+
 function AuthorName({ author, className = "" }) {
-  if (author.href) {
+  if (author.href && author.isPublic) {
     return (
       <Link
         href={author.href}
         className={`font-semibold text-[#0b7a70] underline decoration-[#0E9488]/40 underline-offset-2 hover:decoration-[#0E9488] ${className}`}
       >
-        {author.name}
+        {safeName(author)}
       </Link>
     );
   }
-  return <span className={`font-semibold text-[#0C2D4D] ${className}`}>{author.name}</span>;
+  return <span className={`font-semibold text-[#0C2D4D] ${className}`}>{safeName(author)}</span>;
 }
 
 // Top of every guide: byline box under the title.
 export function AuthorByline({ author }) {
   return (
     <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E9E1D3] bg-[#FBF8F1] px-4 py-3">
-      <Initials initials={author.initials} />
+      <Initials initials={safeInitials(author)} />
       <p className="min-w-0 text-sm leading-relaxed text-slate-600">
         By <AuthorName author={author} />
         <span className="block text-slate-500 sm:inline">
@@ -55,7 +67,7 @@ export function AuthorByline({ author }) {
 export function AuthorBox({ author }) {
   return (
     <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#E9E1D3] bg-[#FBF8F1] p-5 sm:flex-row sm:items-start sm:p-6">
-      <Initials initials={author.initials} size="lg" />
+      <Initials initials={safeInitials(author)} size="lg" />
       <div className="min-w-0">
         <p className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
           About the author
@@ -84,8 +96,8 @@ export function AuthorBox({ author }) {
 export function AuthorChip({ author }) {
   return (
     <span className="flex min-w-0 items-center gap-2 text-sm text-slate-600">
-      <Initials initials={author.initials} size="sm" />
-      <span className="truncate font-medium">{author.name}</span>
+      <Initials initials={safeInitials(author)} size="sm" />
+      <span className="truncate font-medium">{safeName(author)}</span>
     </span>
   );
 }
