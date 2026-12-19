@@ -244,13 +244,6 @@ export default function HomePage() {
 
         {/* Hero letter card — Approved Design v1 demo spec (QA-extracted). */}
         <div className="ws-hero-letter-wrap">
-          <div className="ws-hero-float ws-hero-float-top">
-            <span className="ws-hero-float-icon"><CheckIcon className="h-[23px] w-[23px]" /></span>
-            <span>
-              <span className="ws-hero-float-title">Based on need</span>
-              <span className="ws-hero-float-text">Not on whether assessment has finished.</span>
-            </span>
-          </div>
           <div className="ws-hero-letter" aria-label="Preview of the free School SENCO letter">
             <div className="flex items-center justify-between gap-3">
               <span className="ws-hero-kicker">School SENCO Letter</span>
@@ -278,13 +271,6 @@ export default function HomePage() {
             <div className="ws-hero-chips ws-hero-chips-second">
               <span>Review date</span>
             </div>
-          </div>
-          <div className="ws-hero-float ws-hero-float-bottom">
-            <span className="ws-hero-float-icon"><ChecklistIcon className="h-[23px] w-[23px]" /></span>
-            <span>
-              <span className="ws-hero-float-title">You choose what applies</span>
-              <span className="ws-hero-float-text">Only ticked difficulties appear in your letter.</span>
-            </span>
           </div>
         </div>
         </div>
