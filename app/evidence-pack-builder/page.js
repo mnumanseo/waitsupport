@@ -142,7 +142,7 @@ export default function EvidencePackBuilderPage() {
           <strong>Preview:</strong> the Evidence Pack Builder is part of the £19 pack.
           Checkout is not live yet, so you can look around and try the diary here,
           but downloads and exports unlock with the pack.{" "}
-          <Link href="/pack">See what is in the £19 pack →</Link>
+          <Link href="/pack">See what is in the Support Pack →</Link>
         </p>
         <p className="ws-notice" style={{ marginTop: "0.75rem" }}>
           Your diary is supporting evidence, never proof of diagnosis. Entries must
@@ -311,12 +311,12 @@ export default function EvidencePackBuilderPage() {
           <button type="button" className="ws-btn ws-btn-navy" aria-disabled="true"
             onClick={() => showLockNotice("Downloading your diary")}>
             <LockIcon />
-            Download diary — in the £19 pack
+            Download diary — in the Support Pack
           </button>
           <button type="button" className="ws-btn ws-btn-ghost" aria-disabled="true"
             onClick={() => showLockNotice("Exporting your diary")}>
             <LockIcon />
-            Export diary — in the £19 pack
+            Export diary — in the Support Pack
           </button>
         </p>
         <p>
@@ -412,7 +412,7 @@ export default function EvidencePackBuilderPage() {
         </article>
 
         <article className="ws-card" style={{ marginTop: "1rem" }}>
-          <span className="ws-badge ws-badge-pack">In the £19 pack</span>
+          <span className="ws-badge ws-badge-pack">In the Support Pack</span>
           <h3>Ready replies — teaser</h3>
           <p>
             The full script includes ready-made replies for the answers parents hear
@@ -430,7 +430,7 @@ export default function EvidencePackBuilderPage() {
         </article>
 
         <article className="ws-card" style={{ marginTop: "1rem" }}>
-          <span className="ws-badge ws-badge-pack">In the £19 pack</span>
+          <span className="ws-badge ws-badge-pack">In the Support Pack</span>
           <h3>{MEETING_SCRIPT.afterMeeting.title} — teaser</h3>
           <p>
             After the meeting, the pack gives you a short follow-up email template
@@ -441,7 +441,7 @@ export default function EvidencePackBuilderPage() {
             <button type="button" className="ws-btn ws-btn-ghost" aria-disabled="true"
               onClick={() => showLockNotice("Copying the follow-up email")}>
               <LockIcon />
-              Copy follow-up email — in the £19 pack
+              Copy follow-up email — in the Support Pack
             </button>
           </p>
         </article>
@@ -488,7 +488,7 @@ export default function EvidencePackBuilderPage() {
               Get my free School SENCO letter
             </Link>
             <Link href="/pack" className="ws-btn ws-btn-ghost">
-              See the £19 pack
+              See the Support Pack
             </Link>
           </p>
         </div>

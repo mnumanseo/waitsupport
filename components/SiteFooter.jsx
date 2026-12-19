@@ -10,7 +10,7 @@ const COLUMNS = [
     links: [
       { href: "/letter-generator", label: "Support Letter Generator" },
       { href: "/evidence-pack-builder", label: "Evidence Pack Builder" },
-      { href: "/pack", label: "The £19 Pack" },
+      { href: "/pack", label: "Support Pack" },
     ],
   },
   {

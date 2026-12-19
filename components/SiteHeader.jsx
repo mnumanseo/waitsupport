@@ -8,7 +8,7 @@ import { CloseIcon, LogoMark, MenuIcon } from "./Icons";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/letter-generator", label: "Letter Generator" },
-  { href: "/pack", label: "£19 Pack" },
+  { href: "/pack", label: "Support Pack" },
   { href: "/evidence-pack-builder", label: "Evidence Pack Builder" },
   { href: "/blog", label: "Guides" },
   { href: "/faqs", label: "FAQs" },

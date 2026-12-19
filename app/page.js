@@ -40,7 +40,7 @@ const LETTER_CARDS = [
   {
     id: "workplace",
     icon: BriefcaseIcon,
-    badge: "£19 pack",
+    badge: "Support Pack",
     badgeClass: "ws-badge-pack",
     audience: "For adults at work",
     title: "Workplace Adjustments Letter",
@@ -49,7 +49,7 @@ const LETTER_CARDS = [
   {
     id: "ehcp",
     icon: FileIcon,
-    badge: "£19 pack",
+    badge: "Support Pack",
     badgeClass: "ws-badge-pack",
     audience: "For parents",
     title: "EHCP Request Letter",
@@ -58,7 +58,7 @@ const LETTER_CARDS = [
   {
     id: "followup",
     icon: FollowupIcon,
-    badge: "£19 pack",
+    badge: "Support Pack",
     badgeClass: "ws-badge-pack",
     audience: "For parents & adults",
     title: "Follow-up Letter",
@@ -237,7 +237,7 @@ export default function HomePage() {
               <ArrowRightIcon className="h-5 w-5" />
             </Link>
             <Link href="/pack" className="ws-btn ws-btn-ghost">
-              See the £19 pack
+              See the Support Pack
             </Link>
           </div>
         </div>
@@ -413,7 +413,7 @@ export default function HomePage() {
       </section>
 
       {/* £19 pack summary */}
-      <section className="bg-[#0C2D4D]" aria-label="The £19 pack">
+      <section className="bg-[#0C2D4D]" aria-label="The Support Pack">
         <div className="ws-container ws-section grid items-start gap-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">

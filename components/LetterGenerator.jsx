@@ -651,7 +651,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                     {t.free ? (
                       <span className="ws-badge ws-badge-free">FREE</span>
                     ) : (
-                      <span className="ws-badge ws-badge-pack">£19 PACK</span>
+                      <span className="ws-badge ws-badge-pack">SUPPORT PACK</span>
                     )}
                   </span>
                   <span className="mt-1 block font-bold text-[#0C2D4D]">{t.title}</span>
@@ -977,7 +977,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
               {isFree ? (
                 <span className="ws-badge ws-badge-free">FREE</span>
               ) : (
-                <span className="ws-badge ws-badge-pack">£19 PACK</span>
+                <span className="ws-badge ws-badge-pack">SUPPORT PACK</span>
               )}
             </div>
 
@@ -1118,7 +1118,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                     aria-disabled={locked}
                     title={
                       !isFree
-                        ? "In the £19 pack — checkout is not live yet"
+                        ? "In the Support Pack — checkout is not live yet"
                         : locked
                           ? "Enter your email and tick consent to unlock"
                           : undefined

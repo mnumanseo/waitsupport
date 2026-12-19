@@ -80,7 +80,7 @@ export default function AboutUsPage() {
         <p>
           Use the <Link href="/letter-generator?letter=school">Support Letter Generator</Link> to make your first School SENCO
           letter free, in exchange for an email address. The{" "}
-          <Link href="/pack">Full Pack (£19, one-time)</Link> adds the Workplace letter, the EHCP
+          <Link href="/pack">Support Pack</Link> adds the Workplace letter, the EHCP
           Section 36 request, the Access to Work Helper, a Follow-up / Escalation letter, the
           Evidence Diary, the School Meeting Script, and the Assessment Prep Checklist. The{" "}
           <Link href="/evidence-pack-builder">Evidence Pack Builder</Link> helps you gather your
