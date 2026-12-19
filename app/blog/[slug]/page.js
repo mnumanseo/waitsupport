@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOGS } from "@/lib/blogs";
+import { siteUrl } from "@/lib/site-url";
 import { ArrowRightIcon } from "@/components/Icons";
 
 export function generateStaticParams() {
@@ -36,8 +37,45 @@ export default function BlogPostPage({ params }) {
     "how-to-keep-an-evidence-diary": { text: "The Evidence Diary is in the Support Pack. You can preview the Evidence Pack Builder now.", href: "/evidence-pack-builder", label: "Preview the Evidence Pack Builder" },
   };
   const cta = CTA[post.slug] || CTA["sen-support-without-diagnosis"];
+  // Sidebar card follows the guide's audience: the workplace guide
+  // points to the workplace letter, never the school SENCO letter.
+  const SIDEBAR = {
+    "sen-support-without-diagnosis": { heading: "Start with the free letter", text: "Ask the school for SEN support based on need while assessment is still pending.", href: "/letter-generator?letter=school", label: "Create free SENCO letter" },
+    "how-to-request-ehcp-assessment": { heading: "Request an assessment", text: "The EHCP request letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=ehcp", label: "Preview the EHCP letter" },
+    "workplace-reasonable-adjustments": { heading: "Ask for adjustments", text: "The Workplace Reasonable Adjustments letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=workplace", label: "Preview the Workplace letter" },
+    "what-to-do-if-school-says-no": { heading: "Follow up in writing", text: "The Follow-up / Escalation letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=followup", label: "Preview the Follow-up letter" },
+    "how-to-keep-an-evidence-diary": { heading: "Start your diary", text: "Build dated notes of what happened, what it affected and what helped.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
+  };
+  const sidebar = SIDEBAR[post.slug] || SIDEBAR["sen-support-without-diagnosis"];
+  const base = siteUrl();
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.title,
+      description: post.excerpt,
+      author: { "@type": "Organization", name: "WaitSupport" },
+      publisher: { "@type": "Organization", name: "WaitSupport" },
+      datePublished: post.date,
+      dateModified: post.updated || post.date,
+      mainEntityOfPage: `${base}/blog/${post.slug}`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: base },
+        { "@type": "ListItem", position: 2, name: "Guides", item: `${base}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: `${base}/blog/${post.slug}` },
+      ],
+    },
+  ];
   return (
     <main className="ws-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <section className="ws-section">
         {/* One aligned article column: back link, article, CTA and
             related guides all share the same width and left edge. */}
@@ -54,10 +92,15 @@ export default function BlogPostPage({ params }) {
           <article className="ws-card mt-5 p-6 sm:p-10">
             <p className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
               Guide · {formatDate(post.date)} · {post.readMinutes} min read
+              {post.jurisdiction ? ` · ${post.jurisdiction}` : ""}
             </p>
             <h1 className="mt-3 text-[32px] font-bold leading-[1.15] tracking-tight text-[#0C2D4D] sm:text-[40px]">
               {post.title}
             </h1>
+            <p className="mt-3 text-sm text-slate-500">
+              Written by WaitSupport · Last reviewed{" "}
+              {formatDate(post.updated || post.date)}
+            </p>
             <p className="ws-lead mt-4">{post.excerpt}</p>
             <div
               className="content-html mt-6"
@@ -93,15 +136,15 @@ export default function BlogPostPage({ params }) {
               cards, stacks below the article on mobile. */}
           <aside aria-label="Guide sidebar" className="space-y-4 self-start lg:sticky lg:top-[102px]">
             <div className="rounded-[20px] bg-[#0C2D4D] p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-white">Start with the free letter</h2>
+              <h2 className="text-lg font-bold text-white">{sidebar.heading}</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-[#c9d9e6]">
-                Ask the school for SEN support based on need while assessment is still pending.
+                {sidebar.text}
               </p>
               <Link
-                href="/letter-generator?letter=school"
+                href={sidebar.href}
                 className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0C2D4D] transition-colors duration-150 hover:bg-[#D9F2EE]"
               >
-                Create free SENCO letter
+                {sidebar.label}
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
             </div>

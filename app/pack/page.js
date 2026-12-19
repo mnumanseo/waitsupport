@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { BRAND, PACK_ITEMS } from "../../lib/brand";
+import { PACK_ITEMS } from "../../lib/brand";
+import { siteUrl } from "../../lib/site-url";
 import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
 export const metadata = {
   title: "Support Pack — WaitSupport",
   description:
-    "The free School SENCO letter for everyone, plus the Support Pack — £19 one-time: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, evidence diary, school meeting script and assessment prep checklist.",
+    "The free School SENCO letter for everyone, plus the Support Pack — £19 one-time, nine pieces: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist.",
 };
 
 // Who each item is for. Teaser copy only — no full letter text.
@@ -18,7 +19,66 @@ const WHO_FOR = {
   "evidence-diary": "Parents and adults — for school, work or assessment",
   "meeting-script": "Parents — for a school meeting",
   "assessment-prep": "Parents — for the assessment",
+  "developmental-timeline": "Parents — for the assessment",
+  "documents-checklist": "Parents — for meetings and the assessment",
 };
+
+// The actual format of each piece, as it works on this site.
+const FORMAT = {
+  school: "Letter generator — copy, or download as PDF or Word",
+  workplace: "Letter generator — copy, or download as PDF or Word",
+  ehcp: "Letter generator — copy, or download as PDF or Word",
+  "access-to-work": "Guided helper in the Evidence Pack Builder",
+  followup: "Letter generator — copy, or download as PDF or Word",
+  "evidence-diary": "Printable diary template in the Evidence Pack Builder",
+  "meeting-script": "Script and checklist in the Evidence Pack Builder",
+  "assessment-prep": "Checklist in the Evidence Pack Builder",
+  "developmental-timeline": "Write-in prompts in the Evidence Pack Builder",
+  "documents-checklist": "Checklist in the Evidence Pack Builder",
+};
+
+// The nine paid pieces, each listed separately. The Assessment Prep
+// Checklist, Developmental Timeline and Documents Checklist are three
+// separate pieces, so the combined catalogue entry is expanded here.
+// The free School SENCO letter is shown first and is not counted.
+const DISPLAY_ITEMS = PACK_ITEMS.flatMap((item) => {
+  if (item.id === "ehcp") {
+    return [
+      {
+        ...item,
+        teasers: [
+          "Ask the Local Authority for an EHC needs assessment.",
+          "Sets out both parts of the section 36 test: (1) your child has or may have SEN, and (2) it may be necessary for special educational provision to be made in accordance with an EHC plan.",
+          "Lists what the school has already tried.",
+        ],
+      },
+    ];
+  }
+  if (item.id !== "assessment-prep") return [item];
+  return [
+    {
+      id: "assessment-prep",
+      title: "Assessment Prep Checklist",
+      free: false,
+      paid: true,
+      teasers: ["A checklist of what to take to an assessment."],
+    },
+    {
+      id: "developmental-timeline",
+      title: "Developmental Timeline",
+      free: false,
+      paid: true,
+      teasers: ["Timeline prompts from pregnancy and birth through nursery and school."],
+    },
+    {
+      id: "documents-checklist",
+      title: "Documents Checklist",
+      free: false,
+      paid: true,
+      teasers: ["A documents checklist: reports, referral letter, diary and meeting notes."],
+    },
+  ];
+});
 
 function Tick() {
   return (
@@ -37,8 +97,23 @@ function Tick() {
 }
 
 export default function PackPage() {
+  const base = siteUrl();
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: base },
+      { "@type": "ListItem", position: 2, name: "Support Pack", item: `${base}/pack` },
+    ],
+  };
+  const paidCount = DISPLAY_ITEMS.filter((item) => item.paid).length;
+  let paidIndex = 0;
   return (
     <main className="ws-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <section className="ws-section">
         <p className="ws-eyebrow">The Support Pack</p>
         <h1 className="ws-h1">The free letter, plus the Support Pack</h1>
@@ -52,11 +127,7 @@ export default function PackPage() {
           <p className="ws-h2" style={{ marginTop: 0 }}>
             £19 one-time
           </p>
-          <p>
-            One payment of £19 — not a subscription, and not per letter. Stripe fees
-            (about 1.5% + 20p) apply when checkout goes live, and the price you see
-            is what you pay: £19 in total, nothing added on top.
-          </p>
+          <p>£19 in total, nothing added. One payment — not a subscription, and not per letter.</p>
           <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
             Checkout is not live yet — nothing on this page takes payment. This page
             shows exactly what is included.
@@ -71,25 +142,32 @@ export default function PackPage() {
 
       <section className="ws-section" style={{ paddingTop: 0 }} aria-label="What is inside">
         <p className="ws-eyebrow">What is inside</p>
-        <h2 className="ws-h2 mt-3">What is inside the pack</h2>
+        <h2 className="ws-h2 mt-3">What is inside the pack — nine pieces</h2>
         <p>
           The School SENCO letter below is free for everyone and is not part of the
-          paid pack. Everything marked as included is in the Support Pack.
+          paid pack. The Support Pack contains the nine pieces numbered 1 to 9 below,
+          each listed separately. School and EHCP pieces cover England; workplace
+          pieces cover England, Scotland and Wales.
         </p>
         <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
-          {PACK_ITEMS.map((item) => (
+          {DISPLAY_ITEMS.map((item) => {
+            const pieceNumber = item.paid ? ++paidIndex : null;
+            return (
             <article key={item.id} className="ws-card">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="ws-h3 min-w-0">{item.title}</h3>
                 {item.free ? (
                   <span className="ws-badge ws-badge-free">Free for everyone</span>
                 ) : (
-                  <span className="ws-badge ws-badge-pack">In the Support Pack</span>
+                  <span className="ws-badge ws-badge-pack">
+                    Piece {pieceNumber} of {paidCount}
+                  </span>
                 )}
               </div>
               <p>
                 <strong>{WHO_FOR[item.id]}</strong>
               </p>
+              <p>{FORMAT[item.id]}</p>
               <ul className="ws-tick-list">
                 {item.teasers.map((t) => (
                   <li key={t} className="ws-tick">
@@ -106,7 +184,8 @@ export default function PackPage() {
                 </p>
               )}
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -159,39 +238,34 @@ export default function PackPage() {
         <p className="ws-eyebrow">After the free letter</p>
         <h2 className="ws-h2">What happens after you get the free letter</h2>
         <p>
-          Email delivery is not connected yet, so no emails are sent today.
-          When it goes live, the plan is three short emails over the first week
-          after the free letter. Here is what each one will say.
+          Email delivery is not connected yet, so no emails are sent today — download
+          or copy your letter before you close the tab. When email delivery goes live,
+          your letter and a few short follow-up emails will be sent to the address you
+          give, each with an unsubscribe link.
         </p>
         <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
           <article className="ws-card">
-            <span className="ws-badge ws-badge-free">Day 0</span>
-            <h3>Your free letter is ready</h3>
+            <h3>Send it, and keep a copy</h3>
             <p>
-              This planned email will explain what the letter asks
-              for, how to send it to the SENCO — by email or printed — and why you
-              should keep a copy and write down the date you sent it.
+              Send the letter to the SENCO by email or printed, keep a copy for
+              yourself, and write down the date you sent it.
             </p>
           </article>
           <article className="ws-card">
-            <span className="ws-badge ws-badge-free">Day 3</span>
-            <h3>Getting ready for the school meeting</h3>
+            <h3>Get ready for the meeting</h3>
             <p>
-              The school will often ask for a meeting. This planned email will explain how to
-              prepare: write down the 2 or 3 changes that would help most, start a
-              short diary of what happens and what helps, and take your notes to the
-              meeting. It points to the School Meeting Script in the Support Pack.
+              The school will often ask for a meeting. Write down the 2 or 3 changes
+              that would help most, and start short, dated notes of what happens and
+              what helps. The Evidence Diary and School Meeting Script in the Support
+              Pack are made for this.
             </p>
           </article>
           <article className="ws-card">
-            <span className="ws-badge ws-badge-free">Day 7</span>
             <h3>If you have not heard back</h3>
             <p>
-              If the school has not replied, this planned email will explain what to do next: send
-              a short follow-up letter, ask for the reasons for the decision in
-              writing, and ask for the next step. It will explain what the Follow-up /
-              Escalation Letter in the Support Pack does, and how to unsubscribe from
-              these emails at any time.
+              Send a short follow-up, ask for the reasons for the decision in writing,
+              and ask for the next step. The Follow-up / Escalation Letter in the
+              Support Pack helps you do that calmly and clearly.
             </p>
           </article>
         </div>
@@ -229,7 +303,18 @@ export default function PackPage() {
               <Tick />
               <span>
                 <strong>Not legal advice.</strong> This is general information, not
-                legal or medical advice.
+                legal or medical advice. At work, an employer&apos;s duty to make
+                reasonable adjustments under the Equality Act 2010 applies where a
+                person meets the Act&apos;s disability definition and the employer
+                knows, or could reasonably be expected to know, about it.
+              </span>
+            </li>
+            <li className="ws-tick">
+              <Tick />
+              <span>
+                <strong>Access and refunds.</strong> How long pack access lasts and
+                the refund terms will be confirmed and shown before you pay, when
+                checkout goes live. Nothing is taken today.
               </span>
             </li>
           </ul>
@@ -242,9 +327,7 @@ export default function PackPage() {
             </Link>
           </p>
         </div>
-        <p style={{ marginTop: "1.5rem" }}>
-          {BRAND.name} — {BRAND.tagline} · {BRAND.domain}
-        </p>
+        <p style={{ marginTop: "1.5rem" }}>WaitSupport — Support First</p>
       </section>
     </main>
   );

@@ -24,6 +24,32 @@ export default function BlogListPage() {
     BLOGS.find((post) => post.slug === "sen-support-without-diagnosis") ||
     BLOGS[0];
   const rest = BLOGS.filter((post) => post.slug !== featured.slug);
+  // Audience sections: parents first, then adults at work. The featured
+  // guide stays in its panel above and is not duplicated in the cards.
+  const parentGuides = rest.filter((post) => post.audience !== "adults");
+  const adultGuides = rest.filter((post) => post.audience === "adults");
+
+  const guideCard = (post) => (
+    <Link
+      key={post.slug}
+      href={`/blog/${post.slug}`}
+      className="ws-card group flex h-full flex-col transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(12,45,77,0.12)]"
+    >
+      <span className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
+        Guide · {post.readMinutes} min read
+        {post.jurisdiction ? ` · ${post.jurisdiction}` : ""}
+      </span>
+      <span className="ws-h3 mt-2">{post.title}</span>
+      <span className="ws-muted mt-2">{post.excerpt}</span>
+      <span className="mt-auto flex items-center justify-between gap-3 pt-5">
+        <span className="text-sm text-slate-500">{formatDate(post.date)}</span>
+        <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70]">
+          Read this guide
+          <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </span>
+    </Link>
+  );
 
   return (
     <main className="ws-container">
@@ -40,7 +66,8 @@ export default function BlogListPage() {
         <article className="ws-featured-guide mt-10 grid overflow-hidden rounded-[28px] shadow-[0_16px_40px_rgba(12,45,77,0.16)] lg:grid-cols-2">
           <div className="flex flex-col justify-center bg-[#0C2D4D] p-8 sm:p-12">
             <span className="inline-flex w-fit items-center rounded-full bg-[#D9F2EE] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b7a70]">
-              Start here · {formatDate(featured.date)} · {featured.readMinutes} min read
+              Start here · For parents · {featured.jurisdiction} ·{" "}
+              {formatDate(featured.date)} · {featured.readMinutes} min read
             </span>
             <h2 className="mt-6 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
               <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
@@ -76,29 +103,21 @@ export default function BlogListPage() {
         </article>
 
         {/* Remaining guide cards — same design as the homepage guides,
-            no featured images (Approved Design v1). */}
-        <div className="ws-grid-3 mt-8">
-          {rest.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="ws-card group flex h-full flex-col transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(12,45,77,0.12)]"
-            >
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
-                Guide · {post.readMinutes} min read
-              </span>
-              <span className="ws-h3 mt-2">{post.title}</span>
-              <span className="ws-muted mt-2">{post.excerpt}</span>
-              <span className="mt-auto flex items-center justify-between gap-3 pt-5">
-                <span className="text-sm text-slate-500">{formatDate(post.date)}</span>
-                <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70]">
-                  Read this guide
-                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </span>
-            </Link>
-          ))}
-        </div>
+            no featured images (Approved Design v1), grouped by audience
+            with a jurisdiction tag on each card. */}
+        <h2 className="ws-h2 mt-12">For parents</h2>
+        <p className="ws-muted mt-2 max-w-2xl">
+          School and EHCP guides for parents in England, while your child
+          waits for assessment.
+        </p>
+        <div className="ws-grid-3 mt-6">{parentGuides.map(guideCard)}</div>
+
+        <h2 className="ws-h2 mt-12">For adults at work</h2>
+        <p className="ws-muted mt-2 max-w-2xl">
+          Workplace guides for adults waiting for assessment, covering
+          England, Scotland and Wales.
+        </p>
+        <div className="ws-grid-3 mt-6">{adultGuides.map(guideCard)}</div>
 
         <div className="ws-card mt-10 p-6 text-center sm:p-8">
           <h2 className="ws-h2">Need to ask for support now?</h2>

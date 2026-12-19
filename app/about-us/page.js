@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
   title: "About Us — WaitSupport",
@@ -7,8 +8,32 @@ export const metadata = {
 };
 
 export default function AboutUsPage() {
+  const base = siteUrl();
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "WaitSupport",
+      slogan: "Support First",
+      url: base,
+      description:
+        "Support letters while you wait for an autism or ADHD assessment. School and EHCP content covers England; workplace content covers England, Scotland and Wales.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: base },
+        { "@type": "ListItem", position: 2, name: "About WaitSupport", item: `${base}/about-us` },
+      ],
+    },
+  ];
   return (
     <main className="ws-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <section className="ws-section">
       <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
         <p className="ws-eyebrow">About WaitSupport</p>
@@ -25,15 +50,37 @@ export default function AboutUsPage() {
 
         <h2>Support based on need, not diagnosis</h2>
         <p>
-          In the UK, SEN support in school should be based on need, not a diagnosis. The same
-          principle applies at work: small changes can help now, while an assessment is still
-          months away. A diagnosis can be useful, and it can explain a lot — but it is not the
-          door to support. Need is the door.
+          In England, SEN support in school should be based on need, not a diagnosis, and small
+          changes at work can help now too — our{" "}
+          <Link href="/blog/sen-support-without-diagnosis">SEN guide</Link> explains the school
+          side in full. SEN law is different in Scotland, Wales and Northern Ireland; workplace
+          content covers England, Scotland and Wales under the Equality Act 2010.
         </p>
         <p>
-          The Fonagy Review, published on 9 October 2026, made the same point: children, young
+          The{" "}
+          <a
+            href="https://www.gov.uk/government/collections/independent-review-into-mental-health-conditions-adhd-and-autism"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Fonagy Review
+          </a>
+          , published on 9 October 2026, made the same point: children, young
           people and adults should get support based on their needs while they wait, rather than
           waiting for an assessment to finish before anything changes.
+        </p>
+
+        <h2>Who runs WaitSupport</h2>
+        <p>
+          WaitSupport is a small, independent website — not part of the NHS, and not affiliated
+          with it. It makes plain-English, template-based support letters and simple tools for
+          people on a long wait for an autism or ADHD assessment. The letters follow fixed
+          templates with fixed legal wording; nothing is written by AI, and there is no chatbot.
+        </p>
+        <p>
+          Content is reviewed against the current law and guidance, and each guide shows its last
+          reviewed date. When the law or guidance changes, the affected pages and letters are
+          updated. WaitSupport gives general information, not legal or medical advice.
         </p>
 
         <h2>Who WaitSupport is for</h2>
@@ -67,8 +114,15 @@ export default function AboutUsPage() {
         <p>WaitSupport is not an assessment or diagnosis service. We do not diagnose autism or ADHD, and we do not provide medical advice.</p>
         <p>
           We are not a replacement for your GP, your clinician, or the free advice services that
-          exist for this. For SEN advice, contact your local SENDIASS service. For free legal
-          advice about SEN, contact IPSEA. For health concerns, speak to your GP.
+          exist for this. For SEN advice, contact your local{" "}
+          <a href="https://councilfordisabledchildren.org.uk/node/667" target="_blank" rel="noopener noreferrer">
+            SENDIASS
+          </a>{" "}
+          service. For free legal advice about SEN, contact{" "}
+          <a href="https://www.ipsea.org.uk/pages/category/what-we-do" target="_blank" rel="noopener noreferrer">
+            IPSEA
+          </a>
+          . For health concerns, speak to your GP.
         </p>
         <p>
           Our letters are templates. They are made in your browser, using fixed, plain-English
@@ -82,7 +136,8 @@ export default function AboutUsPage() {
           letter free, in exchange for an email address. The{" "}
           <Link href="/pack">Support Pack</Link> adds the Workplace letter, the EHCP
           Section 36 request, the Access to Work Helper, a Follow-up / Escalation letter, the
-          Evidence Diary, the School Meeting Script, and the Assessment Prep Checklist. The{" "}
+          Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the
+          Developmental Timeline and the Documents Checklist. The{" "}
           <Link href="/evidence-pack-builder">Evidence Pack Builder</Link> helps you gather your
           notes, timeline and documents in one place.
         </p>

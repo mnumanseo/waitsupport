@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
       <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
         <p className="ws-eyebrow">Privacy</p>
         <h1 className="ws-h1">Privacy Policy</h1>
-        <p>Last updated: 5 December 2026.</p>
+        <p>Last updated: 20 December 2026.</p>
         <p>
           WaitSupport is built to collect as little as possible. The letters are made in your
           browser, on your own device. The details you type into a letter are not sent to a server
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
         <ul>
           <li>
             <strong>Your email address</strong> — only if you ask for the free School SENCO letter,
-            to send you the letter and the Day 0, Day 3 and Day 7 follow-up emails.
+            to send you the letter and a few short follow-up emails.
           </li>
           <li>
             <strong>Your payment details, at checkout</strong> — only if you buy the Support Pack.
@@ -46,9 +46,9 @@ export default function PrivacyPolicyPage() {
         <p>
           Email delivery is not connected yet, so today we do not receive or store your email
           address and no emails are sent. When it goes live, if you give us your email address
-          for the free letter, we will use it to send the letter and three short follow-up emails
-          (on Day 0, Day 3 and Day 7) with practical next steps. Every email will have an
-          unsubscribe link. If you unsubscribe, we will stop emailing you.
+          for the free letter, we will use it to send the letter and a few short follow-up emails
+          with practical next steps. Every email will have an unsubscribe link. If you
+          unsubscribe, we will stop emailing you.
         </p>
         <p>
           We never sell your email address, and we never share it with anyone else for marketing.
@@ -89,11 +89,13 @@ export default function PrivacyPolicyPage() {
           for the full detail.
         </p>
 
-        <h2>Third parties</h2>
+        <h2>Third parties and processors</h2>
         <p>
-          The generator runs entirely in your browser, with no third-party tracking. When checkout
-          launches, the payment provider will handle your payment under its own privacy terms, and
-          this policy will be updated to name it.
+          The generator runs entirely in your browser, with no third-party tracking. Email
+          delivery and checkout are not connected yet, so no email or payment processor handles
+          your information today. Before either goes live, this policy will be updated to name
+          the provider, and the data controller details and a contact email address will be
+          shown here.
         </p>
 
         <h2>Changes to this policy</h2>

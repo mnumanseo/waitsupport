@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Cookie Policy — WaitSupport",
   description:
-    "WaitSupport sets no cookies for the letter generator. This policy explains the only cookies involved: the admin sign-in cookie and any future analytics.",
+    "WaitSupport sets no cookies for the letter generator or the Evidence Pack Builder, and they use no browser storage either.",
 };
 
 export default function CookiePolicyPage() {
@@ -11,24 +11,24 @@ export default function CookiePolicyPage() {
       <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
         <p className="ws-eyebrow">Cookies</p>
         <h1 className="ws-h1">Cookie Policy</h1>
-        <p>Last updated: 5 December 2026.</p>
+        <p>Last updated: 20 December 2026.</p>
         <p>
           A cookie is a small file stored on your device when you visit a website. This policy
           explains which cookies WaitSupport uses — and, for most visitors, the answer is none.
         </p>
 
-        <h2>The letter generator: no cookies</h2>
+        <h2>The letter generator and builder: no cookies, no browser storage</h2>
         <p>
           The Support Letter Generator and the Evidence Pack Builder run entirely in your browser.
-          They set no cookies, and they send nothing to a server. The details you type into a
-          letter stay on your own device.
+          They set no cookies, they use no local storage and no session storage, and they send
+          nothing to a server. Nothing you type is saved — download or copy your letter or notes
+          before closing the tab.
         </p>
 
-        <h2>The admin panel: one sign-in cookie</h2>
+        <h2>Admin sign-in</h2>
         <p>
-          The site has an admin panel, used only by the site owner to manage the site&apos;s
-          content. It uses a single session cookie to keep the owner signed in while they work.
-          Visitors never see the admin panel, and this cookie is never set for visitors.
+          A sign-in cookie is used only inside the site&apos;s admin area. It is never set for
+          visitors.
         </p>
 
         <h2>Analytics: none yet</h2>

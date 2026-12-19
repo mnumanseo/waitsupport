@@ -611,7 +611,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
       <p className="ws-lead">
         Tick what applies, add your details, and edit the letter in the live
         preview. Your letter is made in your browser — nothing you type is sent
-        or stored from this page.
+        or stored from this page. Nothing is saved — download or copy your letter before closing this tab.
       </p>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_30rem]">

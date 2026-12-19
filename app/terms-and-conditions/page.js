@@ -13,7 +13,7 @@ export default function TermsPage() {
       <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
         <p className="ws-eyebrow">Terms</p>
         <h1 className="ws-h1">Terms and Conditions</h1>
-        <p>Last updated: 5 December 2026.</p>
+        <p>Last updated: 20 December 2026.</p>
         <p>
           By using WaitSupport, you agree to these terms. Please read them. They are written in
           plain English on purpose.
@@ -23,23 +23,25 @@ export default function TermsPage() {
         <p>
           The first School SENCO letter is free, in exchange for an email address. Email
           delivery is not connected yet, so today your address is not sent to us or stored by
-          us, and no emails are sent — it only unlocks the letter in your browser. When email
-          delivery goes live, we will use that address to send you the letter and three short
-          follow-up emails (Day 0, Day 3 and Day 7), each with an unsubscribe link. See our{" "}
+          us, and no emails are sent — download or copy your letter before you close the tab.
+          When email delivery goes live, we will use that address to send you the letter and a
+          few short follow-up emails, each with an unsubscribe link. See our{" "}
           <Link href="/privacy-policy">Privacy Policy</Link> for how your email address is handled.
         </p>
 
         <h2>The Support Pack</h2>
         <p>
-          The Support Pack costs £19, as a one-time payment. It includes the Workplace Reasonable
-          Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the
-          Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, and the
-          Assessment Prep Checklist (including the Developmental Timeline and Documents Checklist).
-          The School SENCO letter is free and is not part of the paid pack.
+          The Support Pack is a one-time payment; the price is shown on the Support Pack page.
+          It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP
+          Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation
+          Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist,
+          the Developmental Timeline and the Documents Checklist. The School SENCO letter is
+          free and is not part of the paid pack.
         </p>
         <p>
           Checkout is not live yet, so no payment is taken today. When checkout goes live,
-          payment will be taken at checkout. The pack is for your own personal use.
+          payment will be taken at checkout, and how long pack access lasts will be shown
+          before you pay. The pack is for your own personal use.
         </p>
 
         <h2>Refunds</h2>
@@ -73,7 +75,7 @@ export default function TermsPage() {
           wording is not editable, so the letter stays accurate.
         </p>
         <p>
-          Do not use a letter to mislead anyone, and do not present a template letter as a letter
+          Do not use a letter to mislead anyone. Do not present a template letter as a letter
           written by a lawyer, a clinician, or the NHS.
         </p>
 

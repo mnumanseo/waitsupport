@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BLOGS } from "../lib/blogs";
+import { siteUrl } from "../lib/site-url";
 import FaqAccordion from "../components/FaqAccordion";
 import {
   ArrowRightIcon,
@@ -24,7 +25,7 @@ export const metadata = {
   title:
     "WaitSupport — Support First | Support letters while you wait for an autism or ADHD assessment",
   description:
-    "WaitSupport helps parents and adults in the UK who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Your first School SENCO letter is free.",
+    "WaitSupport helps parents in England and adults at work in England, Scotland and Wales who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Your first School SENCO letter is free.",
 };
 
 const LETTER_CARDS = [
@@ -177,7 +178,7 @@ const TRUST_POINTS = [
 const FAQ_PREVIEW = [
   {
     q: "Do I need a diagnosis to get support?",
-    a: "No. Support should be based on need, not a diagnosis. In school, SEN support should be given when a child needs more than the usual teaching. At work, you can ask for a conversation about reasonable adjustments without a diagnosis.",
+    a: "No. Support should be based on need, not a diagnosis — our SEN guide explains how this works in England, and you can ask for a conversation about reasonable adjustments at work without a diagnosis.",
   },
   {
     q: "How does a letter help?",
@@ -204,11 +205,31 @@ function Tick({ children, light = false }) {
   );
 }
 
+const SITUATIONS = [
+  { label: "School says wait for diagnosis", href: "/blog/sen-support-without-diagnosis" },
+  { label: "School said no", href: "/blog/what-to-do-if-school-says-no" },
+  { label: "Struggling at work", href: "/blog/workplace-reasonable-adjustments" },
+  { label: "Need an EHCP", href: "/blog/how-to-request-ehcp-assessment" },
+];
+
 export default function HomePage() {
   const guides = BLOGS.slice(0, 3);
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "WaitSupport",
+    slogan: "Support First",
+    url: siteUrl(),
+    description:
+      "Support letters while you wait for an autism or ADHD assessment. School and EHCP content covers England; workplace content covers England, Scotland and Wales.",
+  };
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
       {/* Compact hero — the generator lives on its own page. */}
       <section className="ws-container pb-10 pt-10 sm:pt-[52px]">
         {/* Columns start at the top (demo hero padding-top 52px): the
@@ -314,6 +335,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Situation routing — start from the problem, not the product. */}
+      <section className="ws-container pb-14" aria-label="Start from your situation">
+        <div className="ws-card">
+          <p className="ws-eyebrow">Start from your situation</p>
+          <h2 className="ws-h2 mt-3">What is happening right now?</h2>
+          <div className="ws-grid-2 mt-6">
+            {SITUATIONS.map((situation) => (
+              <Link
+                key={situation.href}
+                href={situation.href}
+                className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70] hover:underline hover:underline-offset-4"
+              >
+                {situation.label}
+                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Who it's for */}
       <section className="border-y border-[#EDE6DA] bg-white">
         <div className="ws-container ws-section">
@@ -324,6 +365,11 @@ export default function HomePage() {
           <p className="ws-lead mt-3 max-w-2xl">
             WaitSupport is built for a long NHS wait, where support is
             needed now and the assessment is still a long way off.
+          </p>
+          <p className="ws-muted mt-3 max-w-2xl">
+            School and EHCP content covers England — SEN law is different in
+            Scotland, Wales and Northern Ireland. Workplace content covers
+            England, Scotland and Wales under the Equality Act 2010.
           </p>
           <div className="ws-grid-2 mt-8">
             {WHO_FOR.map((group) => {
@@ -406,7 +452,7 @@ export default function HomePage() {
               The Support Pack
             </p>
             <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[34px]">
-              Nine pieces for £19 — paid once
+              Nine pieces, paid once
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-300">
               The School SENCO letter is free for everyone — you do not need
@@ -555,7 +601,7 @@ export default function HomePage() {
               Honest answers, including the limits of what a letter can do.
             </p>
             <Link href="/faqs" className="ws-btn ws-btn-ghost mt-6">
-              Read all 12 FAQs
+              Read all 14 FAQs
               <ArrowRightIcon className="h-5 w-5" />
             </Link>
           </div>

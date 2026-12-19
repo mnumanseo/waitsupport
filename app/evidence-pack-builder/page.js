@@ -35,7 +35,7 @@ function Tick() {
 }
 
 export default function EvidencePackBuilderPage() {
-  const [diaryCondition, setDiaryCondition] = useState("autism");
+  const [diaryContext, setDiaryContext] = useState("school");
   const [entry, setEntry] = useState({ when: "", where: "", what: "", affected: "", helped: "" });
   const [rows, setRows] = useState([]);
   const [entryError, setEntryError] = useState("");
@@ -45,7 +45,7 @@ export default function EvidencePackBuilderPage() {
   const [assessmentChecked, setAssessmentChecked] = useState({});
   const [atwAnswers, setAtwAnswers] = useState({});
 
-  const hints = DIARY_HINTS[diaryCondition] || DIARY_HINTS.autism;
+  const hints = DIARY_HINTS[diaryContext] || DIARY_HINTS.school;
 
   function setEntryField(name, value) {
     setEntry((prev) => ({ ...prev, [name]: value }));
@@ -136,8 +136,29 @@ export default function EvidencePackBuilderPage() {
         <p className="ws-lead">
           Gather your own notes and documents in one place, ready for a school
           meeting or an assessment. Everything on this page is made in your browser
-          — nothing is sent anywhere, and nothing is stored.
+          — nothing is sent anywhere, and nothing is stored. Nothing is saved — download or copy your notes before closing this tab.
         </p>
+        <p style={{ marginTop: "0.75rem" }}>
+          This guide covers England. SEN law is different in Scotland, Wales and
+          Northern Ireland.
+        </p>
+        <nav aria-label="On this page" style={{ marginTop: "1.25rem" }}>
+          <p className="ws-label">On this page</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.6rem" }}>
+            {[
+              { href: "#evidence-diary", label: "Evidence Diary" },
+              { href: "#developmental-timeline", label: "Developmental Timeline — for parents" },
+              { href: "#documents-checklist", label: "Documents Checklist" },
+              { href: "#school-meeting-script", label: "School Meeting Script" },
+              { href: "#assessment-prep", label: "Assessment Prep — for parents" },
+              { href: "#access-to-work-helper", label: "Access to Work Helper — for adults" },
+            ].map((item) => (
+              <a key={item.href} href={item.href} className="ws-chip">
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
         <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
           <strong>Preview:</strong> the Evidence Pack Builder is part of the Support Pack.
           Checkout is not live yet, so you can look around and try the diary here,
@@ -158,11 +179,13 @@ export default function EvidencePackBuilderPage() {
       </section>
 
       {/* (a) Evidence Diary */}
-      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Evidence Diary">
-        <p className="ws-eyebrow">Evidence Diary</p>
+      <section id="evidence-diary" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="Evidence Diary">
+        <p className="ws-eyebrow">Evidence Diary · For parents · For adults</p>
         <h2 className="ws-h2">Your blank diary — five columns</h2>
         <p>
-          Add one entry per event. The diary starts blank — nothing is pre-filled.
+          For parents noting what happens for their child, and for adults noting
+          what happens for themselves. Add one entry per event. The diary starts
+          blank — nothing is pre-filled.
         </p>
         <div
           style={{
@@ -195,28 +218,28 @@ export default function EvidencePackBuilderPage() {
         </div>
 
         <div className="ws-card" style={{ marginTop: "1.5rem" }}>
-          <p className="ws-label">Which condition are the notes about?</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.6rem" }} role="radiogroup" aria-label="Diary condition">
+          <p className="ws-label">What are the notes about?</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.6rem" }} role="radiogroup" aria-label="What the notes are about">
             {[
-              { id: "autism", label: "Autism" },
-              { id: "adhd", label: "ADHD" },
-              { id: "both", label: "Both (AuDHD)" },
+              { id: "school", label: "School" },
+              { id: "work", label: "Work" },
+              { id: "home", label: "Home" },
             ].map((o) => (
               <label
                 key={o.id}
                 className="ws-chip"
                 style={
-                  diaryCondition === o.id
+                  diaryContext === o.id
                     ? { cursor: "pointer", borderColor: "#0E9488", background: "#E6F4F2", fontWeight: 700, color: "#0C2D4D" }
                     : { cursor: "pointer" }
                 }
               >
                 <input
                   type="radio"
-                  name="diaryCondition"
+                  name="diaryContext"
                   value={o.id}
-                  checked={diaryCondition === o.id}
-                  onChange={() => setDiaryCondition(o.id)}
+                  checked={diaryContext === o.id}
+                  onChange={() => setDiaryContext(o.id)}
                   className="sr-only"
                   style={{ position: "absolute", opacity: 0, width: 1, height: 1 }}
                 />
@@ -342,12 +365,12 @@ export default function EvidencePackBuilderPage() {
       </section>
 
       {/* (b) Developmental Timeline */}
-      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Developmental Timeline">
-        <p className="ws-eyebrow">Developmental Timeline</p>
+      <section id="developmental-timeline" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="Developmental Timeline">
+        <p className="ws-eyebrow">Developmental Timeline · For parents</p>
         <h2 className="ws-h2">Developmental Timeline</h2>
         <p>
-          Write a few lines for each stage, in your own words. Leave any stage blank
-          if you do not remember it.
+          This section is for parents. Write a few lines about your child for each
+          stage, in your own words. Leave any stage blank if you do not remember it.
         </p>
         <div style={{ display: "grid", gap: "1rem", marginTop: "1.25rem" }}>
           {TIMELINE_PROMPTS.map((p, i) => (
@@ -364,12 +387,12 @@ export default function EvidencePackBuilderPage() {
       </section>
 
       {/* (c) Documents Checklist */}
-      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Documents Checklist">
-        <p className="ws-eyebrow">Documents Checklist</p>
+      <section id="documents-checklist" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="Documents Checklist">
+        <p className="ws-eyebrow">Documents Checklist · For parents</p>
         <h2 className="ws-h2">Documents Checklist</h2>
         <p>
-          Tick each document as you gather it. If you do not have one, leave it
-          blank — do not worry.
+          For parents gathering their child&rsquo;s documents. Tick each document as
+          you gather it. If you do not have one, leave it blank — do not worry.
         </p>
         <p aria-live="polite">
           <strong>{documentsDone} of {DOCUMENTS_CHECKLIST.length}</strong> documents gathered
@@ -378,8 +401,8 @@ export default function EvidencePackBuilderPage() {
       </section>
 
       {/* (d) School Meeting Script */}
-      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="School Meeting Script">
-        <p className="ws-eyebrow">School Meeting Script</p>
+      <section id="school-meeting-script" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="School Meeting Script">
+        <p className="ws-eyebrow">School Meeting Script · For parents</p>
         <h2 className="ws-h2">{MEETING_SCRIPT.title}</h2>
         <p>{MEETING_SCRIPT.intro}</p>
 
@@ -448,9 +471,10 @@ export default function EvidencePackBuilderPage() {
       </section>
 
       {/* (e) Assessment Prep Checklist */}
-      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Assessment Prep Checklist">
-        <p className="ws-eyebrow">Assessment Prep</p>
+      <section id="assessment-prep" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="Assessment Prep Checklist">
+        <p className="ws-eyebrow">Assessment Prep · For parents</p>
         <h2 className="ws-h2">{ASSESSMENT_CHECKLIST.title}</h2>
+        <p>This section is for parents preparing for their child&rsquo;s assessment.</p>
         <p>{ASSESSMENT_CHECKLIST.intro}</p>
         <p aria-live="polite">
           <strong>{assessmentDone} of {ASSESSMENT_CHECKLIST.items.length}</strong> items ready
@@ -459,9 +483,10 @@ export default function EvidencePackBuilderPage() {
       </section>
 
       {/* (f) Access to Work Helper */}
-      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Access to Work Helper">
-        <p className="ws-eyebrow">Access to Work Helper</p>
+      <section id="access-to-work-helper" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="Access to Work Helper">
+        <p className="ws-eyebrow">Access to Work Helper · For adults</p>
         <h2 className="ws-h2">{ACCESS_TO_WORK.title}</h2>
+        <p>For adults preparing to ask about support at work. Equality Act 2010 — England, Scotland and Wales.</p>
         <p>{ACCESS_TO_WORK.intro}</p>
         <div style={{ display: "grid", gap: "1rem", marginTop: "1.25rem" }}>
           {ACCESS_TO_WORK.questions.map((q, i) => (

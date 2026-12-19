@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FaqAccordion from "../../components/FaqAccordion";
+import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
   title: "FAQs — WaitSupport",
@@ -10,7 +11,7 @@ export const metadata = {
 const FAQS = [
   {
     q: "Do I need a diagnosis to get support?",
-    a: "No. Support should be based on need, not a diagnosis. In school, SEN support should be given when a child needs more than the usual teaching, whether or not they have a diagnosis. At work, you can ask for a conversation about reasonable adjustments without a diagnosis. A diagnosis can be useful, and it can explain a lot — but it is not the door to support. Need is the door.",
+    a: "No. Support should be based on need, not a diagnosis — our SEN guide explains how this works for schools in England, and at work you can ask for a conversation about reasonable adjustments without a diagnosis.",
   },
   {
     q: "How does a letter help?",
@@ -22,15 +23,15 @@ const FAQS = [
   },
   {
     q: "Is the first letter really free?",
-    a: "Yes. The first School SENCO letter is free, in exchange for an email address. There is no card, no trial, and no charge. We use the email address to send you the letter and three short follow-up emails (Day 0, Day 3 and Day 7). Every email has an unsubscribe link.",
+    a: "Yes. The first School SENCO letter is free, in exchange for an email address. There is no card, no trial, and no charge. Email delivery is not connected yet, so today your address only unlocks the letter in your browser — download or copy it before you close the tab. When email delivery goes live, we will send you the letter and a few short follow-up emails, each with an unsubscribe link.",
   },
   {
     q: "What is in the Support Pack?",
-    a: "The Support Pack is a one-time payment of £19. It includes the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, and the Assessment Prep Checklist (including the Developmental Timeline and Documents Checklist). The School SENCO letter is free and is not part of the paid pack.",
+    a: "The Support Pack is a one-time payment — the price is shown on the Support Pack page. It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents Checklist. The School SENCO letter is free and is not part of the paid pack.",
   },
   {
     q: "Is my data stored?",
-    a: "No. The letters are made in your browser, on your own device. The details you type into a letter — names, difficulties, school or employer details — are not sent to a server and are not stored by us. The only thing we keep is your email address, and only if you ask for the free letter. See our Privacy Policy for the full detail.",
+    a: "No. The letters are made in your browser, on your own device. The details you type into a letter — names, difficulties, school or employer details — are not sent to a server and are not stored by us. Email delivery is not connected yet, so the email address you type for the free letter is not sent to us or stored by us either. See our Privacy Policy for the full detail.",
   },
   {
     q: "Can I edit the letter?",
@@ -38,7 +39,7 @@ const FAQS = [
   },
   {
     q: "What if the school says no?",
-    a: "A no is not the end of the road. First, ask for the reasons in writing, and follow up in writing yourself. Inside the school, the path is SENCO, then Headteacher, then the Governors. Outside the school, your Local Authority SEND team can help, and SENDIASS gives free advice and support. IPSEA gives free legal advice about SEN. You can also ask for an EHC needs assessment yourself. Our guide on what to do if the school says no explains each step.",
+    a: "A no is not the end of the road. This answer covers England. First, ask for the reasons in writing, and follow up in writing yourself. Inside the school, the path is SENCO, then Headteacher, then the Governors. Outside the school, your Local Authority SEND team can help, and SENDIASS gives free advice and support. IPSEA gives free legal advice about SEN. You can also ask for an EHC needs assessment yourself. Our guide on what to do if the school says no explains each step.",
   },
   {
     q: "Does a GP write these letters?",
@@ -54,13 +55,34 @@ const FAQS = [
   },
   {
     q: "Do I need to create an account?",
-    a: "No. There are no accounts on WaitSupport. You use the generator in your browser, download your letter, and that is it. The only thing we ask for is an email address for the free letter, so we can send it to you.",
+    a: "No. There are no accounts on WaitSupport. You use the generator in your browser, download or copy your letter, and that is it. The only thing we ask for is an email address for the free letter — today it only unlocks the letter in your browser, and when email delivery goes live it will be used to send you the letter and a few short follow-up emails.",
+  },
+  {
+    q: "Do I have to tell my employer I'm waiting for an assessment?",
+    a: "You do not have to share a diagnosis, or the fact that you are waiting for an assessment, to start a conversation about what would help at work. You can describe the barrier and the change you are asking for — for example, written instructions, a quieter space, or regular breaks — without using a label. One limit to know: under the Equality Act 2010 (England, Scotland and Wales), an employer's duty to make reasonable adjustments applies where a person meets the Act's disability definition and the employer knows, or could reasonably be expected to know, about it. So telling your manager, HR or occupational health what is hard, in writing, matters — even if you never mention the assessment. A small number of safety-critical roles have their own disclosure rules; if that could apply to you, get advice first.",
+  },
+  {
+    q: "What if my employer asks for medical evidence?",
+    a: "An employer may ask for more information before agreeing adjustments. You can choose what to share: a short note about what is hard and what helps is often the most useful starting point, and if you have one, a GP fit note or a referral or waiting-list letter can support it. You do not have to hand over your full medical records. An occupational health referral is another common route, and it looks at how your health affects your work rather than at a label. Keep the focus on the effect on your day-to-day work and the change you are asking for. For Access to Work, GOV.UK says you do not need to be diagnosed with a condition to apply. If you are unsure what to share, get advice before you send anything.",
   },
 ];
 
 export default function FaqsPage() {
+  const base = siteUrl();
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: base },
+      { "@type": "ListItem", position: 2, name: "FAQs", item: `${base}/faqs` },
+    ],
+  };
   return (
     <main className="ws-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <section className="ws-section">
         <p className="ws-eyebrow">Questions &amp; answers</p>
         <h1 className="ws-h1">FAQs</h1>

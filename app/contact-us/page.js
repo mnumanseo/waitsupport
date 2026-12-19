@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm";
+import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
   title: "Contact Us — WaitSupport",
@@ -10,14 +11,38 @@ export const metadata = {
 // nothing is sent, stored, or put in the URL — there is no email
 // address connected yet.
 export default function ContactUsPage() {
+  const base = siteUrl();
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: base },
+      { "@type": "ListItem", position: 2, name: "Contact Us", item: `${base}/contact-us` },
+    ],
+  };
   return (
     <main className="ws-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <section className="ws-section">
       <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
         <p className="ws-eyebrow">Contact</p>
         <h1 className="ws-h1">Contact Us</h1>
         <p>
           Use the form below to prepare a message about the letters, the pack, and the site.
+        </p>
+        <p className="ws-notice ws-notice-amber">
+          If your child has been excluded or is at risk, contact{" "}
+          <a href="https://councilfordisabledchildren.org.uk/node/667" target="_blank" rel="noopener noreferrer">
+            SENDIASS
+          </a>{" "}
+          or{" "}
+          <a href="https://www.ipsea.org.uk/pages/category/what-we-do" target="_blank" rel="noopener noreferrer">
+            IPSEA
+          </a>{" "}
+          first — we cannot act urgently.
         </p>
         <p className="ws-notice ws-notice-amber">
           Our contact email address will be shown here at launch. Until then, you can
@@ -33,9 +58,15 @@ export default function ContactUsPage() {
         <h2>What we cannot do</h2>
         <p>
           We cannot give legal or medical advice, and we cannot chase the NHS, a school, an
-          employer, or a Local Authority on your behalf. For SEN advice, contact your local
-          SENDIASS service. For free legal advice about SEN, contact IPSEA. For health concerns,
-          speak to your GP.
+          employer, or a Local Authority on your behalf. For SEN advice, contact your local{" "}
+          <a href="https://councilfordisabledchildren.org.uk/node/667" target="_blank" rel="noopener noreferrer">
+            SENDIASS
+          </a>{" "}
+          service. For free legal advice about SEN, contact{" "}
+          <a href="https://www.ipsea.org.uk/pages/category/what-we-do" target="_blank" rel="noopener noreferrer">
+            IPSEA
+          </a>
+          . For health concerns, speak to your GP.
         </p>
       </article>
 

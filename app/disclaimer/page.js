@@ -11,9 +11,16 @@ export default function DisclaimerPage() {
       <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
         <p className="ws-eyebrow">Disclaimer</p>
         <h1 className="ws-h1">Disclaimer</h1>
-        <p>Last updated: 5 December 2026.</p>
+        <p>Last updated: 20 December 2026.</p>
         <p>
           WaitSupport is general information. It is not legal advice, and it is not medical advice.
+        </p>
+
+        <h2>Where this applies</h2>
+        <p>
+          School, SEN and EHCP content covers England — SEN law is different in Scotland, Wales
+          and Northern Ireland. Workplace content covers England, Scotland and Wales under the
+          Equality Act 2010.
         </p>
 
         <h2>Not legal advice</h2>
