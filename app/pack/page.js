@@ -159,15 +159,16 @@ export default function PackPage() {
         <p className="ws-eyebrow">After the free letter</p>
         <h2 className="ws-h2">What happens after you get the free letter</h2>
         <p>
-          When you ask for the free School SENCO letter, we send three short emails
-          over the first week. Here is what each one says.
+          Email delivery is not connected yet, so no emails are sent today.
+          When it goes live, the plan is three short emails over the first week
+          after the free letter. Here is what each one will say.
         </p>
         <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
           <article className="ws-card">
             <span className="ws-badge ws-badge-free">Day 0</span>
             <h3>Your free letter is ready</h3>
             <p>
-              Your School SENCO letter is attached. It explains what the letter asks
+              This planned email will explain what the letter asks
               for, how to send it to the SENCO — by email or printed — and why you
               should keep a copy and write down the date you sent it.
             </p>
@@ -176,7 +177,7 @@ export default function PackPage() {
             <span className="ws-badge ws-badge-free">Day 3</span>
             <h3>Getting ready for the school meeting</h3>
             <p>
-              The school will often ask for a meeting. This email explains how to
+              The school will often ask for a meeting. This planned email will explain how to
               prepare: write down the 2 or 3 changes that would help most, start a
               short diary of what happens and what helps, and take your notes to the
               meeting. It points to the School Meeting Script in the £19 pack.
@@ -186,9 +187,9 @@ export default function PackPage() {
             <span className="ws-badge ws-badge-free">Day 7</span>
             <h3>If you have not heard back</h3>
             <p>
-              If the school has not replied, this email explains what to do next: send
+              If the school has not replied, this planned email will explain what to do next: send
               a short follow-up letter, ask for the reasons for the decision in
-              writing, and ask for the next step. It explains what the Follow-up /
+              writing, and ask for the next step. It will explain what the Follow-up /
               Escalation Letter in the £19 pack does, and how to unsubscribe from
               these emails at any time.
             </p>

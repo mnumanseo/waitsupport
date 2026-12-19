@@ -1,14 +1,15 @@
+import ContactForm from "@/components/ContactForm";
+
 export const metadata = {
   title: "Contact Us — WaitSupport",
   description:
     "Contact WaitSupport with a question about a letter, the £19 pack, or the site. We cannot give legal or medical advice.",
 };
 
-// Server component only: the form submits to this same page (GET) and
-// the page shows a notice. Nothing is sent anywhere, stored anywhere,
-// or faked as sent — there is no email address connected yet.
-export default function ContactUsPage({ searchParams }) {
-  const submitted = searchParams?.submitted === "1";
+// The form is a client component that never submits anywhere:
+// nothing is sent, stored, or put in the URL — there is no email
+// address connected yet.
+export default function ContactUsPage() {
   return (
     <main className="ws-container">
       <section className="ws-section">
@@ -16,8 +17,7 @@ export default function ContactUsPage({ searchParams }) {
         <p className="ws-eyebrow">Contact</p>
         <h1 className="ws-h1">Contact Us</h1>
         <p>
-          Use the form below to get in touch. We read every message, and we reply to questions
-          about the letters, the pack, and the site.
+          Use the form below to prepare a message about the letters, the pack, and the site.
         </p>
         <p className="ws-notice ws-notice-amber">
           Our contact email address will be shown here at launch. Until then, you can
@@ -39,66 +39,7 @@ export default function ContactUsPage({ searchParams }) {
         </p>
       </article>
 
-      {submitted && (
-        <p
-          role="status"
-          className="ws-notice ws-notice-amber" style={{ marginTop: "1.5rem" }}
-        >
-          This form is not connected yet — email will be added at launch.
-        </p>
-      )}
-
-      <form method="get" action="/contact-us" className="ws-card" style={{ marginTop: "1.5rem", maxWidth: "52rem", marginInline: "auto" }}>
-        <input type="hidden" name="submitted" value="1" />
-        <div className="mb-4">
-          <label htmlFor="contact-name" className="ws-label">
-            Your name
-          </label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            className="ws-input"
-          />
-        </div>
-        <div className="mb-4">
-          <label htmlFor="contact-email" className="ws-label">
-            Your email
-          </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            className="ws-input"
-          />
-        </div>
-        <div className="mb-4">
-          <label htmlFor="contact-message" className="ws-label">
-            Your message
-          </label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows={6}
-            required
-            className="ws-input"
-          />
-        </div>
-        <button
-          type="submit"
-          className="ws-btn ws-btn-primary"
-        >
-          Send message
-        </button>
-        <p className="ws-notice" style={{ marginTop: "1rem" }}>
-          This form does not send anything yet. No message leaves your browser until
-          our contact email address is connected and shown here at launch.
-        </p>
-      </form>
+      <ContactForm />
       </section>
     </main>
   );
