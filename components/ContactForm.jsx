@@ -22,7 +22,7 @@ export default function ContactForm() {
     }
     setError("");
     setNotice(
-      "Thank you — your message is ready, but this form is not connected yet, so nothing has been sent. Our contact email address will be shown here at launch; please send your message then. Nothing you typed has left your browser or been stored."
+      "Thank you. This form does not send yet — nothing you type here is sent or stored."
     );
   }
 
@@ -53,8 +53,7 @@ export default function ContactForm() {
       )}
       <button type="submit" className="ws-btn ws-btn-primary">Send message</button>
       <p className="ws-notice" style={{ marginTop: "1rem" }}>
-        This form does not send anything yet. No message leaves your browser until
-        our contact email address is connected and shown here at launch.
+        This form does not send yet — nothing you type here is sent or stored.
       </p>
     </form>
   );
