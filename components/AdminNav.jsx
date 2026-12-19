@@ -14,6 +14,7 @@ export default function AdminNav() {
     { href: "/admin", label: "Dashboard" },
     { href: "/admin/pages", label: "Pages" },
     { href: "/admin/blogs", label: "Blogs" },
+    { href: "/admin/author", label: "Author" },
     { href: "/admin/users", label: "Users" },
     { href: "/", label: "Live Site" },
     { href: "/admin/settings/languages", label: "Settings" },

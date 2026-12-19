@@ -9,7 +9,7 @@ create extension if not exists pgcrypto;
 create table if not exists pages (
   id uuid primary key default gen_random_uuid(),
   slug text not null,
-  type text not null default 'tool' check (type in ('tool','foundational','hub','pillar','subpage','blog')),
+  type text not null default 'tool' check (type in ('tool','foundational','hub','pillar','subpage','blog','author')),
   parent_id uuid references pages(id) on delete cascade,
   title text,
   language_code text default 'en-US',

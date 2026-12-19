@@ -1,0 +1,29 @@
+Author page — panel steps (Roman Urdu + English)
+==================================================
+
+Author page /author par hai, lekin abhi PUBLIC nahi hai:
+noindex hai, sitemap mein nahi hai, site par kahin link nahi hai,
+aur guides ki byline abhi "WaitSupport editorial team" hi hai.
+Naam likhne se ye khud public nahi hoga.
+
+Panel mein naam/bio likhne ke steps:
+1. Pehle Supabase connected ho (Vercel env vars + redeploy).
+   Existing Supabase project par ek dafa SQL Editor mein
+   supabase/author-type.sql Run karo.
+2. /admin/login se sign in karo.
+3. Left menu mein "Author" par click karo.
+4. Author name likho. Role line optional hai — khaali choro ge
+   to kuch nazar nahi aayega. Initials khaali choro ge to naam
+   se khud ban jayenge. Bio ke 3 paragraph likho.
+5. "Save author profile" dabao.
+6. /author khol kar check karo.
+
+Jab naam final ho jaye aur tum kaho, tab hi byline /author par
+link hogi aur page sitemap mein jayega. Us se pehle nahi.
+
+English: /author exists but is not public (noindex, not in the
+sitemap, no site links, guide byline unchanged). Run
+supabase/author-type.sql once on an existing Supabase project,
+sign in at /admin/login, open Author in the left menu, write the
+name (role optional, initials auto from name if left empty) and
+bio paragraphs, then Save. Saving never publishes the page.
