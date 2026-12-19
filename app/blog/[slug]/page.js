@@ -124,7 +124,24 @@ export default function BlogPostPage({ params }) {
             <div className="ws-card rounded-[20px] p-6">
               <h2 className="text-lg font-bold text-[#0C2D4D]">Free help</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-                SENDIASS gives local SEN information, advice and support. IPSEA gives free legal advice about SEN.
+                <a
+                  href="https://councilfordisabledchildren.org.uk/node/667"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0b7a70] underline decoration-[#0E9488]/40 underline-offset-2 hover:decoration-[#0E9488]"
+                >
+                  SENDIASS
+                </a>{" "}
+                gives local SEN information, advice and support.{" "}
+                <a
+                  href="https://www.ipsea.org.uk/pages/category/what-we-do"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0b7a70] underline decoration-[#0E9488]/40 underline-offset-2 hover:decoration-[#0E9488]"
+                >
+                  IPSEA
+                </a>{" "}
+                gives free legal advice about SEN.
               </p>
             </div>
           </aside>
