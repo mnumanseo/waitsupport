@@ -21,9 +21,11 @@ export default function TermsPage() {
 
         <h2>The free letter</h2>
         <p>
-          The first School SENCO letter is free, in exchange for an email address. We use that
-          address to send you the letter and three short follow-up emails (Day 0, Day 3 and Day 7).
-          Every email has an unsubscribe link. See our{" "}
+          The first School SENCO letter is free, in exchange for an email address. Email
+          delivery is not connected yet, so today your address is not sent to us or stored by
+          us, and no emails are sent — it only unlocks the letter in your browser. When email
+          delivery goes live, we will use that address to send you the letter and three short
+          follow-up emails (Day 0, Day 3 and Day 7), each with an unsubscribe link. See our{" "}
           <Link href="/privacy-policy">Privacy Policy</Link> for how your email address is handled.
         </p>
 
@@ -36,7 +38,8 @@ export default function TermsPage() {
           The School SENCO letter is free and is not part of the paid pack.
         </p>
         <p>
-          Payment is taken at checkout. The pack is for your own personal use.
+          Checkout is not live yet, so no payment is taken today. When checkout goes live,
+          payment will be taken at checkout. The pack is for your own personal use.
         </p>
 
         <h2>Refunds</h2>
@@ -58,9 +61,8 @@ export default function TermsPage() {
           decision. We cannot promise any outcome.
         </p>
         <p>
-          Nothing on this site is legal advice or medical advice. The legal wording in our
-          templates is fixed and plain-English, and it should be finally checked by a UK
-          SEND/employment lawyer before you rely on it. See our{" "}
+          Nothing on this site is legal advice or medical advice. If your situation is complex,
+          get advice from a qualified professional before you rely on a template. See our{" "}
           <Link href="/disclaimer">Disclaimer</Link>.
         </p>
 

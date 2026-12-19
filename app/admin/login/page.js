@@ -41,17 +41,11 @@ export default function AdminLoginPage() {
 
   return (
     <div className="mx-auto w-full max-w-sm rounded-2xl border border-[#E9E1D3] bg-white p-7 shadow-[0_8px_28px_rgba(12,45,77,0.10)]">
-      <div className="mb-6 flex items-center gap-3">
+      <div className="mb-6">
+        {/* Full logo (mark + wordmark + tagline) at readable size —
+            no separate wordmark text duplicating it. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.svg" alt="" width="44" height="44" className="h-11 w-11" />
-        <span>
-          <span className="block text-lg font-bold leading-tight text-[#0C2D4D]">
-            WaitSupport
-          </span>
-          <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#0E9488]">
-            Support First
-          </span>
-        </span>
+        <img src="/logo.svg" alt="WaitSupport — Support First" width="220" height="50" className="h-12 w-auto" />
       </div>
       <h1 className="mb-1 text-2xl font-bold text-[#0C2D4D]">Admin sign in</h1>
       <p className="mb-6 text-sm text-slate-500">

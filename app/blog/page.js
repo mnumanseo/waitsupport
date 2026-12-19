@@ -40,7 +40,7 @@ export default function BlogListPage() {
         <article className="ws-featured-guide mt-10 grid overflow-hidden rounded-[28px] shadow-[0_16px_40px_rgba(12,45,77,0.16)] lg:grid-cols-2">
           <div className="flex flex-col justify-center bg-[#0C2D4D] p-8 sm:p-12">
             <span className="inline-flex w-fit items-center rounded-full bg-[#D9F2EE] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b7a70]">
-              Start here · {featured.readMinutes} min read
+              Start here · {formatDate(featured.date)} · {featured.readMinutes} min read
             </span>
             <h2 className="mt-6 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
               <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>

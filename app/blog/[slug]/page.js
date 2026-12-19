@@ -41,7 +41,8 @@ export default function BlogPostPage({ params }) {
       <section className="ws-section">
         {/* One aligned article column: back link, article, CTA and
             related guides all share the same width and left edge. */}
-        <div className="mx-auto w-full max-w-3xl" style={{ marginInline: "auto" }}>
+        <div className="mx-auto grid w-full max-w-[1114px] gap-10 lg:grid-cols-[minmax(0,760px)_300px] lg:gap-[54px]">
+          <div className="min-w-0">
           <Link
             href="/blog"
             className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70] hover:underline hover:underline-offset-4"
@@ -86,29 +87,47 @@ export default function BlogPostPage({ params }) {
             </Link>
           </div>
 
-          <section aria-label="Related guides" className="mt-12">
-            <p className="ws-eyebrow">Keep reading</p>
-            <h2 className="ws-h2 mt-3">Related guides</h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              {related.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/blog/${item.slug}`}
-                  className="ws-card group flex h-full flex-col transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(12,45,77,0.12)]"
-                >
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
-                    Guide · {item.readMinutes} min read
-                  </span>
-                  <span className="ws-h3 mt-2">{item.title}</span>
-                  <span className="ws-muted mt-2">{item.excerpt}</span>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-[#0b7a70]">
-                    Read this guide
-                    <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              ))}
+          </div>
+
+          {/* Demo Approved Design v1 right sidebar widget: 3 sticky
+              cards, stacks below the article on mobile. */}
+          <aside aria-label="Guide sidebar" className="space-y-4 self-start lg:sticky lg:top-[102px]">
+            <div className="rounded-[20px] bg-[#0C2D4D] p-6 shadow-sm">
+              <h2 className="text-lg font-bold text-white">Start with the free letter</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#c9d9e6]">
+                Ask the school for SEN support based on need while assessment is still pending.
+              </p>
+              <Link
+                href="/letter-generator?letter=school"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0C2D4D] transition-colors duration-150 hover:bg-[#D9F2EE]"
+              >
+                Create free SENCO letter
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
             </div>
-          </section>
+            <div className="ws-card rounded-[20px] p-6">
+              <h2 className="text-lg font-bold text-[#0C2D4D]">More guides</h2>
+              <ul className="mt-3 space-y-1">
+                {related.map((item) => (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/blog/${item.slug}`}
+                      className="group flex items-start justify-between gap-3 rounded-lg px-2 py-2 text-[15px] font-semibold text-slate-800 transition-colors duration-150 hover:bg-[#F4FAF9] hover:text-[#0b7a70]"
+                    >
+                      <span>{item.title}</span>
+                      <ArrowRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0E9488] transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="ws-card rounded-[20px] p-6">
+              <h2 className="text-lg font-bold text-[#0C2D4D]">Free help</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+                SENDIASS gives local SEN information, advice and support. IPSEA gives free legal advice about SEN.
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
     </main>

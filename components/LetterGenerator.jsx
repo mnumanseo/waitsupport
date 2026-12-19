@@ -165,6 +165,11 @@ export default function LetterGenerator({ initialLetter = "school" }) {
   const letterScrollRef = useRef(null);
   const [gateMessage, setGateMessage] = useState("");
   const [gateAttempted, setGateAttempted] = useState(false);
+  // Child name/age and adult name are kept separately so a round
+  // trip child -> workplace -> child restores them, while the
+  // child's name never appears in the adult letter.
+  const savedChildRef = useRef({ personName: "", childAge: "" });
+  const savedAdultRef = useRef({ personName: "" });
   const [emailBlurred, setEmailBlurred] = useState(false);
 
   const selectedType = LETTER_TYPES.find((t) => t.id === letterType) || LETTER_TYPES[0];
@@ -237,6 +242,32 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
   }, [letterType]);
 
+  // Header CTA / in-page links change ?letter= without remounting:
+  // follow the query param so radio, preview and lock all switch.
+  const firstRenderRef = useRef(true);
+  useEffect(() => {
+    if (firstRenderRef.current) { firstRenderRef.current = false; return; }
+    if (initialLetter && initialLetter !== letterType &&
+        LETTER_TYPES.some((t) => t.id === initialLetter)) {
+      handleLetterType(initialLetter);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialLetter]);
+
+  // Once unlocked, no stale gate error may remain beside the buttons.
+  useEffect(() => {
+    if (exportUnlocked) {
+      setGateMessage("");
+      setGateAttempted(false);
+      setStatus((prev) =>
+        prev.startsWith("Please enter a valid email") ||
+        prev.startsWith("Please tick the consent")
+          ? ""
+          : prev
+      );
+    }
+  }, [exportUnlocked]);
+
   function markUpdated() {
     setPreviewUpdated(true);
   }
@@ -252,7 +283,13 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     const wasAdult = letterType === "workplace";
     const willBeAdult = id === "workplace";
     if (wasAdult !== willBeAdult) {
-      setDetails((prev) => ({ ...prev, personName: "", childAge: "" }));
+      if (willBeAdult) {
+        savedChildRef.current = { personName: details.personName, childAge: details.childAge };
+        setDetails((prev) => ({ ...prev, personName: savedAdultRef.current.personName, childAge: "" }));
+      } else {
+        savedAdultRef.current = { personName: details.personName };
+        setDetails((prev) => ({ ...prev, ...savedChildRef.current }));
+      }
     }
     // Difficulty/adjustment ticks are per-letter context (school
     // ticks must not carry into the workplace letter, etc.).

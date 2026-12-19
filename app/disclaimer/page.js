@@ -23,8 +23,7 @@ export default function DisclaimerPage() {
           lawyer–client relationship.
         </p>
         <p>
-          The legal wording in our templates should be finally checked by a UK SEND/employment
-          lawyer before you rely on it. If your situation is complex, or if you are taking a formal
+          If your situation is complex, or if you are taking a formal
           step such as a Tribunal appeal, get advice first — from SENDIASS or IPSEA for SEN
           matters, or from a qualified adviser for employment matters.
         </p>

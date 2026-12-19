@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Privacy Policy — WaitSupport",
   description:
-    "How WaitSupport handles your information: letters are made in your browser, nothing is stored on a server, and your email is only used for the free letter and follow-up emails.",
+    "How WaitSupport handles your information: letters are made in your browser. Email delivery and checkout are not connected yet, so nothing you type is sent to or stored by us.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -19,16 +19,21 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <h2>What we collect</h2>
-        <p>We collect only two things:</p>
+        <p>
+          Right now, nothing. Email delivery and checkout are not connected yet, so the email
+          address you type for the free letter is not sent to us or stored by us — it only
+          unlocks the letter in your browser. No payments are taken today either.
+        </p>
+        <p>When those services go live, we will collect only two things:</p>
         <ul>
           <li>
-            <strong>Your email address</strong> — only if you ask for the free School SENCO letter.
-            We use it to send you the letter, and the Day 0, Day 3 and Day 7 follow-up emails.
+            <strong>Your email address</strong> — only if you ask for the free School SENCO letter,
+            to send you the letter and the Day 0, Day 3 and Day 7 follow-up emails.
           </li>
           <li>
             <strong>Your payment details, at checkout</strong> — only if you buy the £19 Full Pack.
-            Payments are taken by the checkout provider, not by us. We do not see or store your
-            card details.
+            Payments will be taken by the checkout provider, not by us. We will not see or store
+            your card details.
           </li>
         </ul>
         <p>
@@ -39,9 +44,11 @@ export default function PrivacyPolicyPage() {
 
         <h2>How we use your email address</h2>
         <p>
-          If you give us your email address for the free letter, we use it to send the letter and
-          three short follow-up emails (on Day 0, Day 3 and Day 7) with practical next steps. Every
-          email has an unsubscribe link. If you unsubscribe, we stop emailing you.
+          Email delivery is not connected yet, so today we do not receive or store your email
+          address and no emails are sent. When it goes live, if you give us your email address
+          for the free letter, we will use it to send the letter and three short follow-up emails
+          (on Day 0, Day 3 and Day 7) with practical next steps. Every email will have an
+          unsubscribe link. If you unsubscribe, we will stop emailing you.
         </p>
         <p>
           We never sell your email address, and we never share it with anyone else for marketing.
@@ -49,8 +56,9 @@ export default function PrivacyPolicyPage() {
 
         <h2>How long we keep it</h2>
         <p>
-          We keep your email address only while you are subscribed to the follow-up emails. If you
-          unsubscribe, or ask us to delete it, we delete it.
+          Today we hold no email addresses. When email delivery goes live, we will keep your
+          email address only while you are subscribed to the follow-up emails. If you
+          unsubscribe, or ask us to delete it, we will delete it.
         </p>
 
         <h2>Your rights (UK GDPR)</h2>
@@ -70,7 +78,8 @@ export default function PrivacyPolicyPage() {
         <p>
           This site is used by parents and guardians on behalf of children, and by adults for
           themselves. We do not knowingly collect personal data directly from children. If you are
-          a parent using the site for your child, the only personal data involved is your own email
+          a parent using the site for your child, no personal data leaves your browser today; when
+          email delivery goes live, the only personal data involved will be your own email
           address.
         </p>
 
