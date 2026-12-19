@@ -74,7 +74,7 @@ insert into variables (id, section_id, name, value_html, sort_order) values
 ('20000000-0000-0000-0000-000000000012', '10000000-0000-0000-0000-000000000006', 'hero_heading', '<h1>Privacy Policy</h1>', 0),
 ('20000000-0000-0000-0000-000000000013', '10000000-0000-0000-0000-000000000007', 'hero_heading', '<h1>Terms &amp; Conditions</h1>', 0),
 ('20000000-0000-0000-0000-000000000014', '10000000-0000-0000-0000-000000000008', 'hero_heading', '<h1>Disclaimer</h1>', 0),
-('20000000-0000-0000-0000-000000000015', '10000000-0000-0000-0000-000000000009', 'disclaimer_body', '<p>This is general information, not legal or medical advice. WaitSupport letters help you ask for support — they do not guarantee support, and they are not a diagnosis.</p>', 0),
+('20000000-0000-0000-0000-000000000015', '10000000-0000-0000-0000-000000000009', 'disclaimer_body', '<p>This is general information, not legal or medical advice. WaitSupport letters help you ask for support clearly and in writing, and they are not a diagnosis.</p>', 0),
 ('20000000-0000-0000-0000-000000000016', '10000000-0000-0000-0000-000000000010', 'hero_heading', '<h1>Cookie Policy</h1>', 0),
 ('20000000-0000-0000-0000-000000000017', '10000000-0000-0000-0000-000000000011', 'faq_q1', '<h2>Do I need a diagnosis to get support?</h2>', 0),
 ('20000000-0000-0000-0000-000000000018', '10000000-0000-0000-0000-000000000011', 'faq_a1', '<p>No. Support should be based on need, not a diagnosis. That is the rule under the SEND Code of Practice — and it is why our letters work while you wait.</p>', 1),

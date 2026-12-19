@@ -91,8 +91,7 @@ export default function SiteFooter() {
           <p>
             WaitSupport is not affiliated with the NHS. This site is general
             information, not legal or medical advice. A letter strengthens a
-            request — it is allowed, never legally required, and never a
-            guarantee of support.
+            request by making it clear, specific, and written down.
           </p>
           <p className="mt-3 text-slate-400">
             © {new Date().getFullYear()} WaitSupport — Support First

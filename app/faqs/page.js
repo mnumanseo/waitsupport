@@ -4,7 +4,7 @@ import FaqAccordion from "../../components/FaqAccordion";
 export const metadata = {
   title: "FAQs — WaitSupport",
   description:
-    "Frequently asked questions about WaitSupport: do you need a diagnosis, is a letter required, will it guarantee support, what is in the Support Pack, and is your data stored?",
+    "Frequently asked questions about WaitSupport: do you need a diagnosis, how do the letters help, who decides on support, what is in the Support Pack, and is your data stored?",
 };
 
 const FAQS = [
@@ -13,12 +13,12 @@ const FAQS = [
     a: "No. Support should be based on need, not a diagnosis. In school, SEN support should be given when a child needs more than the usual teaching, whether or not they have a diagnosis. At work, you can ask for a conversation about reasonable adjustments without a diagnosis. A diagnosis can be useful, and it can explain a lot — but it is not the door to support. Need is the door.",
   },
   {
-    q: "Is the letter legally required?",
-    a: "No. A letter is never legally required. You can ask a school or an employer for support in person, by email, or in a short letter of your own. Our letters simply help you make that request clearly, in writing, with a record of what you asked for. Letters strengthen a request — they are allowed, never a requirement.",
+    q: "How does a letter help?",
+    a: "Our letters help you make your request clearly, in writing, with a record of what you asked for — what is hard, what helps, and a review date. A clear, specific, written request strengthens your case with a school, an employer, or a Local Authority.",
   },
   {
-    q: "Will the letter guarantee support?",
-    a: "No. No letter can guarantee support, and we never promise that. A school, an employer, or a Local Authority makes its own decision. What a letter does is make your request clear, specific, and written down — with what is hard, what helps, and a review date. That gives your request the best chance, but it is never a guarantee.",
+    q: "Who decides whether support is given?",
+    a: "A school, an employer, or a Local Authority makes its own decision. A letter makes your request clear, specific, and written down, so the person deciding can see exactly what is hard, what helps, and when to review it.",
   },
   {
     q: "Is the first letter really free?",

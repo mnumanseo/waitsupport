@@ -165,7 +165,7 @@ const TRUST_POINTS = [
   {
     icon: ScaleIcon,
     title: "Honest about limits",
-    line: "General information, not legal or medical advice. A letter strengthens a request — it is never a guarantee of support.",
+    line: "General information, not legal or medical advice. A letter makes your request clear, specific, and written down.",
   },
   {
     icon: HeartIcon,
@@ -180,12 +180,12 @@ const FAQ_PREVIEW = [
     a: "No. Support should be based on need, not a diagnosis. In school, SEN support should be given when a child needs more than the usual teaching. At work, you can ask for a conversation about reasonable adjustments without a diagnosis.",
   },
   {
-    q: "Is the letter legally required?",
-    a: "No, never. You can ask in person, by email, or in a short letter of your own. Our letters simply help you make that request clearly, in writing, with a record of what you asked for.",
+    q: "How does a letter help?",
+    a: "Our letters help you make your request clearly, in writing, with a record of what you asked for — what is hard, what helps, and a review date.",
   },
   {
-    q: "Will the letter guarantee support?",
-    a: "No. No letter can guarantee support, and we never promise that. A school, employer or Local Authority makes its own decision — a clear, specific, written request gives it the best chance.",
+    q: "Who decides whether support is given?",
+    a: "A school, employer or Local Authority makes its own decision. A clear, specific, written request shows exactly what is hard, what helps, and when to review it.",
   },
   {
     q: "Is the first letter really free?",

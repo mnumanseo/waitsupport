@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Disclaimer — WaitSupport",
   description:
-    "WaitSupport is general information, not legal or medical advice. Letters strengthen a request — they are allowed, never a requirement, and never a guarantee of support.",
+    "WaitSupport is general information, not legal or medical advice. Our letters help you make a clear, specific, written request for support.",
 };
 
 export default function DisclaimerPage() {
@@ -44,11 +44,11 @@ export default function DisclaimerPage() {
           employer, in writing, what is hard and what helps.
         </p>
 
-        <h2>No promise of an outcome</h2>
+        <h2>How decisions are made</h2>
         <p>
-          A letter strengthens a request. It is allowed, never a requirement, and never a
-          guarantee of support. A school, an employer, or a Local Authority makes its own decision,
-          and we cannot promise what that decision will be.
+          A letter strengthens a request by making it clear, specific, and written down.
+          A school, an employer, or a Local Authority makes its own decision, based on the
+          needs described and the evidence provided.
         </p>
 
         <h2>Not the NHS</h2>

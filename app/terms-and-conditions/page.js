@@ -56,9 +56,9 @@ export default function TermsPage() {
           support.
         </p>
         <p>
-          A letter strengthens a request. It is allowed, never a requirement, and never a
-          guarantee of support. A school, an employer, or a Local Authority makes its own
-          decision. We cannot promise any outcome.
+          A letter strengthens a request by making it clear, specific, and written down.
+          A school, an employer, or a Local Authority makes its own decision, based on the
+          needs described and the evidence provided.
         </p>
         <p>
           Nothing on this site is legal advice or medical advice. If your situation is complex,

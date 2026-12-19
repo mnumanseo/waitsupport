@@ -246,6 +246,6 @@ Kya redeploy chahiye:
 MAZEED DETAILS: README.md aur DEPLOY.md isi zip mein hain.
 ================================================================
 WaitSupport — Support First. Support based on need, not diagnosis.
-Letters strengthen a request — they are allowed, never a
-requirement, and never a guarantee of support.
+Letters strengthen a request by making it clear, specific, and
+written down.
 ================================================================

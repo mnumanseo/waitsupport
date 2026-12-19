@@ -1157,9 +1157,9 @@ export default function LetterGenerator({ initialLetter = "school" }) {
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              This is general information, not legal advice. Sending a letter like
-              this is allowed — it is never legally required, and it never
-              guarantees support or an outcome.
+              This is general information, not legal advice. A letter like this
+              makes your request clear, specific, and written down, with a
+              record of what you asked for.
             </p>
           </div>
         </aside>

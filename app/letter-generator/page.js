@@ -47,9 +47,9 @@ export default function LetterGeneratorPage({ searchParams }) {
           <div className="ws-notice-amber mt-6 flex items-start gap-3">
             <ScaleIcon className="mt-0.5 h-6 w-6 flex-none text-amber-700" />
             <p>
-              A letter strengthens a request. It is allowed, never legally
-              required, and never a guarantee of support. WaitSupport gives
-              general information, not legal or medical advice.
+              A letter strengthens a request by making it clear, specific, and
+              written down. WaitSupport gives general information, not legal
+              or medical advice.
             </p>
           </div>
         </div>

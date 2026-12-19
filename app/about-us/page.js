@@ -72,8 +72,8 @@ export default function AboutUsPage() {
         </p>
         <p>
           Our letters are templates. They are made in your browser, using fixed, plain-English
-          wording. They help you make a clear, calm request. They strengthen a request — they are
-          allowed, never a requirement, and never a guarantee of support.
+          wording. They help you make a clear, calm request, and they strengthen it by making
+          it specific and written down.
         </p>
 
         <h2>How it works</h2>

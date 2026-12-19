@@ -221,8 +221,8 @@ export default function PackPage() {
             <li className="ws-tick">
               <Tick />
               <span>
-                <strong>Letters strengthen a request.</strong> A letter is allowed —
-                never a requirement, and never a guarantee of support.
+                <strong>Letters strengthen a request.</strong> They make your request
+                clear, specific, and written down — what is hard, what helps, and a review date.
               </span>
             </li>
             <li className="ws-tick">

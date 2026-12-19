@@ -68,8 +68,8 @@ export default function BlogPostPage({ params }) {
                 never on the letter generator. No live ad code yet. */}
             <p className="ws-notice mt-8">
               This guide is general information, not legal or medical advice. A
-              letter strengthens a request — it is allowed, never a
-              requirement, and never a guarantee of support.
+              letter strengthens a request by making it clear, specific, and
+              written down.
             </p>
           </article>
 
