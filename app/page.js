@@ -398,12 +398,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* £19 pack summary */}
+      {/* Support Pack summary */}
       <section className="bg-[#0C2D4D]" aria-label="The Support Pack">
         <div className="ws-container ws-section grid items-start gap-10 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
-              The full pack
+              The Support Pack
             </p>
             <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[34px]">
               Nine pieces for £19 — paid once

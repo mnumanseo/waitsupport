@@ -30,10 +30,10 @@ export default function BlogPostPage({ params }) {
   const related = BLOGS.filter((p) => p.slug !== post.slug);
   const CTA = {
     "sen-support-without-diagnosis": { text: "Your first School SENCO letter is free, in exchange for an email address.", href: "/letter-generator?letter=school", label: "Create my free SENCO letter" },
-    "how-to-request-ehcp-assessment": { text: "The EHCP request letter is in the £19 pack. Start with the free School SENCO letter first if you have not sent one yet.", href: "/letter-generator?letter=ehcp", label: "Preview the EHCP request letter" },
-    "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments letter is in the £19 pack — preview it in the generator.", href: "/letter-generator?letter=workplace", label: "Preview the Workplace letter" },
-    "what-to-do-if-school-says-no": { text: "The Follow-up / Escalation letter is in the £19 pack — preview it in the generator.", href: "/letter-generator?letter=followup", label: "Preview the Follow-up letter" },
-    "how-to-keep-an-evidence-diary": { text: "The Evidence Diary is in the £19 pack. You can preview the Evidence Pack Builder now.", href: "/evidence-pack-builder", label: "Preview the Evidence Pack Builder" },
+    "how-to-request-ehcp-assessment": { text: "The EHCP request letter is in the Support Pack. Start with the free School SENCO letter first if you have not sent one yet.", href: "/letter-generator?letter=ehcp", label: "Preview the EHCP request letter" },
+    "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=workplace", label: "Preview the Workplace letter" },
+    "what-to-do-if-school-says-no": { text: "The Follow-up / Escalation letter is in the Support Pack — preview it in the generator.", href: "/letter-generator?letter=followup", label: "Preview the Follow-up letter" },
+    "how-to-keep-an-evidence-diary": { text: "The Evidence Diary is in the Support Pack. You can preview the Evidence Pack Builder now.", href: "/evidence-pack-builder", label: "Preview the Evidence Pack Builder" },
   };
   const cta = CTA[post.slug] || CTA["sen-support-without-diagnosis"];
   return (

@@ -448,7 +448,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     }
     if (!isFree) {
       setStatus(
-        "This letter is in the £19 pack and checkout is not live yet, so it cannot be copied or downloaded from the preview. No purchase has been made."
+        "This letter is in the Support Pack and checkout is not live yet, so it cannot be copied or downloaded from the preview. No purchase has been made."
       );
       return false;
     }
@@ -659,7 +659,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                   <span className="mt-2 block text-sm font-medium text-slate-700">
                     {t.free
                       ? "Free for your email — copy, PDF and Word unlock below."
-                      : "Preview here — the full letter is in the £19 pack. Checkout is not live yet."}
+                      : "Preview here — the full letter is in the Support Pack. Checkout is not live yet."}
                   </span>
                 </label>
               ))}
@@ -1017,7 +1017,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                   <div className="rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50 p-5 text-center">
                     <LockIcon className="mx-auto h-8 w-8 text-amber-600" />
                     <p className="mt-2 font-bold text-[#0C2D4D]">
-                      The rest of this letter is in the £19 pack
+                      The rest of this letter is in the Support Pack
                     </p>
                     <p className="mt-1 text-sm text-slate-700">
                       You have ticked {difficulties.length}{" "}
@@ -1146,7 +1146,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
               <p className="mt-2 text-center text-xs font-medium text-slate-500">
                 {isFree
                   ? "Locked until you enter your email and tick consent above."
-                  : "Locked — this letter is in the £19 pack and checkout is not live yet."}
+                  : "Locked — this letter is in the Support Pack and checkout is not live yet."}
               </p>
             )}
 

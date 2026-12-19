@@ -187,7 +187,7 @@ Kya redeploy chahiye:
 ================================================================
 6. ABHI LIVE NAHI HAI (ye sab baad mein hoga)
 ================================================================
-- Stripe checkout: sirf placeholder hai. £19 pack abhi khareeda
+- Stripe checkout: sirf placeholder hai. Support Pack abhi khareeda
   NAHI ja sakta. Stripe account aur keys baad mein lagenge.
   Stripe fee ka hisab: UK mein takreeban 1.5% + 20p per payment.
   £19 par fee takreeban 49p, net takreeban £18.51.
@@ -212,7 +212,7 @@ Kya redeploy chahiye:
    condition badlein (Autism / ADHD / Both) — tick wali list
    badalni chahiye. Sirf tick ki hui difficulties letter mein
    aani chahiye.
-3. /pack kholein — £19 pack, teaser bullets, full letter text
+3. /pack kholein — Support Pack, teaser bullets, full letter text
    NAHI hona chahiye.
 4. /evidence-pack-builder kholein — diary khali honi chahiye,
    sirf ek labelled example ho.

@@ -3,9 +3,9 @@ import { BRAND, PACK_ITEMS } from "../../lib/brand";
 import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
 export const metadata = {
-  title: "The £19 Pack — WaitSupport",
+  title: "Support Pack — WaitSupport",
   description:
-    "The free School SENCO letter for everyone, plus the £19 one-time pack: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, evidence diary, school meeting script and assessment prep checklist.",
+    "The free School SENCO letter for everyone, plus the Support Pack — £19 one-time: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, evidence diary, school meeting script and assessment prep checklist.",
 };
 
 // Who each item is for. Teaser copy only — no full letter text.
@@ -40,10 +40,10 @@ export default function PackPage() {
   return (
     <main className="ws-container">
       <section className="ws-section">
-        <p className="ws-eyebrow">The £19 pack</p>
-        <h1 className="ws-h1">The free letter, plus the £19 pack</h1>
+        <p className="ws-eyebrow">The Support Pack</p>
+        <h1 className="ws-h1">The free letter, plus the Support Pack</h1>
         <p className="ws-lead">
-          The free School SENCO letter is for everyone. The £19 pack adds the letters
+          The free School SENCO letter is for everyone. The Support Pack adds the letters
           and tools for school, work and assessment — support while you wait, not
           assessment-only.
         </p>
@@ -74,7 +74,7 @@ export default function PackPage() {
         <h2 className="ws-h2 mt-3">What is inside the pack</h2>
         <p>
           The School SENCO letter below is free for everyone and is not part of the
-          paid pack. Everything marked as included is in the £19 pack.
+          paid pack. Everything marked as included is in the Support Pack.
         </p>
         <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
           {PACK_ITEMS.map((item) => (
@@ -84,7 +84,7 @@ export default function PackPage() {
                 {item.free ? (
                   <span className="ws-badge ws-badge-free">Free for everyone</span>
                 ) : (
-                  <span className="ws-badge ws-badge-pack">In the £19 pack</span>
+                  <span className="ws-badge ws-badge-pack">In the Support Pack</span>
                 )}
               </div>
               <p>
@@ -114,7 +114,7 @@ export default function PackPage() {
         <p className="ws-eyebrow">Inside the pack</p>
         <h2 className="ws-h2">Inside the Evidence Pack Builder</h2>
         <p>
-          The Evidence Pack Builder is part of the £19 pack. It helps you gather your
+          The Evidence Pack Builder is part of the Support Pack. It helps you gather your
           own notes and documents in one place, ready for a school meeting or an
           assessment. You can preview it now —{" "}
           <Link href="/evidence-pack-builder">open the Evidence Pack Builder →</Link>
@@ -180,7 +180,7 @@ export default function PackPage() {
               The school will often ask for a meeting. This planned email will explain how to
               prepare: write down the 2 or 3 changes that would help most, start a
               short diary of what happens and what helps, and take your notes to the
-              meeting. It points to the School Meeting Script in the £19 pack.
+              meeting. It points to the School Meeting Script in the Support Pack.
             </p>
           </article>
           <article className="ws-card">
@@ -190,7 +190,7 @@ export default function PackPage() {
               If the school has not replied, this planned email will explain what to do next: send
               a short follow-up letter, ask for the reasons for the decision in
               writing, and ask for the next step. It will explain what the Follow-up /
-              Escalation Letter in the £19 pack does, and how to unsubscribe from
+              Escalation Letter in the Support Pack does, and how to unsubscribe from
               these emails at any time.
             </p>
           </article>

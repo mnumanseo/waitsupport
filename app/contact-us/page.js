@@ -3,7 +3,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata = {
   title: "Contact Us — WaitSupport",
   description:
-    "Contact WaitSupport with a question about a letter, the £19 pack, or the site. We cannot give legal or medical advice.",
+    "Contact WaitSupport with a question about a letter, the Support Pack, or the site. We cannot give legal or medical advice.",
 };
 
 // The form is a client component that never submits anywhere:
@@ -26,7 +26,7 @@ export default function ContactUsPage() {
         <h2>What to contact us about</h2>
         <ul>
           <li>A problem with a letter you generated, or a mistake in the wording.</li>
-          <li>A question about the £19 Full Pack, or about what is included in it.</li>
+          <li>A question about the Support Pack, or about what is included in it.</li>
           <li>A correction, or feedback on a guide.</li>
           <li>A suggestion for a letter or tool we should add.</li>
         </ul>

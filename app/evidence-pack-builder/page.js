@@ -83,7 +83,7 @@ export default function EvidencePackBuilderPage() {
 
   function showLockNotice(what) {
     setLockNotice(
-      `${what} is part of the £19 pack. Checkout is not live yet, so nothing can be bought or downloaded from this preview.`
+      `${what} is part of the Support Pack. Checkout is not live yet, so nothing can be bought or downloaded from this preview.`
     );
   }
 
@@ -139,7 +139,7 @@ export default function EvidencePackBuilderPage() {
           — nothing is sent anywhere, and nothing is stored.
         </p>
         <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
-          <strong>Preview:</strong> the Evidence Pack Builder is part of the £19 pack.
+          <strong>Preview:</strong> the Evidence Pack Builder is part of the Support Pack.
           Checkout is not live yet, so you can look around and try the diary here,
           but downloads and exports unlock with the pack.{" "}
           <Link href="/pack">See what is in the Support Pack →</Link>
@@ -320,7 +320,7 @@ export default function EvidencePackBuilderPage() {
           </button>
         </p>
         <p>
-          Diary download and export unlock with the £19 pack. Checkout is not live
+          Diary download and export unlock with the Support Pack. Checkout is not live
           yet, so there is nothing to buy on this page today.
         </p>
 
@@ -425,7 +425,7 @@ export default function EvidencePackBuilderPage() {
           </ul>
           <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
             <LockIcon />
-            The full ready replies are in the £19 pack. Checkout is not live yet.
+            The full ready replies are in the Support Pack. Checkout is not live yet.
           </p>
         </article>
 
@@ -480,7 +480,7 @@ export default function EvidencePackBuilderPage() {
         <div className="ws-card" style={{ marginTop: "2rem", textAlign: "center" }}>
           <h2 className="ws-h2" style={{ marginTop: 0 }}>Start with the free letter</h2>
           <p>
-            The Evidence Pack Builder is part of the £19 pack, and checkout is not
+            The Evidence Pack Builder is part of the Support Pack, and checkout is not
             live yet. Your first School SENCO letter is free today.
           </p>
           <p style={{ marginTop: "1rem", display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>

@@ -1,5 +1,5 @@
 -- Admin Panel — seed data for WaitSupport (run AFTER schema.sql)
--- Homepage + 8 foundational pages + 2 tool pages (Support Letter Pack,
+-- Homepage + 8 foundational pages + 2 tool pages (Support Pack,
 -- Evidence Pack Builder) + 5 blog posts (slugs/titles/excerpts mirror
 -- lib/blogs.js). Fixed UUIDs so references work.
 --
@@ -9,7 +9,7 @@
 
 -- ---------- 8 foundational pages (Homepage + 7) ----------
 insert into pages (id, slug, type, title, language_code, meta_title, meta_description, canonical_url, status, publish_date) values
-('00000000-0000-0000-0000-000000000001', '', 'foundational', 'WaitSupport — Support First', 'en-US', 'WaitSupport — Support First | Support Letters While You Wait for an Autism or ADHD Assessment', 'Waiting for an NHS autism or ADHD assessment? You do not need to wait for support. One free School SENCO letter, plus a £19 one-time pack with workplace, EHCP and follow-up letters and an Evidence Diary.', '', 'published', '2026-12-05'),
+('00000000-0000-0000-0000-000000000001', '', 'foundational', 'WaitSupport — Support First', 'en-US', 'WaitSupport — Support First | Support Letters While You Wait for an Autism or ADHD Assessment', 'Waiting for an NHS autism or ADHD assessment? You do not need to wait for support. One free School SENCO letter, plus the Support Pack — £19 one-time — with workplace, EHCP and follow-up letters and an Evidence Diary.', '', 'published', '2026-12-05'),
 ('00000000-0000-0000-0000-000000000002', 'about-us', 'foundational', 'About Us', 'en-US', 'About Us — WaitSupport', 'About WaitSupport — why we built support letters for people waiting for an autism or ADHD assessment.', '', 'published', '2026-12-05'),
 ('00000000-0000-0000-0000-000000000003', 'contact-us', 'foundational', 'Contact Us', 'en-US', 'Contact Us — WaitSupport', 'Contact WaitSupport.', '', 'published', '2026-12-05'),
 ('00000000-0000-0000-0000-000000000004', 'privacy-policy', 'foundational', 'Privacy Policy', 'en-US', 'Privacy Policy — WaitSupport', 'How WaitSupport uses your data.', '', 'published', '2026-12-05'),
@@ -21,7 +21,7 @@ on conflict (id) do nothing;
 
 -- ---------- tool pages ----------
 insert into pages (id, slug, type, title, language_code, meta_title, meta_description, canonical_url, status, publish_date) values
-('00000000-0000-0000-0000-000000000009', 'pack', 'tool', 'Support Letter Pack', 'en-US', 'Support Letter Pack (£19) — WaitSupport', 'One-time £19 pack: Workplace letter, EHCP section 36 request, Access to Work helper, follow-up letter, Evidence Diary, School Meeting Script and Assessment Prep Checklist.', '', 'published', '2026-12-05'),
+('00000000-0000-0000-0000-000000000009', 'pack', 'tool', 'Support Pack', 'en-US', 'Support Pack — WaitSupport', 'The Support Pack — £19 one-time: Workplace letter, EHCP section 36 request, Access to Work helper, follow-up letter, Evidence Diary, School Meeting Script and Assessment Prep Checklist.', '', 'published', '2026-12-05'),
 ('00000000-0000-0000-0000-000000000010', 'evidence-pack-builder', 'tool', 'Evidence Pack Builder', 'en-US', 'Evidence Pack Builder — WaitSupport', 'Build your evidence pack: a blank Evidence Diary with five columns, Developmental Timeline prompts and a Documents Checklist — ready for school meetings and your assessment.', '', 'published', '2026-12-05')
 on conflict (id) do nothing;
 
@@ -61,9 +61,9 @@ on conflict (id) do nothing;
 -- ---------- variables ----------
 insert into variables (id, section_id, name, value_html, sort_order) values
 ('20000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'hero_heading', '<h1>Support First</h1>', 0),
-('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'hero_subtext', '<p>Waiting for an NHS autism or ADHD assessment? You do not need to wait for support. Get one free School SENCO letter, or the full support letter pack for a one-time £19.</p>', 1),
+('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'hero_subtext', '<p>Waiting for an NHS autism or ADHD assessment? You do not need to wait for support. Get one free School SENCO letter, or the Support Pack for a one-time £19.</p>', 1),
 ('20000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000002', 'how_step1_title', '<h2>1. Pick your letter</h2>', 0),
-('20000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000002', 'how_step1_text', '<p>Choose the School SENCO letter (free), the full support letter pack, or the Evidence Pack Builder.</p>', 1),
+('20000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000002', 'how_step1_text', '<p>Choose the School SENCO letter (free), the Support Pack, or the Evidence Pack Builder.</p>', 1),
 ('20000000-0000-0000-0000-000000000005', '10000000-0000-0000-0000-000000000002', 'how_step2_title', '<h2>2. Answer a few plain questions</h2>', 2),
 ('20000000-0000-0000-0000-000000000006', '10000000-0000-0000-0000-000000000002', 'how_step2_text', '<p>No jargon, no long forms — just what is hard, and what helps.</p>', 3),
 ('20000000-0000-0000-0000-000000000007', '10000000-0000-0000-0000-000000000002', 'how_step3_title', '<h2>3. Get your letter by email</h2>', 4),
@@ -80,7 +80,7 @@ insert into variables (id, section_id, name, value_html, sort_order) values
 ('20000000-0000-0000-0000-000000000018', '10000000-0000-0000-0000-000000000011', 'faq_a1', '<p>No. Support should be based on need, not a diagnosis. That is the rule under the SEND Code of Practice — and it is why our letters work while you wait.</p>', 1),
 ('20000000-0000-0000-0000-000000000019', '10000000-0000-0000-0000-000000000011', 'faq_q2', '<h2>What does the free letter do?</h2>', 2),
 ('20000000-0000-0000-0000-000000000020', '10000000-0000-0000-0000-000000000011', 'faq_a2', '<p>The free School SENCO letter asks your child’s school for SEN support now, while you wait for an assessment. It asks for a meeting and a review date.</p>', 3),
-('20000000-0000-0000-0000-000000000021', '10000000-0000-0000-0000-000000000012', 'hero_heading', '<h1>The Support Letter Pack</h1>', 0),
+('20000000-0000-0000-0000-000000000021', '10000000-0000-0000-0000-000000000012', 'hero_heading', '<h1>The Support Pack</h1>', 0),
 ('20000000-0000-0000-0000-000000000022', '10000000-0000-0000-0000-000000000012', 'hero_subtext', '<p>One payment of £19. Seven tools to help you ask for support while you wait for an autism or ADHD assessment.</p>', 1),
 ('20000000-0000-0000-0000-000000000023', '10000000-0000-0000-0000-000000000013', 'pack_contents', '<h2>What is in the pack</h2><ul><li>Workplace Reasonable Adjustments Letter</li><li>EHCP Section 36 Request Letter</li><li>Access to Work Helper</li><li>Follow-up / Escalation Letter</li><li>Evidence Diary</li><li>School Meeting Script</li><li>Assessment Prep Checklist, Developmental Timeline and Documents Checklist</li></ul><p>The School SENCO letter is free — it is not part of the paid pack.</p>', 0),
 ('20000000-0000-0000-0000-000000000024', '10000000-0000-0000-0000-000000000014', 'hero_heading', '<h1>Evidence Pack Builder</h1>', 0),

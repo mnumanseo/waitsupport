@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Terms and Conditions — WaitSupport",
   description:
-    "Terms for using WaitSupport: the free School SENCO letter, the £19 Full Pack, template use, and what our letters can and cannot do.",
+    "Terms for using WaitSupport: the free School SENCO letter, the Support Pack, template use, and what our letters can and cannot do.",
 };
 
 export default function TermsPage() {
@@ -29,9 +29,9 @@ export default function TermsPage() {
           <Link href="/privacy-policy">Privacy Policy</Link> for how your email address is handled.
         </p>
 
-        <h2>The £19 Full Pack</h2>
+        <h2>The Support Pack</h2>
         <p>
-          The Full Pack costs £19, as a one-time payment. It includes the Workplace Reasonable
+          The Support Pack costs £19, as a one-time payment. It includes the Workplace Reasonable
           Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the
           Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, and the
           Assessment Prep Checklist (including the Developmental Timeline and Documents Checklist).

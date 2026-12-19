@@ -4,7 +4,7 @@ import FaqAccordion from "../../components/FaqAccordion";
 export const metadata = {
   title: "FAQs — WaitSupport",
   description:
-    "Frequently asked questions about WaitSupport: do you need a diagnosis, is a letter required, will it guarantee support, what is in the £19 pack, and is your data stored?",
+    "Frequently asked questions about WaitSupport: do you need a diagnosis, is a letter required, will it guarantee support, what is in the Support Pack, and is your data stored?",
 };
 
 const FAQS = [
@@ -25,8 +25,8 @@ const FAQS = [
     a: "Yes. The first School SENCO letter is free, in exchange for an email address. There is no card, no trial, and no charge. We use the email address to send you the letter and three short follow-up emails (Day 0, Day 3 and Day 7). Every email has an unsubscribe link.",
   },
   {
-    q: "What is in the £19 pack?",
-    a: "The Full Pack is a one-time payment of £19. It includes the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, and the Assessment Prep Checklist (including the Developmental Timeline and Documents Checklist). The School SENCO letter is free and is not part of the paid pack.",
+    q: "What is in the Support Pack?",
+    a: "The Support Pack is a one-time payment of £19. It includes the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, and the Assessment Prep Checklist (including the Developmental Timeline and Documents Checklist). The School SENCO letter is free and is not part of the paid pack.",
   },
   {
     q: "Is my data stored?",

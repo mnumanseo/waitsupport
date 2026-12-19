@@ -31,7 +31,7 @@ export default function LetterGeneratorPage({ searchParams }) {
           <p className="ws-lead mt-4">
             Choose a letter, tick what applies, edit your own details, then
             copy or download it. The School SENCO letter is free for an
-            email address. The other letters are part of the £19 pack — you
+            email address. The other letters are part of the Support Pack — you
             can preview them here, but checkout is not live yet.
           </p>
           <ul className="ws-tick-row mt-6">

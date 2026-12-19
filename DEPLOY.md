@@ -13,7 +13,7 @@ Roman Urdu + English, step by step. Total time: ~15–20 minutes.
 3. Is repo ki file `supabase/schema.sql` ka pura content copy karo, SQL Editor mein paste karo, **Run** dabao.
    - Ye 5 tables banata hai: `pages`, `sections`, `variables`, `admin_users`, `languages` — plus indexes, updated_at trigger aur RLS policies.
 4. Phir dobara **New query** → `supabase/seed.sql` ka content paste karo → **Run**.
-   - Ye WaitSupport ka seed data daalta hai: Homepage, 7 foundational pages (About Us, Contact Us, Privacy Policy, Terms & Conditions, Disclaimer, Cookie Policy, FAQs), 2 tool pages (Support Letter Pack, Evidence Pack Builder), 5 blogs, aur predefined languages ki list.
+   - Ye WaitSupport ka seed data daalta hai: Homepage, 7 foundational pages (About Us, Contact Us, Privacy Policy, Terms & Conditions, Disclaimer, Cookie Policy, FAQs), 2 tool pages (Support Pack, Evidence Pack Builder), 5 blogs, aur predefined languages ki list.
    - Seed mein koi user/password nahi hota — pehla admin neeche "How to create the first admin" wale section ke mutabiq banayein.
 5. **Authentication → Providers → Email** kholo aur **Email provider enable** karo. "Confirm email" OFF rakh sakte ho — panel se banaye gaye users foran login kar sakte hain (email auto-confirm hota hai).
 6. **Project Settings → API** se ye 3 cheezein note karo:
@@ -105,7 +105,7 @@ Login ab Supabase Auth se hai — koi ek shared `ADMIN_PASSWORD` nahi hai. Apna 
 
 ## Abhi live nahi hai — What is NOT live yet
 
-- **Stripe checkout sirf placeholder hai** — £19 pack abhi khareeda nahi ja sakta; koi Stripe key ya live payment flow nahi hai.
+- **Stripe checkout sirf placeholder hai** — Support Pack abhi khareeda nahi ja sakta; koi Stripe key ya live payment flow nahi hai.
 - **Email (MailerLite / Brevo) connect nahi hai** — letters abhi email se nahi bheje jate.
 - **Domain nahi khareeda** — waitsupport.co.uk available hai lekin khareeda nahi gaya; site tab tak Vercel URL par chalegi.
 - **Final UK legal review baaki hai** — letter wording aur legal pages (Privacy Policy, Terms, Disclaimer) launch se pehle final UK legal check se guzarne hain.

@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
             to send you the letter and the Day 0, Day 3 and Day 7 follow-up emails.
           </li>
           <li>
-            <strong>Your payment details, at checkout</strong> — only if you buy the £19 Full Pack.
+            <strong>Your payment details, at checkout</strong> — only if you buy the Support Pack.
             Payments will be taken by the checkout provider, not by us. We will not see or store
             your card details.
           </li>
