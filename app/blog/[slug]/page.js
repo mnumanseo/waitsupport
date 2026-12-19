@@ -10,43 +10,43 @@ import BlogCtaBanner from "@/components/BlogCtaBanner";
 // at all three placements in a guide; only heading, line, button text
 // and destination change per guide. No price in the banner: every
 // letter and tool is free during the launch period, behind the email
-// gate. The school-says-no guide uses the spec's follow-up banner
-// copy, matching its example, sidebar and bottom banner, so the
-// whole guide leads to the Follow-up letter.
+// gate. The school-says-no guide banners, sidebar and bottom CTA
+// lead to the SENCO letter (spec); a secondary in-article link
+// points readers who already sent a letter to the Follow-up letter.
 const BANNERS = {
   "sen-support-without-diagnosis": {
     heading: "Turn this into a letter to your child's school",
-    line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter. Free during our launch period — enter your email to download.",
+    line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter. Free during our launch period — enter your email and tick consent to download.",
     buttonText: "Build my SENCO letter",
     href: "/letter-generator?letter=school",
   },
   "what-to-do-if-school-says-no": {
-    heading: "No reply yet? Send a follow-up",
-    line: "Build a polite follow-up letter that restates your request and asks for a response. Free during our launch period — enter your email to download.",
-    buttonText: "Build my follow-up letter",
-    href: "/letter-generator?letter=followup",
+    heading: "Turn this into a letter to your child's school",
+    line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter. Free during our launch period — enter your email and tick consent to download.",
+    buttonText: "Build my SENCO letter",
+    href: "/letter-generator?letter=school",
   },
   "how-to-request-ehcp-assessment": {
     heading: "Write your EHCP assessment request",
-    line: "Tick what applies to your child and build your section 36 request letter online, ready to edit and download. Free during our launch period — enter your email to download.",
+    line: "Tick what applies to your child and build your section 36 request letter online, ready to edit and download. Free during our launch period — enter your email and tick consent to download.",
     buttonText: "Build my EHCP request letter",
     href: "/letter-generator?letter=ehcp",
   },
   "workplace-reasonable-adjustments": {
     heading: "Ask for adjustments at work, in writing",
-    line: "Tick the difficulties that apply, choose the adjustments that would help, and download your letter. Free during our launch period — enter your email to download.",
+    line: "Tick the difficulties that apply, choose the adjustments that would help, and download your letter. Free during our launch period — enter your email and tick consent to download.",
     buttonText: "Build my workplace letter",
     href: "/letter-generator?letter=workplace",
   },
   "access-to-work-adhd-autism-without-diagnosis": {
     heading: "Build your Access to Work wording online",
-    line: "Tick the barriers that apply at work and turn them into clear wording for your application. Free during our launch period. Enter your email to unlock, then copy or download your wording. Nothing you type is stored.",
+    line: "Tick the barriers that apply at work and turn them into clear wording for your application. Free during our launch period — enter your email and tick consent to download. The words you type into your wording stay in your browser and are not stored by WaitSupport.",
     buttonText: "Build my Access to Work wording",
     href: "/access-to-work-builder",
   },
   "how-to-keep-an-evidence-diary": {
     heading: "Start your evidence diary",
-    line: "Record what happened, what it affected and what helped — then use it in your letters and meetings. Free during our launch period — enter your email to download.",
+    line: "Record what happened, what it affected and what helped — then use it in your letters and meetings. Free during our launch period — enter your email and tick consent to download.",
     buttonText: "Open the Evidence Pack Builder",
     href: "/evidence-pack-builder",
   },
@@ -108,7 +108,7 @@ export default function BlogPostPage({ params }) {
     "sen-support-without-diagnosis": { text: "The School SENCO letter is free during the launch period, in exchange for an email address. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
     "how-to-request-ehcp-assessment": { text: "The EHCP request letter is free during the launch period, in exchange for an email address. Tick what applies to your child and build your section 36 request letter online, ready to edit and download.", href: "/letter-generator?letter=ehcp", label: "Build my EHCP request letter" },
     "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments letter is free during the launch period, in exchange for an email address. Tick the difficulties that apply and download your letter.", href: "/letter-generator?letter=workplace", label: "Build my workplace letter" },
-    "what-to-do-if-school-says-no": { text: "The Follow-up / Escalation letter is free during the launch period, in exchange for an email address. Build a polite follow-up letter that restates your request and asks for a response.", href: "/letter-generator?letter=followup", label: "Build my follow-up letter" },
+    "what-to-do-if-school-says-no": { text: "The School SENCO letter is free during the launch period, in exchange for an email address. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
     "how-to-keep-an-evidence-diary": { text: "The Evidence Pack Builder is free during the launch period. Record what happened, what it affected and what helped, then use it in your letters and meetings.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
     "access-to-work-adhd-autism-without-diagnosis": { text: "The Access to Work wording builder is free during the launch period, in exchange for an email address. Tick the barriers that apply at work and turn them into clear wording for your application.", href: "/access-to-work-builder", label: "Build my Access to Work wording" },
   };
@@ -119,7 +119,7 @@ export default function BlogPostPage({ params }) {
     "sen-support-without-diagnosis": { heading: "Start with your letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free during the launch period.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
     "how-to-request-ehcp-assessment": { heading: "Request an assessment", text: "Build your section 36 EHCP request letter online. Free during the launch period.", href: "/letter-generator?letter=ehcp", label: "Build my EHCP letter" },
     "workplace-reasonable-adjustments": { heading: "Ask for adjustments", text: "Build your Workplace Reasonable Adjustments letter online. Free during the launch period.", href: "/letter-generator?letter=workplace", label: "Build my workplace letter" },
-    "what-to-do-if-school-says-no": { heading: "Follow up in writing", text: "Build a polite follow-up letter that restates your request. Free during the launch period.", href: "/letter-generator?letter=followup", label: "Build my follow-up letter" },
+    "what-to-do-if-school-says-no": { heading: "Start with your letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free during the launch period.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
     "how-to-keep-an-evidence-diary": { heading: "Start your diary", text: "Build dated notes of what happened, what it affected and what helped. Free during the launch period.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
     "access-to-work-adhd-autism-without-diagnosis": { heading: "Build your wording", text: "Tick the barriers that apply at work and turn them into clear Access to Work wording. Free during the launch period.", href: "/access-to-work-builder", label: "Build my Access to Work wording" },
   };
@@ -133,7 +133,7 @@ export default function BlogPostPage({ params }) {
       "@type": "Article",
       headline: post.title,
       description: post.metaDescription || post.excerpt,
-      author: { "@type": "Organization", name: "WaitSupport" },
+      author: { "@type": "Organization", name: "WaitSupport editorial team" },
       publisher: { "@type": "Organization", name: "WaitSupport" },
       datePublished: post.date,
       dateModified: post.updated || post.date,
@@ -176,16 +176,23 @@ export default function BlogPostPage({ params }) {
             <h1 className="mt-3 text-[32px] font-bold leading-[1.15] tracking-tight text-[#0C2D4D] sm:text-[40px]">
               {post.title}
             </h1>
-            <p className="mt-3 text-sm text-slate-500">
-              {post.slug ===
-              "access-to-work-adhd-autism-without-diagnosis" ? (
-                "Last reviewed 20 December 2026 · England, Scotland and Wales"
-              ) : (
-                <>
-                  Written by WaitSupport · Last reviewed{" "}
-                  {formatDate(post.updated || post.date)}
-                </>
-              )}
+            <p className="mt-4 flex items-center gap-2.5 text-sm text-slate-500">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0C2D4D] text-xs font-bold tracking-wide text-white ring-2 ring-[#0E9488]/30"
+              >
+                WS
+              </span>
+              <span>
+                By the{" "}
+                <Link
+                  href="/about-us#how-we-write-and-review-our-guides"
+                  className="font-semibold text-[#0b7a70] underline decoration-[#0E9488]/40 underline-offset-2 hover:decoration-[#0E9488]"
+                >
+                  WaitSupport editorial team
+                </Link>{" "}
+                · Last reviewed 20 December 2026
+              </span>
             </p>
             <p className="ws-lead mt-4">{post.excerpt}</p>
             {/* Guide body with the CTA banner at its three marked

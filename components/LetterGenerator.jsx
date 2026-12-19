@@ -540,8 +540,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
         Tick what applies, add your details, and edit the letter in the live
         preview. Every letter is free for a limited launch period — Copy, PDF
         and Word unlock after the email and consent gate beside the preview.
-        Your letter is made in your browser — nothing you type is sent
-        or stored from this page. Nothing is saved — download or copy your letter before closing this tab.
+        The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
       </p>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_30rem]">

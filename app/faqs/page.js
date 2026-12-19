@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: "Is my data stored?",
-    a: "No. The letters are made in your browser, on your own device. The details you type into a letter — names, difficulties, school or employer details — are not sent to a server and are not stored by us. Email delivery is not connected yet, so the email address you type to unlock a letter or tool is not sent to us or stored by us either. See our Privacy Policy for the full detail.",
+    a: "No. The letters are made in your browser, on your own device. The words you type into your letter stay in your browser and are not stored by WaitSupport. Email delivery is not connected yet, so the email address you type to unlock a letter or tool is not sent to us or stored by us either. See our Privacy Policy for the full detail.",
   },
   {
     q: "Can I edit the letter?",
@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "What if the school says no?",
-    a: "A no is not the end of the road. This answer covers England. First, ask for the reasons in writing, and follow up in writing yourself. Inside the school, the path is SENCO, then Headteacher, then the Governors. Outside the school, your Local Authority SEND team can help, and SENDIASS gives free advice and support. IPSEA gives free legal advice about SEN. You can also ask for an EHC needs assessment yourself. Our guide on what to do if the school says no explains each step.",
+    a: "A no is not the end of the road. This answer covers England. First, ask for the reasons in writing, and follow up in writing yourself. Inside the school, the path is SENCO, then Headteacher, then the Governors. Outside the school, your Local Authority SEND team can help, and SENDIASS gives free advice and support. IPSEA gives free legal advice about SEN. You can also ask for an EHC needs assessment yourself. Our guide, School Says No to SEN Support for ADHD or Autism: What to Do Next, explains each step.",
   },
   {
     q: "Does a GP write these letters?",

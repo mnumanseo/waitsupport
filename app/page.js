@@ -70,7 +70,7 @@ const LETTER_CARDS = [
 const HERO_TICKS = [
   "No diagnosis needed to ask",
   "All letters free for a limited launch period",
-  "Nothing you type is stored",
+  "Your letter words stay in your browser",
 ];
 
 const WHO_FOR = [
@@ -163,7 +163,7 @@ const TRUST_POINTS = [
   {
     icon: LockIcon,
     title: "Made in your browser",
-    line: "Your letter is made on your own device. Nothing you type is sent anywhere, and nothing is stored.",
+    line: "Your letter is made on your own device. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
   },
   {
     icon: ScaleIcon,
@@ -478,7 +478,7 @@ export default function HomePage() {
             <p className="mt-4 text-sm text-slate-400">
               Free for a limited launch period — no card and no payment. A
               short email and consent step unlocks each tool in your
-              browser; nothing you type is sent or stored.
+              browser. The words you type into your letter stay in your browser and are not stored by WaitSupport.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6">

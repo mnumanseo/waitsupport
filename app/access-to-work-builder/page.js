@@ -256,8 +256,7 @@ export default function AccessToWorkBuilderPage() {
         <h1 className="ws-h1">Build my Access to Work wording online</h1>
         <p className="ws-lead">
           Tick the difficulties that apply to you. Your wording is built in
-          your browser — nothing is stored, and nothing is sent anywhere.
-          Nothing is saved, so copy or download your wording before closing
+          your browser. The words you type into your wording stay in your browser and are not stored by WaitSupport. Copy or download your wording before closing
           this tab.
         </p>
         <p style={{ marginTop: "0.75rem" }}>

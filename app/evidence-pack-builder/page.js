@@ -320,7 +320,7 @@ export default function EvidencePackBuilderPage() {
         <p className="ws-lead">
           Gather your own notes and documents in one place, ready for a school
           meeting or an assessment. Everything on this page is made in your browser
-          — nothing is sent anywhere, and nothing is stored. Nothing is saved — download or copy your notes before closing this tab.
+          . The words you type into your notes stay in your browser and are not stored by WaitSupport. Download or copy your notes before closing this tab.
         </p>
         <p style={{ marginTop: "0.75rem" }}>
           This guide covers England. SEN law is different in Scotland, Wales and
@@ -710,7 +710,7 @@ export default function EvidencePackBuilderPage() {
             Build my Access to Work wording online →
           </Link>{" "}
           Tick the difficulties that apply to you. Your wording is built in
-          your browser — nothing is stored.
+          your browser. The words you type into your wording stay in your browser and are not stored by WaitSupport.
         </p>
         <p style={{ marginTop: "1rem" }}>
           {exportButtons({

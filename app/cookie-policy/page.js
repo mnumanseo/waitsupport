@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Cookie Policy — WaitSupport",
   description:
-    "WaitSupport sets no cookies for the letter generator or the Evidence Pack Builder, and they use no browser storage either.",
+    "WaitSupport sets no cookies for the letter generator, the Evidence Pack Builder or the Access to Work Builder, and they use no browser storage either.",
 };
 
 export default function CookiePolicyPage() {
@@ -17,12 +17,11 @@ export default function CookiePolicyPage() {
           explains which cookies WaitSupport uses — and, for most visitors, the answer is none.
         </p>
 
-        <h2>The letter generator and builder: no cookies, no browser storage</h2>
+        <h2>The letter generator and builders: no cookies, no browser storage</h2>
         <p>
-          The Support Letter Generator and the Evidence Pack Builder run entirely in your browser.
+          The Support Letter Generator, the Evidence Pack Builder and the Access to Work Builder run entirely in your browser.
           They set no cookies, they use no local storage and no session storage, and they send
-          nothing to a server. Nothing you type is saved — download or copy your letter or notes
-          before closing the tab.
+          nothing to a server. The words you type into your letter, notes or wording stay in your browser and are not stored by WaitSupport. Download or copy them before closing the tab.
         </p>
 
         <h2>Admin sign-in</h2>
@@ -48,7 +47,7 @@ export default function CookiePolicyPage() {
         <p>
           You can delete cookies, and block them, in your browser&apos;s settings. Every browser
           does this slightly differently — look under Settings, then Privacy. Blocking cookies will
-          not stop the letter generator from working, because it does not use them.
+          not stop the letter generator or the builders from working, because they do not use them.
         </p>
 
         <h2>Changes to this policy</h2>

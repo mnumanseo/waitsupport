@@ -4,8 +4,8 @@ import { useState } from "react";
 
 // Shared free-launch email gate for every letter and tool.
 // The gate only unlocks Copy / PDF / Word in the browser:
-// email delivery is not connected yet, so nothing is sent
-// and nothing is stored from these pages.
+// email delivery is not connected yet. The words typed into a
+// letter or tool stay in the browser and are not stored by WaitSupport.
 
 export function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
@@ -188,9 +188,7 @@ export default function EmailGate({
         </p>
       )}
       <p className="mt-3 text-xs text-slate-600">
-        Email delivery is not connected yet — nothing is sent or stored from
-        this page. Your text is made in your browser, and nothing is saved, so
-        copy or download it before closing this tab.
+        Email delivery is not connected yet. The words you type into your letter stay in your browser and are not stored by WaitSupport. Copy or download it before closing this tab.
       </p>
     </div>
   );

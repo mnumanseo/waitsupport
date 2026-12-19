@@ -62,7 +62,7 @@ export default function SiteFooter() {
           <p className="mt-4 max-w-sm text-[15px] leading-relaxed">
             Support letters while you wait for an autism or ADHD assessment.
             Support based on need, not diagnosis. Free for a limited launch
-            period — and nothing you type into a letter is stored.
+            period. The words you type into your letter stay in your browser and are not stored by WaitSupport.
           </p>
         </div>
 

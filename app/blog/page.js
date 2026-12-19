@@ -5,7 +5,7 @@ import { ArrowRightIcon, MailIcon } from "@/components/Icons";
 export const metadata = {
   title: "Guides — WaitSupport",
   description:
-    "Plain-English guides on SEN support without a diagnosis, EHC needs assessments, reasonable adjustments at work, Access to Work for ADHD and autism without a diagnosis, what to do if the school says no, and keeping an evidence diary.",
+    "Plain-English guides: SEN Support for ADHD and Autism Without a Diagnosis; School Says No to SEN Support for ADHD or Autism: What to Do Next; How to Request an EHC Needs Assessment for ADHD or Autism; Reasonable Adjustments at Work for ADHD and Autism While You Wait; Access to Work for ADHD and Autism Without a Diagnosis; and How to Keep an Evidence Diary for ADHD and Autism.",
 };
 
 function formatDate(iso) {

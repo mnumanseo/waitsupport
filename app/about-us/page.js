@@ -52,7 +52,7 @@ export default function AboutUsPage() {
         <p>
           In England, SEN support in school should be based on need, not a diagnosis, and small
           changes at work can help now too — our{" "}
-          <Link href="/blog/sen-support-without-diagnosis">SEN guide</Link> explains the school
+          <Link href="/blog/sen-support-without-diagnosis">SEN Support for ADHD and Autism Without a Diagnosis</Link> explains the school
           side in full. SEN law is different in Scotland, Wales and Northern Ireland; workplace
           content covers England, Scotland and Wales under the Equality Act 2010.
         </p>
@@ -81,6 +81,18 @@ export default function AboutUsPage() {
           Content is reviewed against the current law and guidance, and each guide shows its last
           reviewed date. When the law or guidance changes, the affected pages and letters are
           updated. WaitSupport gives general information, not legal or medical advice.
+        </p>
+
+        <h2 id="how-we-write-and-review-our-guides">How we write and review our guides</h2>
+        <p>
+          Our guides are written by the WaitSupport editorial team in plain English. We check
+          the law and guidance against official and trusted sources, including GOV.UK, the SEND
+          Code of Practice, Acas and Scope, and each guide shows its last reviewed date — the
+          current guides were last reviewed on 20 December 2026.
+        </p>
+        <p>
+          When the law or guidance changes, we update the affected guides and letters and change
+          the review date. Our guides are general information, not legal or medical advice.
         </p>
 
         <h2>Who WaitSupport is for</h2>

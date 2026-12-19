@@ -6,14 +6,14 @@ import { CheckIcon, ScaleIcon } from "../../components/Icons";
 export const metadata = {
   title: "Support Letter Generator — WaitSupport",
   description:
-    "Create a support letter while you wait for an autism or ADHD assessment. Every letter is free for a limited launch period for an email address. Nothing you type is stored.",
+    "Create a support letter while you wait for an autism or ADHD assessment. Every letter is free for a limited launch period for an email address. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
 };
 
 const VALID_LETTERS = ["school", "workplace", "ehcp", "followup"];
 
 const TICKS = [
   "No diagnosis needed to ask",
-  "Nothing you type is stored",
+  "Your letter words stay in your browser",
   "Fixed legal wording stays locked",
 ];
 
@@ -46,7 +46,7 @@ const LETTER_GUIDE = [
     description:
       "For parents asking their Local Authority for an EHC needs assessment when school support on its own is not enough. It sets out your child's difficulties, the support that would help, and what the school has already tried, and asks for the decision in writing.",
     sample:
-      "I am writing to request an EHC needs assessment for my child. My child is waiting for an autism or ADHD assessment, and needs more support than the school can give on its own.",
+      "I am writing to request an EHC needs assessment for my child. My child is waiting for an autism or ADHD assessment, and needs more support than the school can give on its own. Under section 36 of the Children and Families Act 2014, I am requesting an EHC needs assessment. The legal test is whether (1) my child has or may have special educational needs, and (2) it may be necessary for special educational provision to be made for my child in accordance with an EHC plan.",
     jurisdiction:
       "This guide covers England. SEN law is different in Scotland, Wales and Northern Ireland.",
     cta: "Start the EHCP letter — free for a limited launch period",
@@ -133,7 +133,7 @@ export default function LetterGeneratorPage({ searchParams }) {
             ))}
           </ul>
           <p className="ws-muted mt-4">
-            Nothing is saved — download or copy your letter before closing this tab.
+            The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
           </p>
           <div className="ws-notice-amber mt-6 flex items-start gap-3">
             <ScaleIcon className="mt-0.5 h-6 w-6 flex-none text-amber-700" />
@@ -216,7 +216,7 @@ export default function LetterGeneratorPage({ searchParams }) {
           address and consent — the School SENCO, EHCP, workplace and
           follow-up letters all unlock Copy, PDF and Word in the generator
           above. Email delivery is not connected yet, so nothing is sent or
-          stored. Nothing you type is stored. Nothing is saved — download or copy your letter before closing this tab.
+          stored. The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
         </p>
       </section>
     </main>

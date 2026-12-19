@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Privacy Policy — WaitSupport",
   description:
-    "How WaitSupport handles your information: letters are made in your browser and are free for a limited launch period. Email delivery is not connected yet, so nothing you type is sent to or stored by us.",
+    "How WaitSupport handles your information: letters are made in your browser and are free for a limited launch period. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -14,8 +14,7 @@ export default function PrivacyPolicyPage() {
         <p>Last updated: 20 December 2026.</p>
         <p>
           WaitSupport is built to collect as little as possible. The letters are made in your
-          browser, on your own device. The details you type into a letter are not sent to a server
-          and are not stored by us.
+          browser, on your own device. The words you type into your letter stay in your browser and are not stored by WaitSupport.
         </p>
 
         <h2>What we collect</h2>
