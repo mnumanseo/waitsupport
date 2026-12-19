@@ -405,6 +405,47 @@
 .content-html th { @apply border border-[#E9E1D3] bg-[#FAF7F2] px-3 py-2 font-semibold text-[#0C2D4D]; }
 .content-html td { @apply border border-[#E9E1D3] px-3 py-2; }
 
+/* Guide tables on mobile: stack each row as a card with its column
+   label, instead of squeezing columns to 1-2 words per line.
+   Desktop table layout above is unchanged. */
+@media (max-width: 639px) {
+  .content-html table,
+  .content-html tbody,
+  .content-html tr,
+  .content-html td { display: block; width: 100%; }
+  .content-html thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .content-html tr {
+    margin-bottom: 14px;
+    border: 1px solid #E9E1D3;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .content-html td { border: 0; padding: 10px 14px; }
+  .content-html td + td { border-top: 1px solid #F1EADF; }
+  .content-html td:first-child {
+    background: #FAF7F2;
+    font-weight: 700;
+    color: #0C2D4D;
+  }
+  .content-html td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0b7a70;
+  }
+}
+
 /* Nav active pill: never transition through the light hover colour.
    Unlayered so it wins over the layered hover utilities. */
 .ws-nav-pill[aria-current="page"],
