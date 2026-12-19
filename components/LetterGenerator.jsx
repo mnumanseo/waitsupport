@@ -164,12 +164,24 @@ export default function LetterGenerator({ initialLetter = "school" }) {
   const emailRef = useRef(null);
   const letterScrollRef = useRef(null);
   const [gateMessage, setGateMessage] = useState("");
+  const [gateAttempted, setGateAttempted] = useState(false);
+  const [emailBlurred, setEmailBlurred] = useState(false);
 
   const selectedType = LETTER_TYPES.find((t) => t.id === letterType) || LETTER_TYPES[0];
   const conditionData = CONDITIONS[condition] || CONDITIONS.autism;
   const isFree = selectedType.free;
-  const exportUnlocked =
-    isFree && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && consent;
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const exportUnlocked = isFree && emailValid && consent;
+  // Specific gate validation, shown on email blur or any export
+  // attempt (including clicking a locked button), and updated live
+  // as the user fixes it — never a silent locked state.
+  const liveGateMessage =
+    isFree && !exportUnlocked && (gateAttempted || emailBlurred)
+      ? !emailValid
+        ? "Please enter a valid email address to unlock Copy, PDF and Word for your free letter."
+        : "Please tick the consent box to unlock Copy, PDF and Word for your free letter."
+      : "";
+  const shownGateMessage = liveGateMessage || gateMessage;
 
   const generated = useMemo(() => {
     try {
@@ -242,7 +254,15 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     if (wasAdult !== willBeAdult) {
       setDetails((prev) => ({ ...prev, personName: "", childAge: "" }));
     }
+    // Difficulty/adjustment ticks are per-letter context (school
+    // ticks must not carry into the workplace letter, etc.).
+    if (id !== letterType) {
+      setDifficulties([]);
+      setAdjustments([]);
+    }
     setGateMessage("");
+    setGateAttempted(false);
+    setEmailBlurred(false);
     setLetterType(id);
     if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
     if (id === "workplace") setForWho("adult");
@@ -374,8 +394,8 @@ export default function LetterGenerator({ initialLetter = "school" }) {
       );
       return false;
     }
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
     if (!emailValid || !consent) {
+      setGateAttempted(true);
       const msg = !emailValid
         ? "Please enter a valid email address to unlock Copy, PDF and Word for your free letter."
         : "Please tick the consent box to unlock Copy, PDF and Word for your free letter.";
@@ -385,6 +405,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
       return false;
     }
     setGateMessage("");
+    setGateAttempted(false);
     return true;
   }
 
@@ -986,6 +1007,9 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                     type="email"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setGateMessage(""); }}
+                    onBlur={() => setEmailBlurred(true)}
+                    aria-invalid={shownGateMessage && !emailValid ? true : undefined}
+                    aria-describedby={shownGateMessage ? "ws-gate-message" : undefined}
                     className="ws-input"
                     placeholder="Your email address"
                     autoComplete="email"
@@ -995,7 +1019,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                   <input
                     type="checkbox"
                     checked={consent}
-                    onChange={(e) => { setConsent(e.target.checked); setGateMessage(""); }}
+                    onChange={(e) => { setConsent(e.target.checked); setGateMessage(""); if (emailValid) setGateAttempted(true); }}
                     className="ws-checkbox mt-0.5 shrink-0"
                   />
                   <span>
@@ -1003,9 +1027,9 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                     emails. I can unsubscribe anytime.
                   </span>
                 </label>
-                {gateMessage && !exportUnlocked && (
-                  <p role="alert" className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
-                    {gateMessage}
+                {shownGateMessage && !exportUnlocked && (
+                  <p id="ws-gate-message" role="alert" className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
+                    {shownGateMessage}
                   </p>
                 )}
                 {exportUnlocked && (

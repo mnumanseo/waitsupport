@@ -29,7 +29,7 @@ export default function BlogPostPage({ params }) {
   if (!post) notFound();
   const related = BLOGS.filter((p) => p.slug !== post.slug);
   const CTA = {
-    "sen-support-without-diagnosis": { text: "Your first School SENCO letter is free, in exchange for an email address.", href: "/letter-generator?letter=school", label: "{cta.label}" },
+    "sen-support-without-diagnosis": { text: "Your first School SENCO letter is free, in exchange for an email address.", href: "/letter-generator?letter=school", label: "Create my free SENCO letter" },
     "how-to-request-ehcp-assessment": { text: "The EHCP request letter is in the £19 pack. Start with the free School SENCO letter first if you have not sent one yet.", href: "/letter-generator?letter=ehcp", label: "Preview the EHCP request letter" },
     "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments letter is in the £19 pack — preview it in the generator.", href: "/letter-generator?letter=workplace", label: "Preview the Workplace letter" },
     "what-to-do-if-school-says-no": { text: "The Follow-up / Escalation letter is in the £19 pack — preview it in the generator.", href: "/letter-generator?letter=followup", label: "Preview the Follow-up letter" },
