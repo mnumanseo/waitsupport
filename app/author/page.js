@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { BLOGS } from "../../lib/blogs";
 import { getPageBySlug } from "../../lib/data";
 import { authorFromPage, displayAuthor } from "../../lib/author";
 
@@ -38,7 +36,6 @@ export default async function AuthorPage() {
             {author.author_initials}
           </span>
           <h1 className="ws-h1" style={{ marginTop: "1rem" }}>{author.author_name}</h1>
-          {author.author_role ? <p className="ws-lead">{author.author_role}</p> : null}
           {bios.map((bio, i) => (
             <p key={i}>{bio}</p>
           ))}
@@ -56,14 +53,6 @@ export default async function AuthorPage() {
             advice.
           </p>
 
-          <h2>Guides</h2>
-          <ul>
-            {BLOGS.map((post) => (
-              <li key={post.slug}>
-                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-              </li>
-            ))}
-          </ul>
         </article>
       </section>
     </main>
