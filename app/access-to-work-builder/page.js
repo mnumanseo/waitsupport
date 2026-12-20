@@ -280,8 +280,7 @@ export default function AccessToWorkBuilderPage() {
  </Link>.
  </p>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- <strong>Free:</strong> enter your email and tick consent to
- download Copy, PDF and Word beside the preview. Describe a
+ {"Free. Enter your email and tick consent, then use Copy, PDF or Word beside the preview to download your wording."} Describe a
  harder day, not your best day. If you cope by
  working late, skipping breaks or spending the weekend recovering,
  write that down. The effort counts, not just the result.

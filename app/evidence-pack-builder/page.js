@@ -245,7 +245,7 @@ export default function EvidencePackBuilderPage() {
  onClick={() => copyExport(text(), label + " copied to your clipboard.")}
  >
  {notReady && <LockIcon />}
- Copy {label.toLowerCase()}
+ {`Copy ${label === "Access to Work answers" ? label : label.toLowerCase()}`}
  </button>
  <button
  type="button"
