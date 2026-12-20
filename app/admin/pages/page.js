@@ -57,10 +57,10 @@ export default function PagesListPage() {
  return pages.filter((p) => {
  if (filter !== "All" && p.type !== filter) return false;
  if (langFilter !== "All" && String(p.language_code || "en-US") !== langFilter) return false;
- if (search && !(p.title || "").toLowerCase().includes(search.toLowerCase()) && !(p.slug || "").toLowerCase().includes(search.toLowerCase())) return false;
+ if (search && !(p.title || "").toLowerCase().includes(search.toLowerCase()) && !localPageUrl(p, languages).toLowerCase().includes(search.toLowerCase()) && !(p.type || "").toLowerCase().includes(search.toLowerCase())) return false;
  return true;
  });
- }, [pages, filter, langFilter, search]);
+ }, [pages, filter, langFilter, search, languages]);
 
  async function deletePage(p) {
  if (p.slug === "") { alert("The homepage cannot be deleted, it is delete-locked."); return; }

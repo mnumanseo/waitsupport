@@ -7,18 +7,19 @@ import { authorFromPage, displayAuthor } from "@/lib/author";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
- alternates: { canonical: "/blog" },
- title: "Guides | WaitSupport",
- description:
- "Plain-English guides: SEN Support for ADHD and Autism Without a Diagnosis; School Says No to SEN Support for ADHD or Autism: What to Do Next; How to Request an EHC Needs Assessment for ADHD or Autism; Reasonable Adjustments at Work for ADHD and Autism While You Wait; Access to Work for ADHD and Autism Without a Diagnosis; and How to Keep an Evidence Diary for ADHD and Autism.",
-};
+export async function generateMetadata() {
+ const page = await getPageBySlug("blog").catch(() => null);
+ return { alternates: { canonical: "/blog" }, title: page?.meta_title || "Guides | WaitSupport", description: page?.meta_description || "Plain-English guides for while you wait for an autism or ADHD assessment." };
+}
+function plain(html, fallback) { const text = String(html || "").replace(/<[^>]*>/g, "").trim(); return text || fallback; }
 
 export default async function BlogListPage() {
  // Approved Design v1: the first guide is the large featured panel at
  // the top of the Guides page; the remaining guides sit in the card
  // grid below it (featured guide is not duplicated in the grid).
  const author = displayAuthor(authorFromPage(await getPageBySlug("author").catch(() => null)));
+ const indexPage = await getPageBySlug("blog").catch(() => null);
+ const vars = Object.fromEntries((indexPage?.sections || []).flatMap((section) => section.variables || []).map((v) => [v.name, v.value_html]));
  const featured =
  BLOGS.find((post) => post.slug === "sen-support-without-diagnosis") ||
  BLOGS[0];
@@ -56,11 +57,10 @@ export default async function BlogListPage() {
  return (
  <main className="ws-container">
  <section className="ws-section">
- <p className="ws-eyebrow">Guides</p>
- <h1 className="ws-h1 mt-3">Guides for while you wait</h1>
+ <p className="ws-eyebrow">{plain(vars.eyebrow, "Guides")}</p>
+ <h1 className="ws-h1 mt-3">{plain(vars.hero_heading, "Guides for while you wait")}</h1>
  <p className="ws-lead mt-4 max-w-2xl">
- Plain-English guides for while you wait for an autism or ADHD
- assessment. General information, not legal or medical advice.
+{plain(vars.hero_intro, "Plain-English guides for while you wait for an autism or ADHD assessment. General information, not legal or medical advice.")}
  </p>
 
  {/* Featured guide, Approved Design v1 designed panel, no
