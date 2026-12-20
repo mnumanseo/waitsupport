@@ -17,12 +17,12 @@ export default function NotFound() {
  <h1 className="ws-h1">Page not found</h1>
  <p className="ws-lead" style={{ marginInline: "auto" }}>
  Sorry, this page does not exist or may have moved. Your free School
- SENCO letter and the guides are still here.
+ SENCO Letter and the guides are still here.
  </p>
  <p style={{ marginTop: "1.5rem", display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
  <Link href="/" className="ws-btn ws-btn-primary">Go to the homepage</Link>
  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-ghost">
- Free SENCO letter
+ Free SENCO Letter
  </Link>
  <Link href="/blog" className="ws-btn ws-btn-ghost">Read the guides</Link>
  </p>

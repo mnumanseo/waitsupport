@@ -7,7 +7,7 @@ export const metadata = {
  alternates: { canonical: "/pack" },
  title: "Support Pack | WaitSupport",
  description:
- "The Support Pack is free. Nine pieces: Workplace Reasonable Adjustments Letter, EHCP Section 36 Request Letter, Access to Work Builder, Follow-up Letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine.",
+ "The Support Pack is free. Nine pieces: Workplace Reasonable Adjustments Letter, EHCP Section 36 Request Letter, Access to Work Builder, Follow-up Letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist. The School SENCO Letter is free for everyone and is not counted in the nine.",
 };
 
 // Who each item is for. Teaser copy only, no full letter text.
@@ -41,7 +41,7 @@ const FORMAT = {
 // The nine Support Pack pieces, each listed separately. The Assessment
 // Prep Checklist, Developmental Timeline and Documents Checklist are
 // three separate pieces, so the combined catalogue entry is expanded
-// here. The School SENCO letter is shown first and is not counted.
+// here. The School SENCO Letter is shown first and is not counted.
 // Everything is free. Each piece links straight to its tool.
 const TITLE_OVERRIDES = {
  workplace: "Workplace Reasonable Adjustments Letter",
@@ -140,7 +140,7 @@ export default function PackPage() {
  <p className="ws-eyebrow">The Support Pack</p>
  <h1 className="ws-h1">The Support Pack, free</h1>
  <p className="ws-lead">
- The School SENCO letter is free for everyone. The Support Pack adds the letters
+ The School SENCO Letter is free for everyone. The Support Pack adds the letters
  and tools for school, work and assessment: support while you wait, not
  assessment-only. Free. Enter your email and tick consent to download.
  </p>
@@ -157,7 +157,7 @@ export default function PackPage() {
  </p>
  <p style={{ marginTop: "1rem" }}>
  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
- Start with my free School SENCO letter
+ Start with my free School SENCO Letter
  </Link>
  </p>
  </div>
@@ -167,7 +167,7 @@ export default function PackPage() {
  <p className="ws-eyebrow">What is inside</p>
  <h2 className="ws-h2 mt-3">What is inside the pack: nine pieces</h2>
  <p>
- The School SENCO letter below is free for everyone and is not counted in
+ The School SENCO Letter below is free for everyone and is not counted in
  the nine pieces. The Support Pack contains the nine pieces numbered 1 to 9
  below, each listed separately, and every piece is free. School
  and EHCP pieces cover England; workplace pieces
@@ -335,7 +335,7 @@ export default function PackPage() {
  </ul>
  <p style={{ marginTop: "1.25rem" }}>
  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-navy">
- Start with the free School SENCO letter
+ Start with the free School SENCO Letter
  </Link>{" "}
  <Link href="/evidence-pack-builder" className="ws-btn ws-btn-ghost">
  Open the Evidence Pack Builder

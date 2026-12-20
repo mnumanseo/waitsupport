@@ -146,7 +146,7 @@ export default function AboutUsPage() {
  <p>
  Free. Enter your email and tick consent to download. Use the{" "}
  <Link href="/letter-generator?letter=school">Letter Generator</Link> to make
- your School SENCO letter. The <Link href="/pack">Support Pack</Link> adds nine
+ your School SENCO Letter. The <Link href="/pack">Support Pack</Link> adds nine
  pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36
  Request Letter, the Access to Work Builder, the Follow-up Letter, the
  Evidence Diary, the School Meeting Script, the Assessment Prep Checklist,

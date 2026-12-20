@@ -280,7 +280,7 @@ export default function AccessToWorkBuilderPage() {
  </Link>.
  </p>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- <strong>Free.</strong> Enter your email and tick consent to
+ <strong>Free:</strong> enter your email and tick consent to
  download Copy, PDF and Word beside the preview. Describe a
  harder day, not your best day. If you cope by
  working late, skipping breaks or spending the weekend recovering,

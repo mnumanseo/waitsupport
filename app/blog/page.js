@@ -135,7 +135,7 @@ export default async function BlogListPage() {
  href="/letter-generator?letter=school"
  className="ws-btn ws-btn-primary mt-6"
  >
- Get my free School SENCO letter
+ Get my free School SENCO Letter
  <ArrowRightIcon className="h-5 w-5" />
  </Link>
  </div>

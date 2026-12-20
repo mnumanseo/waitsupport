@@ -34,9 +34,9 @@ export default function TermsPage() {
  <p>
  The Support Pack is free. It includes nine pieces: the
  Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the
- Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the
+ Access to Work Builder, the Follow-up Letter, the Evidence Diary, the
  School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline
- and the Documents Checklist. The School SENCO letter is free for everyone and is
+ and the Documents Checklist. The School SENCO Letter is free for everyone and is
  not counted in the nine pieces.
  </p>
  <p>
@@ -52,7 +52,7 @@ export default function TermsPage() {
  </p>
  <p>
  A letter strengthens a request by making it clear, specific, and written down.
- A school, an employer, or a Local Authority makes its own decision, based on the
+ A school, an employer, or a local authority makes its own decision, based on the
  needs described and the evidence provided.
  </p>
  <p>

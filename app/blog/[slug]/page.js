@@ -16,19 +16,19 @@ export const dynamic = "force-dynamic";
 // at all three placements in a guide; only heading, line, button text
 // and destination change per guide. Every letter and tool is
 // free. The school-says-no guide banners, sidebar and bottom CTA
-// lead to the SENCO letter (spec); a secondary in-article link
+// lead to the SENCO Letter (spec); a secondary in-article link
 // points readers who already sent a letter to the Follow-up Letter.
 const BANNERS = {
  "sen-support-without-diagnosis": {
  heading: "Turn this into a letter to your child's school",
- line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter. Free. Enter your email and tick consent to download.",
- buttonText: "Build my SENCO letter",
+ line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO Letter. Free. Enter your email and tick consent to download.",
+ buttonText: "Build my SENCO Letter",
  href: "/letter-generator?letter=school",
  },
  "what-to-do-if-school-says-no": {
  heading: "Turn this into a letter to your child's school",
- line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO letter. Free. Enter your email and tick consent to download.",
- buttonText: "Build my SENCO letter",
+ line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO Letter. Free. Enter your email and tick consent to download.",
+ buttonText: "Build my SENCO Letter",
  href: "/letter-generator?letter=school",
  },
  "how-to-request-ehcp-assessment": {
@@ -103,21 +103,21 @@ export default async function BlogPostPage({ params }) {
  const author = displayAuthor(authorFromPage(await getPageBySlug("author").catch(() => null)), params.slug);
  // Every letter and tool is free.
  const CTA = {
- "sen-support-without-diagnosis": { text: "The School SENCO letter is free. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
+ "sen-support-without-diagnosis": { text: "The School SENCO Letter is free. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school", label: "Build my SENCO Letter" },
  "how-to-request-ehcp-assessment": { text: "The EHCP Section 36 Request Letter is free. Tick what applies to your child and build your EHCP Section 36 Request Letter online, ready to edit and download.", href: "/letter-generator?letter=ehcp", label: "Build my EHCP Section 36 Request Letter" },
  "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments Letter is free. Tick the difficulties that apply and download your letter.", href: "/letter-generator?letter=workplace", label: "Build my workplace letter" },
- "what-to-do-if-school-says-no": { text: "The School SENCO letter is free. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
+ "what-to-do-if-school-says-no": { text: "The School SENCO Letter is free. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school", label: "Build my SENCO Letter" },
  "how-to-keep-an-evidence-diary": { text: "The Evidence Pack Builder is free. Record what happened, what it affected and what helped, then use it in your letters and meetings.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
  "access-to-work-adhd-autism-without-diagnosis": { text: "The Access to Work Builder is free. Tick the barriers that apply at work and turn them into clear wording for your application.", href: "/access-to-work-builder", label: "Build my Access to Work wording" },
  };
  const cta = CTA[post.slug] || CTA["sen-support-without-diagnosis"];
  // Sidebar card follows the guide's audience: the workplace guide
- // points to the workplace letter, never the school SENCO letter.
+ // points to the workplace letter, never the school SENCO Letter.
  const SIDEBAR = {
- "sen-support-without-diagnosis": { heading: "Start with your letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
+ "sen-support-without-diagnosis": { heading: "Start with your letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free.", href: "/letter-generator?letter=school", label: "Build my SENCO Letter" },
  "how-to-request-ehcp-assessment": { heading: "Request an assessment", text: "Build your EHCP Section 36 Request Letter online. Free.", href: "/letter-generator?letter=ehcp", label: "Build my EHCP Section 36 Request Letter" },
  "workplace-reasonable-adjustments": { heading: "Ask for adjustments", text: "Build your Workplace Reasonable Adjustments Letter online. Free.", href: "/letter-generator?letter=workplace", label: "Build my workplace letter" },
- "what-to-do-if-school-says-no": { heading: "Start with your letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free.", href: "/letter-generator?letter=school", label: "Build my SENCO letter" },
+ "what-to-do-if-school-says-no": { heading: "Start with your letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free.", href: "/letter-generator?letter=school", label: "Build my SENCO Letter" },
  "how-to-keep-an-evidence-diary": { heading: "Start your diary", text: "Build dated notes of what happened, what it affected and what helped. Free.", href: "/evidence-pack-builder", label: "Open the Evidence Pack Builder" },
  "access-to-work-adhd-autism-without-diagnosis": { heading: "Build your wording", text: "Tick the barriers that apply at work and turn them into clear Access to Work wording. Free.", href: "/access-to-work-builder", label: "Open the Access to Work Builder" },
  };
@@ -196,11 +196,6 @@ export default async function BlogPostPage({ params }) {
  {/* AdSense slot, add your publisher code here after organic proof.
  AdSense only ever belongs on blog/guide pages like this one,
  never on the Letter Generator. No live ad code yet. */}
- <p className="ws-notice mt-8">
- This guide is general information, not legal or medical advice. A
- letter strengthens a request by making it clear, specific, and
- written down.
- </p>
  <AuthorBox author={author} slug={post.slug} />
  </article>
 

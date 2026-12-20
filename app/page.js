@@ -89,7 +89,7 @@ const WHO_FOR = [
  title: "Adults waiting for their own assessment",
  ticks: [
  "Ask for reasonable adjustments",
- "Prepare for Access to Work",
+ "Use the Access to Work Builder",
  "Follow up clearly if the answer is no",
  ],
  },
@@ -131,7 +131,7 @@ const WHAT_NEXT = [
  },
 ];
 
-// The nine pieces in the Support Pack. The School SENCO letter is free
+// The nine pieces in the Support Pack. The School SENCO Letter is free
 // for everyone and is not counted in the nine, so it is not listed here.
 // The whole pack is free.
 const PACK_PIECES = [
@@ -245,7 +245,7 @@ export default function HomePage() {
  Support letters while you wait for an autism or ADHD assessment
  </h1>
  <p className="ws-lead mt-4">
- The wait can be months, or years. Support should be based on
+ The wait can be months or years. Support should be based on
  need, not diagnosis, so you can ask for help now, while you
  wait. It is for parents and adults facing a long NHS wait,
  including people who cannot afford a private assessment or
@@ -256,7 +256,7 @@ export default function HomePage() {
  href="/letter-generator?letter=school"
  className="ws-btn ws-btn-primary"
  >
- Create my free SENCO letter
+ Create my free SENCO Letter
  <ArrowRightIcon className="h-5 w-5" />
  </Link>
  <Link href="/pack" className="ws-btn ws-btn-ghost">
@@ -267,7 +267,7 @@ export default function HomePage() {
 
  {/* Hero letter card, Approved Design v1 demo spec (QA-extracted). */}
  <div className="ws-hero-letter-wrap">
- <div className="ws-hero-letter" aria-label="Preview of the free School SENCO letter">
+ <div className="ws-hero-letter" aria-label="Preview of the free School SENCO Letter">
  <div className="flex items-center justify-between gap-3">
  <span className="ws-hero-kicker">School SENCO Letter</span>
  <span className="ws-hero-free">Free</span>
@@ -457,7 +457,7 @@ export default function HomePage() {
  Nine pieces, free
  </h2>
  <p className="mt-4 text-lg leading-relaxed text-slate-300">
- The School SENCO letter is free for everyone and is not
+ The School SENCO Letter is free for everyone and is not
  counted in the nine pieces. The whole Support Pack is free
  too. The pack is for the next steps: work, EHCP, evidence,
  meetings and assessment prep.
@@ -471,7 +471,7 @@ export default function HomePage() {
  href="/letter-generator?letter=school"
  className="ws-btn border border-white/40 text-white hover:border-white hover:bg-white/10"
  >
- Create my free SENCO letter
+ Create my free SENCO Letter
  </Link>
  </div>
  <p className="mt-4 text-sm text-slate-400">

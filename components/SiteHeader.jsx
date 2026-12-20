@@ -18,7 +18,7 @@ const NAV_LINKS = [
 
 const CTA_HREF = "/letter-generator?letter=school";
 // Demo header CTA label (Approved Design v1 screenshot).
-const CTA_LABEL = "Free SENCO letter";
+const CTA_LABEL = "Free SENCO Letter";
 
 function isActive(pathname, href) {
  if (!pathname) return false;

@@ -34,7 +34,6 @@ export default function ContactUsPage() {
  <p>
  This page cannot receive messages yet. The form below is not
  connected, so anything you type here is not sent or stored.
- Free. Enter your email and tick consent to download.
  </p>
  <p className="ws-notice ws-notice-amber">
  If your child has been excluded or is at risk, contact{" "}

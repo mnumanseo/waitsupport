@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
 
  <h2>Cookies</h2>
  <p>
- The letter generator sets no cookies. See our <a href="/cookie-policy">Cookie Policy</a>{" "}
+ The Letter Generator sets no cookies. See our <a href="/cookie-policy">Cookie Policy</a>{" "}
  for the full detail.
  </p>
 

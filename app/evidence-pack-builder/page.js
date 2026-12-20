@@ -743,7 +743,7 @@ export default function EvidencePackBuilderPage() {
  </p>
  <p style={{ marginTop: "1rem", display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
- Get my free School SENCO letter
+ Get my free School SENCO Letter
  </Link>
  <Link href="/access-to-work-builder" className="ws-btn ws-btn-ghost">
  Build my Access to Work wording online
