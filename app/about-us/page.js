@@ -45,7 +45,7 @@ export default function AboutUsPage() {
         </p>
         <p>
           Our tagline is <strong>Support First</strong>. It means what it says: support should come
-          first, and a diagnosis should not be the price of admission.
+          first, and a diagnosis should not decide whether support can start.
         </p>
 
         <h2>Support based on need, not diagnosis</h2>

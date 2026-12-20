@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     q: "What is in the Support Pack?",
-    a: "The Support Pack is free for a limited launch period and will become paid later; the normal price is shown on the Support Pack page. It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine pieces.",
+    a: "The Support Pack is free for a limited launch period and will become paid later. It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine pieces.",
   },
   {
     q: "Is my data stored?",

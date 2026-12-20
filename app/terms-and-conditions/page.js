@@ -31,8 +31,8 @@ export default function TermsPage() {
 
         <h2>The Support Pack</h2>
         <p>
-          The Support Pack is free for a limited launch period and will become paid later;
-          the normal price is shown on the Support Pack page. It includes nine pieces: the
+          The Support Pack is free for a limited launch period and will become paid later.
+          It includes nine pieces: the
           Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the
           Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the
           School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline
@@ -42,14 +42,14 @@ export default function TermsPage() {
         <p>
           Free access is for the launch period only, and the launch period is limited and
           will end. Letters and tools you download or copy while it lasts are yours to keep.
-          If the pack becomes paid later, the price and terms will be shown on the Support
+          If the pack becomes paid later, the terms will be shown on the Support
           Pack page before you decide whether to buy. The pack is for your own personal use.
         </p>
 
         <h2>Payments and refunds</h2>
         <p>
           No payment is taken during the free launch period, so there is nothing to refund.
-          If the Support Pack becomes paid later, the price and the terms that apply to a
+          If the Support Pack becomes paid later, the terms that apply to a
           purchase will be shown before you decide whether to buy.
         </p>
 

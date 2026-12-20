@@ -148,7 +148,6 @@ export default function PackPage() {
             No card and no payment during the launch period. The Support Pack will
             become paid later.
           </p>
-          <p>The normal price will be £19.</p>
           <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
             Email delivery is not connected yet, so the email address you enter is
             not sent to us or stored by us — it only unlocks the tool in your

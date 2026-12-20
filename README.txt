@@ -4,7 +4,7 @@ WAITSUPPORT — README.txt (v1.0, 5 December 2026)
 Ye zip WaitSupport ki poori website hai — ready to deploy.
 Brand: WaitSupport. Tagline: "Support First".
 Domain: waitsupport.co.uk — ABHI KHAREEDA NAHI GAYA.
-Price: £19 one-time pack (GBP 19–29 range mein se launch price).
+Price: abhi sab free hai, limited launch period ke liye. Paid baad mein hoga, jab traffic aaye.
 
 Is zip mein kya hai:
 - Support Letter Generator (homepage): 4 letters — School SENCO
@@ -14,7 +14,7 @@ Is zip mein kya hai:
   khud likhta hai), Developmental Timeline, Documents Checklist,
   School Meeting Script, Assessment Prep Checklist, Access to
   Work Helper.
-- Pack page (£19, teaser only — full letter text nahi dikhta),
+- Pack page (free launch period),
   Blogs page + 5 guide posts, aur 8 foundational pages:
   About Us, Contact Us, Privacy Policy, Terms and Conditions,
   Disclaimer, Cookie Policy, FAQs.
@@ -189,8 +189,6 @@ Kya redeploy chahiye:
 ================================================================
 - Stripe checkout: sirf placeholder hai. Support Pack abhi khareeda
   NAHI ja sakta. Stripe account aur keys baad mein lagenge.
-  Stripe fee ka hisab: UK mein takreeban 1.5% + 20p per payment.
-  £19 par fee takreeban 49p, net takreeban £18.51.
 - Email (MailerLite / Brevo): connect NAHI hai. Day 0 / Day 3 /
   Day 7 wali emails ka text site aur DEPLOY.md mein likha hai,
   lekin automation abhi live nahi hai.
