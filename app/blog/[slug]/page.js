@@ -59,6 +59,25 @@ const BANNERS = {
 
 const CTA_MARKER = "<!--ws-cta-banner-->";
 
+function headingText(html) {
+ return html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').trim();
+}
+function addHeadingIds(bodyHtml) {
+ const seen = new Map(); const toc = [];
+ const html = bodyHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
+  const text = headingText(inner); if (!text) return match;
+  const existing = attrs.match(/\sid=["']([^"']+)["']/i);
+  let id = existing?.[1] || text.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+  const count = seen.get(id) || 0; seen.set(id, count + 1); if (count) id = `${id}-${count + 1}`;
+  toc.push({ id, text });
+  return existing ? match : `<h2${attrs} id="${id}">${inner}</h2>`;
+ });
+ return { html, toc };
+}
+function TocLinks({ toc }) {
+ return <ol className="mt-3 space-y-1">{toc.map((item) => <li key={item.id}><a href={`#${item.id}`} className="block rounded-lg px-2 py-1.5 text-[15px] font-semibold leading-snug text-slate-700 transition-colors hover:bg-[#F4FAF9] hover:text-[#0b7a70]">{item.text}</a></li>)}</ol>;
+}
+
 // Split a guide body into the segments between banner placements.
 // Guides mark the three placements in lib/blogs.js (after the short
 // answer, after the example/template section, before Sources). The
@@ -123,7 +142,10 @@ export default async function BlogPostPage({ params }) {
  };
  const sidebar = SIDEBAR[post.slug] || SIDEBAR["sen-support-without-diagnosis"];
  const banner = BANNERS[post.slug] || BANNERS["sen-support-without-diagnosis"];
- const bodySegments = splitGuideBody(post.bodyHtml);
+ const dbPage = await getPageBySlug(post.slug).catch(() => null);
+ const dbBody = dbPage?.sections?.flatMap((section) => section.variables || []).find((v) => v.name === "blog_content")?.value_html;
+ const { html: guideHtml, toc } = addHeadingIds(dbBody || post.bodyHtml);
+ const bodySegments = splitGuideBody(guideHtml);
  const base = siteUrl();
  const schema = [
  {
@@ -187,6 +209,12 @@ export default async function BlogPostPage({ params }) {
  className="content-html"
  dangerouslySetInnerHTML={{ __html: segment }}
  />
+ {index === 0 && toc.length > 0 && (
+ <details className="ws-card my-6 rounded-[20px] p-5 lg:hidden">
+ <summary className="cursor-pointer text-lg font-bold text-[#0C2D4D]">On this page</summary>
+ <TocLinks toc={toc} />
+ </details>
+ )}
  {index < bodySegments.length - 1 && (
  <BlogCtaBanner {...banner} />
  )}
@@ -218,6 +246,7 @@ export default async function BlogPostPage({ params }) {
  {/* Demo Approved Design v1 right sidebar widget: 3 sticky
  cards, stacks below the article on mobile. */}
  <aside aria-label="Guide sidebar" className="space-y-4 self-start lg:sticky lg:top-[102px]">
+ {toc.length > 0 && <nav aria-label="On this page" className="ws-card hidden rounded-[20px] p-6 lg:block"><h2 className="text-lg font-bold text-[#0C2D4D]">On this page</h2><TocLinks toc={toc} /></nav>}
  <div className="rounded-[20px] bg-[#0C2D4D] p-6 shadow-sm">
  <h2 className="text-lg font-bold text-white">{sidebar.heading}</h2>
  <p className="mt-2 text-[15px] leading-relaxed text-[#c9d9e6]">

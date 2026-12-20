@@ -385,7 +385,7 @@
   line-height: 1.7;
 }
 .content-html h1 { @apply mb-4 text-3xl font-bold text-[#0C2D4D]; }
-.content-html h2 { @apply mb-3 mt-8 text-2xl font-bold text-[#0C2D4D]; }
+.content-html h2 { @apply mb-3 mt-8 text-2xl font-bold text-[#0C2D4D]; scroll-margin-top: 110px; }
 .content-html h3 { @apply mb-2 mt-6 text-xl font-bold text-[#0C2D4D]; }
 .content-html h4 { @apply mb-2 mt-5 text-lg font-bold text-[#0C2D4D]; }
 .content-html p { @apply mb-4 leading-relaxed; }
