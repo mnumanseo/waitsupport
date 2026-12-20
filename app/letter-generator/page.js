@@ -4,9 +4,10 @@ import LetterGenerator from "../../components/LetterGenerator";
 import { CheckIcon, ScaleIcon } from "../../components/Icons";
 
 export const metadata = {
- title: "Support Letter Generator | WaitSupport",
+ alternates: { canonical: "/letter-generator" },
+ title: "Letter Generator | WaitSupport",
  description:
- "Create a support letter while you wait for an autism or ADHD assessment. Every letter is free for a limited launch period for an email address. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
+ "Create a support letter while you wait for an autism or ADHD assessment. Free. Enter your email and tick consent to download. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
 };
 
 const VALID_LETTERS = ["school", "workplace", "ehcp", "followup"];
@@ -25,7 +26,7 @@ const TICKS = [
 const LETTER_GUIDE = [
  {
  id: "school",
- title: "School SEN Support Letter",
+ title: "School SENCO Letter",
  badge: "FREE",
  badgeClass: "ws-badge ws-badge-free",
  audience: "For parents",
@@ -35,21 +36,21 @@ const LETTER_GUIDE = [
  "I am writing to ask for SEN support for my child. My child is waiting for an autism or ADHD assessment and needs support now while we wait.",
  jurisdiction:
  "This guide covers England. SEN law is different in Scotland, Wales and Northern Ireland.",
- cta: "Start the School SENCO letter, free for a limited launch period",
+ cta: "Start the School SENCO Letter, free",
  },
  {
  id: "ehcp",
- title: "EHC Needs Assessment Request Letter",
+ title: "EHCP Section 36 Request Letter",
  badge: "FREE",
  badgeClass: "ws-badge ws-badge-free",
  audience: "For parents",
  description:
- "For parents asking their Local Authority for an EHC needs assessment when school support on its own is not enough. It sets out your child's difficulties, the support that would help and what the school has already tried, and asks for the decision in writing.",
+ "For parents asking their local authority for an EHC needs assessment when school support on its own is not enough. It sets out your child's difficulties, the support that would help and what the school has already tried, and asks for the decision in writing.",
  sample:
  "I am writing to request an EHC needs assessment for my child. My child is waiting for an autism or ADHD assessment and needs more support than the school can give on its own. Under section 36 of the Children and Families Act 2014, I am requesting an EHC needs assessment. The legal test is whether (1) my child has or may have special educational needs, and (2) it may be necessary for special educational provision to be made for my child in accordance with an EHC plan.",
  jurisdiction:
  "This guide covers England. SEN law is different in Scotland, Wales and Northern Ireland.",
- cta: "Start the EHCP letter, free for a limited launch period",
+ cta: "Start the EHCP Section 36 Request Letter, free",
  },
  {
  id: "workplace",
@@ -62,11 +63,11 @@ const LETTER_GUIDE = [
  sample:
  "I am writing to ask for reasonable adjustments at work. I am waiting for an autism or ADHD assessment and some small changes would help me do my job well while I wait.",
  jurisdiction: "Equality Act 2010 (England, Scotland and Wales).",
- cta: "Start the workplace letter, free for a limited launch period",
+ cta: "Start the Workplace Reasonable Adjustments Letter, free",
  },
  {
  id: "followup",
- title: "Follow-up / Escalation Letter",
+ title: "Follow-up Letter",
  badge: "FREE",
  badgeClass: "ws-badge ws-badge-free",
  audience: "For parents · For adults",
@@ -76,19 +77,19 @@ const LETTER_GUIDE = [
  "I am writing to follow up on my earlier letter. I have not yet had a full reply and I would like to know what happens next.",
  jurisdiction:
  "School follow-ups: this guide covers England. SEN law is different in Scotland, Wales and Northern Ireland. Workplace follow-ups: Equality Act 2010 (England, Scotland and Wales).",
- cta: "Start the follow-up letter, free for a limited launch period",
+ cta: "Start the Follow-up Letter, free",
  },
 ];
 
 const ROUTING = [
  {
  situation: "Your child needs support at school now, while you wait for assessment",
- letter: "School SEN Support Letter",
+ letter: "School SENCO Letter",
  href: "/letter-generator?letter=school#letter-tool",
  },
  {
  situation: "School support is not enough and you want an EHC needs assessment",
- letter: "EHC Needs Assessment Request Letter",
+ letter: "EHCP Section 36 Request Letter",
  href: "/letter-generator?letter=ehcp#letter-tool",
  },
  {
@@ -98,7 +99,7 @@ const ROUTING = [
  },
  {
  situation: "You already wrote and have no full reply, or the answer was no",
- letter: "Follow-up / Escalation Letter",
+ letter: "Follow-up Letter",
  href: "/letter-generator?letter=followup#letter-tool",
  },
 ];
@@ -113,14 +114,15 @@ export default function LetterGeneratorPage({ searchParams }) {
  <main>
  <section className="ws-container pb-8 pt-10 sm:pt-14">
  <div className="max-w-4xl">
- <p className="ws-eyebrow">Support Letter Generator</p>
+ <p className="ws-eyebrow">Letter Generator</p>
  <h1 className="ws-h1 mt-3">Create your letter here</h1>
  <p className="ws-lead mt-4">
  Choose a letter, tick what applies, edit your own details, then
- copy or download it. Every letter (School SENCO, Workplace,
- EHCP and Follow-up) is free for a limited launch period.
- Copy, PDF and Word unlock after you enter your email and tick
- consent beside the preview.
+ copy or download it. Every letter (School SENCO Letter,
+ Workplace Reasonable Adjustments Letter, EHCP Section 36
+ Request Letter and Follow-up Letter) is free. Free. Enter
+ your email and tick consent to download Copy, PDF and Word
+ beside the preview.
  </p>
  <ul className="ws-tick-row mt-6">
  {TICKS.map((tick) => (
@@ -212,11 +214,12 @@ export default function LetterGeneratorPage({ searchParams }) {
  </div>
 
  <p className="ws-muted mt-8 max-w-4xl">
- Every letter is free for a limited launch period for an email
- address and consent. The School SENCO, EHCP, workplace and
- follow-up letters all unlock Copy, PDF and Word in the generator
- above. Email delivery is not connected yet, so nothing is sent or
- stored. The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
+ Free. Enter your email and tick consent to download. The
+ School SENCO Letter, Workplace Reasonable Adjustments Letter,
+ EHCP Section 36 Request Letter and Follow-up Letter are all
+ free in the Letter Generator above. Email delivery is not
+ connected, so your email address is not sent or stored and no
+ emails are sent. The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
  </p>
  </section>
  </main>

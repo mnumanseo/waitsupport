@@ -4,9 +4,10 @@ import { siteUrl } from "../../lib/site-url";
 import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
 export const metadata = {
+ alternates: { canonical: "/pack" },
  title: "Support Pack | WaitSupport",
  description:
- "The Support Pack is free for a limited launch period. Nine pieces: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine.",
+ "The Support Pack is free. Nine pieces: Workplace Reasonable Adjustments Letter, EHCP Section 36 Request Letter, Access to Work Builder, Follow-up Letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine.",
 };
 
 // Who each item is for. Teaser copy only, no full letter text.
@@ -25,11 +26,11 @@ const WHO_FOR = {
 
 // The actual format of each piece, as it works on this site.
 const FORMAT = {
- school: "Letter generator: copy or download as PDF or Word",
- workplace: "Letter generator: copy or download as PDF or Word",
- ehcp: "Letter generator: copy or download as PDF or Word",
+ school: "Letter Generator: copy or download as PDF or Word",
+ workplace: "Letter Generator: copy or download as PDF or Word",
+ ehcp: "Letter Generator: copy or download as PDF or Word",
  "access-to-work": "Access to Work Builder: guided prompts in your browser",
- followup: "Letter generator: copy or download as PDF or Word",
+ followup: "Letter Generator: copy or download as PDF or Word",
  "evidence-diary": "Printable diary template in the Evidence Pack Builder",
  "meeting-script": "Script and checklist in the Evidence Pack Builder",
  "assessment-prep": "Checklist in the Evidence Pack Builder",
@@ -41,15 +42,23 @@ const FORMAT = {
 // Prep Checklist, Developmental Timeline and Documents Checklist are
 // three separate pieces, so the combined catalogue entry is expanded
 // here. The School SENCO letter is shown first and is not counted.
-// Everything is free for a limited launch period; the pack will become
-// paid later. Each piece links straight to its tool.
-const DISPLAY_ITEMS = PACK_ITEMS.flatMap((item) => {
+// Everything is free. Each piece links straight to its tool.
+const TITLE_OVERRIDES = {
+ workplace: "Workplace Reasonable Adjustments Letter",
+ ehcp: "EHCP Section 36 Request Letter",
+ "access-to-work": "Access to Work Builder",
+ followup: "Follow-up Letter",
+};
+const DISPLAY_ITEMS = PACK_ITEMS.flatMap((rawItem) => {
+ const item = TITLE_OVERRIDES[rawItem.id]
+ ? { ...rawItem, title: TITLE_OVERRIDES[rawItem.id] }
+ : rawItem;
  if (item.id === "ehcp") {
  return [
  {
  ...item,
  teasers: [
- "Ask the Local Authority for an EHC needs assessment.",
+ "Ask the local authority for an EHC needs assessment.",
  "Sets out both parts of the section 36 test: (1) your child has or may have SEN, and (2) it may be necessary for special educational provision to be made in accordance with an EHC plan.",
  "Lists what the school has already tried.",
  ],
@@ -62,21 +71,18 @@ const DISPLAY_ITEMS = PACK_ITEMS.flatMap((item) => {
  id: "assessment-prep",
  title: "Assessment Prep Checklist",
  free: true,
- paid: false,
  teasers: ["A checklist of what to take to an assessment."],
  },
  {
  id: "developmental-timeline",
  title: "Developmental Timeline",
  free: true,
- paid: false,
  teasers: ["Timeline prompts from pregnancy and birth through nursery and school."],
  },
  {
  id: "documents-checklist",
  title: "Documents Checklist",
  free: true,
- paid: false,
  teasers: ["A documents checklist: reports, referral letter, diary and meeting notes."],
  },
  ];
@@ -132,26 +138,22 @@ export default function PackPage() {
  />
  <section className="ws-section">
  <p className="ws-eyebrow">The Support Pack</p>
- <h1 className="ws-h1">The Support Pack, free for a limited launch period</h1>
+ <h1 className="ws-h1">The Support Pack, free</h1>
  <p className="ws-lead">
  The School SENCO letter is free for everyone. The Support Pack adds the letters
  and tools for school, work and assessment: support while you wait, not
- assessment-only. Everything is free for a limited launch period, behind a
- short email and consent step.
+ assessment-only. Free. Enter your email and tick consent to download.
  </p>
 
  <div className="ws-card" style={{ marginTop: "1.5rem" }}>
  <p className="ws-h2" style={{ marginTop: 0 }}>
- Free for a limited launch period
+ Free
  </p>
- <p>
- No card and no payment during the launch period. The Support Pack will
- become paid later.
- </p>
+ <p>Free. Enter your email and tick consent to download.</p>
  <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
- Email delivery is not connected yet, so the email address you enter is
- not sent to us or stored by us. It only unlocks the tool in your
- browser. Download or copy your letter before you close the tab.
+ Email delivery is not connected, so your email address is not
+ sent or stored and no emails are sent. Download or copy your
+ letter before you close the tab.
  </p>
  <p style={{ marginTop: "1rem" }}>
  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
@@ -167,8 +169,8 @@ export default function PackPage() {
  <p>
  The School SENCO letter below is free for everyone and is not counted in
  the nine pieces. The Support Pack contains the nine pieces numbered 1 to 9
- below, each listed separately, and every piece is free for a limited
- launch period. School and EHCP pieces cover England; workplace pieces
+ below, each listed separately, and every piece is free. School
+ and EHCP pieces cover England; workplace pieces
  cover England, Scotland and Wales.
  </p>
  <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
@@ -213,8 +215,8 @@ export default function PackPage() {
  <p className="ws-eyebrow">Inside the pack</p>
  <h2 className="ws-h2">Inside the Evidence Pack Builder</h2>
  <p>
- The Evidence Pack Builder is part of the Support Pack and is free for a
- limited launch period. It helps you gather your own notes and documents in
+ The Evidence Pack Builder is part of the Support Pack and is free.
+ It helps you gather your own notes and documents in
  one place, ready for a school meeting or an assessment. You can open it
  now: {" "}
  <Link href="/evidence-pack-builder">open the Evidence Pack Builder →</Link>
@@ -259,9 +261,9 @@ export default function PackPage() {
  <p className="ws-eyebrow">After the free letter</p>
  <h2 className="ws-h2">What happens after you get the free letter</h2>
  <p>
- Email delivery is not connected yet, so no emails are sent and the address
- you enter is not sent to us or stored by us. It only unlocks the letter in
- your browser. Download or copy your letter before you close the tab.
+ Email delivery is not connected, so no emails are sent and your
+ email address is not sent or stored. Download or copy your
+ letter before you close the tab.
  </p>
  <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
  <article className="ws-card">
@@ -284,7 +286,7 @@ export default function PackPage() {
  <h3>If you have not heard back</h3>
  <p>
  Send a short follow-up, ask for the reasons for the decision in writing,
- and ask for the next step. The Follow-up / Escalation Letter in the
+ and ask for the next step. The Follow-up Letter in the
  Support Pack helps you do that calmly and clearly.
  </p>
  </article>
@@ -301,17 +303,16 @@ export default function PackPage() {
  <li className="ws-tick">
  <Tick />
  <span>
- <strong>Free for a limited launch period.</strong> No card and no
- payment during the launch period. The Support Pack will become paid
- later.
+ <strong>Free.</strong> Enter your email and tick consent to
+ download.
  </span>
  </li>
  <li className="ws-tick">
  <Tick />
  <span>
  <strong>The email step stays in your browser.</strong> Email
- delivery is not connected yet, so your address is not sent to us or
- stored by us. It only unlocks the tool.
+ delivery is not connected, so your email address is not sent or
+ stored and no emails are sent.
  </span>
  </li>
  <li className="ws-tick">
@@ -329,14 +330,6 @@ export default function PackPage() {
  reasonable adjustments under the Equality Act 2010 applies where a
  person meets the Act&apos;s disability definition and the employer
  knows, or could reasonably be expected to know, about it.
- </span>
- </li>
- <li className="ws-tick">
- <Tick />
- <span>
- <strong>Free access is for the launch period.</strong> The launch
- period is limited and will end. Letters and tools you download or
- copy while it lasts are yours to keep.
  </span>
  </li>
  </ul>

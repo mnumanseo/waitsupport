@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata() {
  const author = displayAuthor(authorFromPage(await getPageBySlug("author").catch(() => null)));
  return {
+ alternates: { canonical: "/author" },
  title: author.realName ? `${author.name} | WaitSupport` : "[Author name] | WaitSupport",
  description: "",
  // noindex until the panel public switch is on with a real name.

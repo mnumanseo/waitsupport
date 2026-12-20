@@ -2,14 +2,15 @@ import ContactForm from "@/components/ContactForm";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
+ alternates: { canonical: "/contact-us" },
  title: "Contact Us | WaitSupport",
  description:
- "Contact WaitSupport with a question about a letter, the Support Pack, or the site. This form does not send yet: nothing you type here is sent or stored. We cannot give legal or medical advice.",
+ "Contact page for WaitSupport. The form is not connected: nothing you type here is sent or stored, and no emails are sent. We cannot give legal or medical advice.",
 };
 
 // The form is a client component that never submits anywhere:
-// nothing is sent, stored, or put in the URL, there is no email
-// address connected yet.
+// nothing is sent, stored, or put in the URL. No contact email
+// address is connected.
 export default function ContactUsPage() {
  const base = siteUrl();
  const breadcrumbSchema = {
@@ -31,9 +32,9 @@ export default function ContactUsPage() {
  <p className="ws-eyebrow">Contact</p>
  <h1 className="ws-h1">Contact Us</h1>
  <p>
- Use the form below to prepare a message about the letters, the pack, and the site.
- Every letter and tool is free for a limited launch period, behind a short email
- and consent step.
+ This page cannot receive messages yet. The form below is not
+ connected, so anything you type here is not sent or stored.
+ Free. Enter your email and tick consent to download.
  </p>
  <p className="ws-notice ws-notice-amber">
  If your child has been excluded or is at risk, contact{" "}
@@ -47,27 +48,26 @@ export default function ContactUsPage() {
  first. We cannot act urgently.
  </p>
  <p className="ws-notice ws-notice-amber">
- This form does not send yet: nothing you type here is sent or stored.
+ This form is not connected: nothing you type here is sent or stored, and no emails are sent.
  </p>
- <h2>What to contact us about</h2>
+ <h2>What this page is for</h2>
  <ul>
- <li>A problem with a letter you generated, or a mistake in the wording.</li>
- <li>A question about the Support Pack, or about what is included in it.</li>
- <li>A correction, or feedback on a guide.</li>
- <li>A suggestion for a letter or tool we should add.</li>
+ <li>Problems with a letter you generated, or a mistake in the wording.</li>
+ <li>Questions about the Support Pack, or about what is included in it.</li>
+ <li>Corrections, or feedback on a guide.</li>
+ <li>Suggestions for a letter or tool to add.</li>
  </ul>
  <h2>What we cannot do</h2>
  <p>
  We cannot give legal or medical advice, and we cannot chase the NHS, a school, an
- employer, or a Local Authority on your behalf. For SEN advice, contact your local{" "}
+ employer, or a local authority on your behalf. For SEN advice, contact your local{" "}
  <a href="https://councilfordisabledchildren.org.uk/node/667" target="_blank" rel="noopener noreferrer">
  SENDIASS
  </a>{" "}
  service. For free legal advice about SEN, contact{" "}
  <a href="https://www.ipsea.org.uk/pages/category/what-we-do" target="_blank" rel="noopener noreferrer">
  IPSEA
- </a>
- . For health concerns, speak to your GP.
+ </a>. For health concerns, speak to your GP.
  </p>
  </article>
 

@@ -48,12 +48,12 @@ export default function EvidencePackBuilderPage() {
  const [entryError, setEntryError] = useState("");
  const [email, setEmail] = useState("");
  const [consent, setConsent] = useState(false);
- const [gateAttempted, setGateAttempted] = useState(false);
+ const [stepAttempted, setStepAttempted] = useState(false);
  const [exportStatus, setExportStatus] = useState("");
  const [followUpEmail, setFollowUpEmail] = useState(MEETING_SCRIPT.afterMeeting.template);
  const gateRef = useRef(null);
  const emailRef = useRef(null);
- const exportUnlocked = isValidEmail(email) && consent;
+ const exportReady = isValidEmail(email) && consent;
  const [timelineAnswers, setTimelineAnswers] = useState({});
  const [documentsChecked, setDocumentsChecked] = useState({});
  const [assessmentChecked, setAssessmentChecked] = useState({});
@@ -95,15 +95,15 @@ export default function EvidencePackBuilderPage() {
  setter((prev) => ({ ...prev, [key]: !prev[key] }));
  }
 
- // Free-launch gate: every export on this page (diary, meeting
- // replies, follow-up email, Access to Work answers and the whole
- // evidence pack) unlocks after email + consent, in the browser.
+ // Every export on this page (diary, meeting replies, follow-up
+ // email, Access to Work answers and the whole evidence pack) is
+ // free after the email and consent step, in the browser.
  function guardExport() {
- if (exportUnlocked) {
- setGateAttempted(false);
+ if (exportReady) {
+ setStepAttempted(false);
  return true;
  }
- setGateAttempted(true);
+ setStepAttempted(true);
  setExportStatus(gateMessageFor(email, consent));
  if (gateRef.current) {
  gateRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -213,7 +213,7 @@ export default function EvidencePackBuilderPage() {
  ASSESSMENT_CHECKLIST.items.forEach((item) => {
  parts.push("- [" + (assessmentChecked[item.label] ? "x" : " ") + "] " + item.label);
  });
- parts.push("", ACCESS_TO_WORK.title, ACCESS_TO_WORK.intro);
+ parts.push("", "Access to Work Builder", ACCESS_TO_WORK.intro);
  ACCESS_TO_WORK.questions.forEach((q, i) => {
  parts.push("", q.question, (atwAnswers[i] || "").trim() || "-");
  });
@@ -227,10 +227,10 @@ export default function EvidencePackBuilderPage() {
  }
 
  function exportButtons({ text, filenameBase, label }) {
- const locked = !exportUnlocked;
+ const notReady = !exportReady;
  const btnClass = (kind) =>
  "ws-btn " +
- (locked
+ (notReady
  ? "ws-btn-ghost"
  : kind === "copy"
  ? "ws-btn-primary"
@@ -240,31 +240,31 @@ export default function EvidencePackBuilderPage() {
  <button
  type="button"
  className={btnClass("copy")}
- aria-disabled={locked}
- title={locked ? "Enter your email and tick consent to unlock" : undefined}
+ aria-disabled={notReady}
+ title={notReady ? "Enter your email and tick consent to download" : undefined}
  onClick={() => copyExport(text(), label + " copied to your clipboard.")}
  >
- {locked && <LockIcon />}
+ {notReady && <LockIcon />}
  Copy {label.toLowerCase()}
  </button>
  <button
  type="button"
  className={btnClass("pdf")}
- aria-disabled={locked}
- title={locked ? "Enter your email and tick consent to unlock" : undefined}
+ aria-disabled={notReady}
+ title={notReady ? "Enter your email and tick consent to download" : undefined}
  onClick={() => pdfExport(text(), filenameBase + ".pdf", label + " PDF downloaded.")}
  >
- {locked && <LockIcon />}
+ {notReady && <LockIcon />}
  Download PDF
  </button>
  <button
  type="button"
  className={btnClass("word")}
- aria-disabled={locked}
- title={locked ? "Enter your email and tick consent to unlock" : undefined}
+ aria-disabled={notReady}
+ title={notReady ? "Enter your email and tick consent to download" : undefined}
  onClick={() => wordExport(text(), filenameBase, label + " Word document downloaded.")}
  >
- {locked && <LockIcon />}
+ {notReady && <LockIcon />}
  Download Word
  </button>
  </span>
@@ -334,7 +334,7 @@ export default function EvidencePackBuilderPage() {
  { href: "#documents-checklist", label: "Documents Checklist" },
  { href: "#school-meeting-script", label: "School Meeting Script" },
  { href: "#assessment-prep", label: "Assessment Prep (for parents)" },
- { href: "#access-to-work-helper", label: "Access to Work Helper (for adults)" },
+ { href: "#access-to-work-builder", label: "Access to Work Builder (for adults)" },
  ].map((item) => (
  <a key={item.href} href={item.href} className="ws-chip">
  {item.label}
@@ -343,21 +343,22 @@ export default function EvidencePackBuilderPage() {
  </div>
  </nav>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- <strong>Free for a limited launch period:</strong> every export on
- this page (diary download and export, meeting replies, the
- follow-up email, Access to Work answers and the whole evidence
- pack) unlocks after you enter your email and tick consent below.
+ <strong>Free.</strong> Enter your email and tick consent to
+ download every export on this page: the diary, meeting
+ replies, the follow-up email, Access to Work answers and the
+ whole evidence pack.
  </p>
  <div ref={gateRef} style={{ marginTop: "1rem", scrollMarginTop: "6rem" }}>
  <EmailGate
  idPrefix="ws-evidence"
- heading="Free launch access: get every export"
+ heading="Get your free download"
+ storedWhat="notes"
  what="Copy, PDF and Word for the diary, meeting replies, follow-up email and evidence pack"
  email={email}
  consent={consent}
  onEmailChange={setEmail}
  onConsentChange={setConsent}
- attempted={gateAttempted}
+ attempted={stepAttempted}
  inputRef={emailRef}
  />
  </div>
@@ -532,8 +533,8 @@ export default function EvidencePackBuilderPage() {
  {exportButtons({ text: diaryText, filenameBase: "evidence-diary", label: "Diary" })}
  </p>
  <p>
- Diary copy, PDF and Word are free for a limited launch period and
- unlock after the email and consent gate at the top of this page.
+ Diary copy, PDF and Word are free. Enter your email and tick
+ consent at the top of this page to download.
  Your entries are exported exactly as you typed them.
  </p>
 
@@ -684,10 +685,10 @@ export default function EvidencePackBuilderPage() {
  {checklist(ASSESSMENT_CHECKLIST.items, assessmentChecked, setAssessmentChecked)}
  </section>
 
- {/* (f) Access to Work Helper */}
- <section id="access-to-work-helper" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="Access to Work Helper">
- <p className="ws-eyebrow">Access to Work Helper · For adults</p>
- <h2 className="ws-h2">{ACCESS_TO_WORK.title}</h2>
+ {/* (f) Access to Work Builder */}
+ <section id="access-to-work-builder" className="ws-section" style={{ paddingTop: 0, scrollMarginTop: "6rem" }} aria-label="Access to Work Builder">
+ <p className="ws-eyebrow">Access to Work Builder · For adults</p>
+ <h2 className="ws-h2">Access to Work Builder</h2>
  <p>For adults preparing to ask about support at work. Equality Act 2010 (England, Scotland and Wales).</p>
  <p>{ACCESS_TO_WORK.intro}</p>
  <div style={{ display: "grid", gap: "1rem", marginTop: "1.25rem" }}>
@@ -715,7 +716,7 @@ export default function EvidencePackBuilderPage() {
  {exportButtons({
  text: () =>
  [
- ACCESS_TO_WORK.title,
+ "Access to Work Builder",
  ACCESS_TO_WORK.intro,
  ...ACCESS_TO_WORK.questions.flatMap((q, i) => [
  "",
@@ -731,10 +732,11 @@ export default function EvidencePackBuilderPage() {
  </p>
 
  <div className="ws-card" style={{ marginTop: "2rem", textAlign: "center" }}>
- <h2 className="ws-h2" style={{ marginTop: 0 }}>Everything here is free for a limited launch period</h2>
+ <h2 className="ws-h2" style={{ marginTop: 0 }}>Everything here is free</h2>
  <p>
- Copy or download your evidence pack above after the email and
- consent gate, then build a letter or your Access to Work wording.
+ Free. Enter your email and tick consent to download your
+ evidence pack above, then build a letter or your Access to
+ Work wording.
  </p>
  <p style={{ marginTop: "1rem" }}>
  {exportButtons({ text: evidencePackText, filenameBase: "evidence-pack", label: "Evidence pack" })}

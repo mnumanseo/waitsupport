@@ -3,7 +3,8 @@ import Link from "next/link";
 export const metadata = {
  title: "Terms and Conditions | WaitSupport",
  description:
- "Terms for using WaitSupport: letters and tools free for a limited launch period, the Support Pack, template use, and what our letters can and cannot do.",
+ "Terms for using WaitSupport: every letter and tool is free, the Support Pack, template use, and what our letters can and cannot do.",
+ alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsPage() {
@@ -19,20 +20,19 @@ export default function TermsPage() {
  plain English on purpose.
  </p>
 
- <h2>Free for a limited launch period</h2>
+ <h2>Everything is free</h2>
  <p>
- Every letter and tool on WaitSupport is free for a limited launch period, behind a
- short email and consent step. There is no card and no charge during the launch
- period. Email delivery is not connected yet, so your address is not sent to us or
- stored by us, and no emails are sent. It only unlocks the tool in your browser.
+ Every letter and tool on WaitSupport is free, behind a short email and consent
+ step. Email delivery is not connected, so your address is not sent to us or
+ stored by us, the consent you give is not sent to us or recorded by us, and no
+ emails are sent. Both only open the tool in your browser.
  Download or copy your letter before you close the tab. See our{" "}
  <Link href="/privacy-policy">Privacy Policy</Link> for how your information is handled.
  </p>
 
  <h2>The Support Pack</h2>
  <p>
- The Support Pack is free for a limited launch period and will become paid later.
- It includes nine pieces: the
+ The Support Pack is free. It includes nine pieces: the
  Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the
  Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the
  School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline
@@ -40,17 +40,8 @@ export default function TermsPage() {
  not counted in the nine pieces.
  </p>
  <p>
- Free access is for the launch period only, and the launch period is limited and
- will end. Letters and tools you download or copy while it lasts are yours to keep.
- If the pack becomes paid later, the terms will be shown on the Support
- Pack page before you decide whether to buy. The pack is for your own personal use.
- </p>
-
- <h2>Payments and refunds</h2>
- <p>
- No payment is taken during the free launch period, so there is nothing to refund.
- If the Support Pack becomes paid later, the terms that apply to a
- purchase will be shown before you decide whether to buy.
+ Letters and tools you download or copy are yours to keep. The pack is for your
+ own personal use.
  </p>
 
  <h2>What our letters are and are not</h2>
@@ -97,8 +88,8 @@ export default function TermsPage() {
 
  <h2>Changes to these terms</h2>
  <p>
- We may update these terms, for example when the launch period ends and the Support Pack becomes paid. If we do, we will update
- this page and change the date at the top.
+ We may update these terms from time to time. If we do, we will update this page
+ and change the date at the top.
  </p>
  </article>
  </section>

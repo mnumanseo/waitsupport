@@ -143,12 +143,12 @@ export default function AccessToWorkBuilderPage() {
  const [editedText, setEditedText] = useState(null);
  const [email, setEmail] = useState("");
  const [consent, setConsent] = useState(false);
- const [gateAttempted, setGateAttempted] = useState(false);
+ const [stepAttempted, setStepAttempted] = useState(false);
  const [status, setStatus] = useState("");
  const gateRef = useRef(null);
  const emailRef = useRef(null);
 
- const exportUnlocked = isValidEmail(email) && consent;
+ const exportReady = isValidEmail(email) && consent;
  const visibleGroups = BARRIER_GROUPS.filter(
  (g) => condition === "both" || g.id === condition
  );
@@ -192,11 +192,11 @@ export default function AccessToWorkBuilderPage() {
  }
 
  function guardExport() {
- if (exportUnlocked) {
- setGateAttempted(false);
+ if (exportReady) {
+ setStepAttempted(false);
  return true;
  }
- setGateAttempted(true);
+ setStepAttempted(true);
  setStatus(gateMessageFor(email, consent));
  if (gateRef.current) {
  gateRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -247,7 +247,7 @@ export default function AccessToWorkBuilderPage() {
  ? "border-[#0E9488] bg-teal-50 font-medium text-[#0C2D4D]"
  : "border-slate-200 bg-white text-slate-800 hover:border-teal-300");
 
- const locked = !exportUnlocked;
+ const notReady = !exportReady;
 
  return (
  <main className="ws-container">
@@ -269,18 +269,20 @@ export default function AccessToWorkBuilderPage() {
  support wording you can edit and copy into your application.
  </p>
  <p style={{ marginTop: "0.75rem" }}>
- This covers England, Scotland and Wales. Northern Ireland has a
- different scheme. This builder is not an application and does not submit
- anything for you. Read the full guide:{" "}
+ <strong>Who can apply:</strong> you must be 16 or over, in paid
+ work or due to start or return to paid work within 12 weeks,
+ and living in England, Scotland or Wales. You do not need a
+ diagnosis. Northern Ireland has a different scheme. This
+ builder is not an application and does not submit anything for
+ you. Read the full guide:{" "}
  <Link href="/blog/access-to-work-adhd-autism-without-diagnosis">
  Access to Work for ADHD and Autism Without a Diagnosis
- </Link>
- .
+ </Link>.
  </p>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- <strong>Free for a limited launch period:</strong> Copy, PDF and
- Word unlock after you enter your email and tick consent beside the
- preview. Describe a harder day, not your best day. If you cope by
+ <strong>Free.</strong> Enter your email and tick consent to
+ download Copy, PDF and Word beside the preview. Describe a
+ harder day, not your best day. If you cope by
  working late, skipping breaks or spending the weekend recovering,
  write that down. The effort counts, not just the result.
  </p>
@@ -432,13 +434,14 @@ export default function AccessToWorkBuilderPage() {
  <div ref={gateRef} className="mt-5" style={{ scrollMarginTop: "6rem" }}>
  <EmailGate
  idPrefix="ws-atw"
- heading="Free launch access: get your wording"
+ heading="Get your free download"
+ storedWhat="wording"
  what="Copy, PDF and Word for your Access to Work wording"
  email={email}
  consent={consent}
  onEmailChange={setEmail}
  onConsentChange={setConsent}
- attempted={gateAttempted}
+ attempted={stepAttempted}
  inputRef={emailRef}
  />
  </div>
@@ -453,29 +456,29 @@ export default function AccessToWorkBuilderPage() {
  key={btn.label}
  type="button"
  onClick={btn.onClick}
- aria-disabled={locked}
+ aria-disabled={notReady}
  title={
- locked
- ? "Enter your email and tick consent to unlock"
+ notReady
+ ? "Enter your email and tick consent to download"
  : undefined
  }
  className={
  "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
- (locked
+ (notReady
  ? "cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500 shadow-none hover:bg-slate-100"
  : btn.primary
  ? "ws-btn-primary"
  : "ws-btn-navy")
  }
  >
- {locked && <LockIcon />}
+ {notReady && <LockIcon />}
  {btn.label}
  </button>
  ))}
  </div>
- {locked && (
+ {notReady && (
  <p className="mt-2 text-center text-xs font-medium text-slate-500">
- Locked until you enter your email and tick consent above.
+ Enter your email and tick consent above to download.
  </p>
  )}
  <div aria-live="polite" role="status">
@@ -518,7 +521,7 @@ export default function AccessToWorkBuilderPage() {
  href="/letter-generator?letter=workplace"
  className="ws-btn ws-btn-primary"
  >
- Build my workplace letter, free for a limited launch period
+ Build my Workplace Reasonable Adjustments Letter, free
  </Link>
  <Link href="/evidence-pack-builder" className="ws-btn ws-btn-ghost">
  Open the Evidence Pack Builder

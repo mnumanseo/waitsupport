@@ -2,9 +2,10 @@ import Link from "next/link";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
+ alternates: { canonical: "/about-us" },
  title: "About Us | WaitSupport",
  description:
- "WaitSupport helps parents and adults waiting for an NHS autism or ADHD assessment get support based on need, not diagnosis. Every letter and tool is free for a limited launch period. Support First.",
+ "WaitSupport helps parents and adults waiting for an NHS autism or ADHD assessment get support based on need, not diagnosis. Every letter and tool is free. Support First.",
 };
 
 export default function AboutUsPage() {
@@ -41,7 +42,7 @@ export default function AboutUsPage() {
  <p>
  WaitSupport helps people waiting for an autism or ADHD assessment get support now, instead
  of waiting for a diagnosis first. We make plain-English support letters and simple tools
- that help you ask a school, an employer, or a Local Authority for the help you need.
+ that help you ask a school, an employer, or a local authority for the help you need.
  </p>
  <p>
  Our tagline is <strong>Support First</strong>. It means what it says: support should come
@@ -107,7 +108,7 @@ export default function AboutUsPage() {
  who need support at work.
  </li>
  <li>
- People who cannot afford a private assessment, or who are blocked on Right to Choose.
+ People who cannot afford a private assessment or cannot use Right to Choose.
  </li>
  </ul>
  <p>
@@ -133,8 +134,7 @@ export default function AboutUsPage() {
  service. For free legal advice about SEN, contact{" "}
  <a href="https://www.ipsea.org.uk/pages/category/what-we-do" target="_blank" rel="noopener noreferrer">
  IPSEA
- </a>
- . For health concerns, speak to your GP.
+ </a>. For health concerns, speak to your GP.
  </p>
  <p>
  Our letters are templates. They are made in your browser, using fixed, plain-English
@@ -144,13 +144,13 @@ export default function AboutUsPage() {
 
  <h2>How it works</h2>
  <p>
- Every letter and tool is free for a limited launch period, behind a short email
- and consent step, and the Support Pack will become paid later. Use the{" "}
- <Link href="/letter-generator?letter=school">Support Letter Generator</Link> to make
+ Free. Enter your email and tick consent to download. Use the{" "}
+ <Link href="/letter-generator?letter=school">Letter Generator</Link> to make
  your School SENCO letter. The <Link href="/pack">Support Pack</Link> adds nine
- pieces: the Workplace letter, the EHCP Section 36 request, the Access to Work
- Helper, a Follow-up / Escalation letter, the Evidence Diary, the School Meeting
- Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents
+ pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36
+ Request Letter, the Access to Work Builder, the Follow-up Letter, the
+ Evidence Diary, the School Meeting Script, the Assessment Prep Checklist,
+ the Developmental Timeline and the Documents
  Checklist. The <Link href="/evidence-pack-builder">Evidence Pack Builder</Link>{" "}
  helps you gather your notes, timeline and documents in one place, and the{" "}
  <Link href="/access-to-work-builder">Access to Work Builder</Link> helps you prepare

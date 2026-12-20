@@ -116,6 +116,13 @@ const CARD_LABELS = {
  followup: "Follow-up",
 };
 
+const LETTER_TITLES = {
+ school: "School SENCO Letter",
+ workplace: "Workplace Reasonable Adjustments Letter",
+ ehcp: "EHCP Section 36 Request Letter",
+ followup: "Follow-up Letter",
+};
+
 const EMPTY_DETAILS = {
  personName: "",
  childAge: "",
@@ -168,7 +175,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  const stepsRef = useRef(null);
  const emailRef = useRef(null);
  const letterScrollRef = useRef(null);
- const [gateAttempted, setGateAttempted] = useState(false);
+ const [stepAttempted, setStepAttempted] = useState(false);
  // Child name/age and adult name are kept separately so a round
  // trip child -> workplace -> child restores them, while the
  // child's name never appears in the adult letter.
@@ -177,11 +184,12 @@ export default function LetterGenerator({ initialLetter = "school" }) {
 
  const selectedType = LETTER_TYPES.find((t) => t.id === letterType) || LETTER_TYPES[0];
  const conditionData = CONDITIONS[condition] || CONDITIONS.autism;
- // Free-launch period: every letter (SENCO, Workplace, EHCP and
- // Follow-up) is free. The full preview is always shown, and
- // Copy / PDF / Word unlock after the email + consent gate.
+ // Every letter (School SENCO Letter, Workplace Reasonable
+ // Adjustments Letter, EHCP Section 36 Request Letter and
+ // Follow-up Letter) is free. The full preview is always shown;
+ // Copy, PDF and Word need the email and consent step.
  const emailValid = isValidEmail(email);
- const exportUnlocked = emailValid && consent;
+ const exportReady = emailValid && consent;
 
  const generated = useMemo(() => {
  try {
@@ -221,7 +229,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  });
  }, [generated, edits, letterType]);
 
- // Every letter shows its full preview during the free launch.
+ // Every letter shows its full preview.
  const visibleBlocks = displayBlocks;
 
  const hasEdits =
@@ -248,10 +256,10 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  // eslint-disable-next-line react-hooks/exhaustive-deps
  }, [paramLetter]);
 
- // Once unlocked, no stale gate error may remain beside the buttons.
+ // Once ready, no stale step error may remain beside the buttons.
  useEffect(() => {
- if (exportUnlocked) {
- setGateAttempted(false);
+ if (exportReady) {
+ setStepAttempted(false);
  setStatus((prev) =>
  prev.startsWith("Please enter a valid email") ||
  prev.startsWith("Please tick the consent")
@@ -259,7 +267,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  : prev
  );
  }
- }, [exportUnlocked]);
+ }, [exportReady]);
 
  function markUpdated() {
  setPreviewUpdated(true);
@@ -290,7 +298,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  setDifficulties([]);
  setAdjustments([]);
  }
- setGateAttempted(false);
+ setStepAttempted(false);
  setLetterType(id);
  if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
  if (id === "workplace") setForWho("adult");
@@ -418,13 +426,13 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  setStatus("The letter could not be built. Please check your choices.");
  return false;
  }
- if (!exportUnlocked) {
- setGateAttempted(true);
+ if (!exportReady) {
+ setStepAttempted(true);
  setStatus(gateMessageFor(email, consent));
  if (emailRef.current) emailRef.current.focus();
  return false;
  }
- setGateAttempted(false);
+ setStepAttempted(false);
  return true;
  }
 
@@ -533,13 +541,13 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  : "border-slate-200 bg-white text-slate-800 hover:border-teal-300");
 
  return (
- <section aria-label="Support letter generator" className="ws-section">
- <p className="ws-eyebrow">Letter generator</p>
+ <section aria-label="Letter Generator" className="ws-section">
+ <p className="ws-eyebrow">Letter Generator</p>
  <h2 className="ws-h2">Build your letter</h2>
  <p className="ws-lead">
  Tick what applies, add your details, and edit the letter in the live
- preview. Every letter is free for a limited launch period. Copy, PDF
- and Word unlock after the email and consent gate beside the preview.
+ preview. Free. Enter your email and tick consent to download
+ Copy, PDF and Word beside the preview.
  The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
  </p>
 
@@ -579,11 +587,10 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  </span>
  <span className="ws-badge ws-badge-free">FREE</span>
  </span>
- <span className="mt-1 block font-bold text-[#0C2D4D]">{t.title}</span>
+ <span className="mt-1 block font-bold text-[#0C2D4D]">{LETTER_TITLES[t.id] || t.title}</span>
  <span className="mt-1 block text-sm text-slate-600">{t.audience}</span>
  <span className="mt-2 block text-sm font-medium text-slate-700">
- Free for a limited launch period. Copy, PDF and Word
- unlock with your email beside the preview.
+ Free. Enter your email and tick consent to download.
  </span>
  </label>
  ))}
@@ -685,7 +692,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  </legend>
  {letterType === "ehcp" && (
  <p className="mt-1 text-sm text-slate-600">
- This letter goes to the Local Authority SEND Team, not the school.
+ This letter goes to the local authority SEND team, not the school.
  </p>
  )}
  <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -895,7 +902,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  <div>
  <p className="ws-eyebrow">Live preview</p>
  <h3 className="text-lg font-bold text-[#0C2D4D]">
- {generated ? generated.title : selectedType.title}
+ {LETTER_TITLES[letterType] || selectedType.title}
  </h3>
  </div>
  <span className="ws-badge ws-badge-free">FREE</span>
@@ -943,13 +950,13 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  <div className="mt-5">
  <EmailGate
  idPrefix="ws"
- heading="Get your free letter"
+ heading="Get your free download"
  what="Copy, PDF and Word for this letter"
  email={email}
  consent={consent}
  onEmailChange={setEmail}
  onConsentChange={setConsent}
- attempted={gateAttempted}
+ attempted={stepAttempted}
  inputRef={emailRef}
  />
  </div>
@@ -961,28 +968,28 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  { label: "Word", onClick: handleDownloadWord, icon: DownloadIcon },
  ].map((btn) => {
  const BtnIcon = btn.icon;
- const locked = !exportUnlocked;
+ const notReady = !exportReady;
  return (
  <button
  key={btn.label}
  type="button"
  onClick={btn.onClick}
- aria-disabled={locked}
+ aria-disabled={notReady}
  title={
- locked
- ? "Enter your email and tick consent to unlock"
+ notReady
+ ? "Enter your email and tick consent to download"
  : undefined
  }
  className={
  "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
- (locked
+ (notReady
  ? "cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500 shadow-none hover:bg-slate-100"
  : btn.primary
  ? "ws-btn-primary"
  : "ws-btn-navy")
  }
  >
- {locked ? (
+ {notReady ? (
  <LockIcon className="h-4 w-4 shrink-0" />
  ) : (
  <BtnIcon className="h-4 w-4 shrink-0" />
@@ -992,9 +999,9 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  );
  })}
  </div>
- {!exportUnlocked && (
+ {!exportReady && (
  <p className="mt-2 text-center text-xs font-medium text-slate-500">
- Locked until you enter your email and tick consent above.
+ Enter your email and tick consent above to download.
  </p>
  )}
 
@@ -1025,7 +1032,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  <span className="min-w-0">
  <span className="block text-sm font-bold">Live preview</span>
  <span className="block truncate text-xs text-teal-100">
- {previewUpdated ? "Preview updated" : selectedType.title}
+ {previewUpdated ? "Preview updated" : LETTER_TITLES[letterType] || selectedType.title}
  </span>
  </span>
  <span className="flex shrink-0 items-center gap-2 text-sm font-semibold">

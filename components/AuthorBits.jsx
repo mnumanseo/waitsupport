@@ -63,8 +63,16 @@ export function AuthorByline({ author }) {
  );
 }
 
-// End of every guide: author box with a two-line bio.
-export function AuthorBox({ author }) {
+// End of every guide: author box with a two-line bio. Workplace
+// and Access to Work guides name GOV.UK, Acas and Scope as their
+// sources, not the SEND Code of Practice.
+export function AuthorBox({ author, slug = "" }) {
+ const workGuide =
+ slug === "workplace-reasonable-adjustments" ||
+ slug === "access-to-work-adhd-autism-without-diagnosis";
+ const bio = workGuide
+ ? "WaitSupport guides are written in plain English and checked against GOV.UK, Acas and Scope. Each guide shows its last reviewed date."
+ : author.bio;
  return (
  <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#E9E1D3] bg-[#FBF8F1] p-5 sm:flex-row sm:items-start sm:p-6">
  <Initials initials={safeInitials(author)} size="lg" />
@@ -84,7 +92,7 @@ export function AuthorBox({ author }) {
  overflow: "hidden",
  }}
  >
- {author.bio}
+ {bio}
  </p>
  <p className="mt-2 text-sm text-slate-500">Last reviewed 20 December 2026</p>
  </div>

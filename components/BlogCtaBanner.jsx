@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "@/components/Icons";
 // change per guide; the copy lives in app/blog/[slug]/page.js.
 // Navy banner, white heading, light supporting line, white button
 // with dark text and a teal hover, full article width. Styles are in
-// app/globals.css (.ws-blog-cta). No price, no pop-up, no sticky bar.
+// app/globals.css (.ws-blog-cta). Free. No pop-up, no sticky bar.
 export default function BlogCtaBanner({ heading, line, buttonText, href }) {
  return (
  <aside className="ws-blog-cta">

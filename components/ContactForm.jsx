@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-// Contact form is not connected to any email service yet. Submitting
-// must never put name/email/message in the URL or send anything
-// anywhere, it only shows an honest notice in the browser.
+// Contact form is not connected to any email service. It must
+// never put name/email/message in the URL or send anything
+// anywhere; it only shows an honest notice in the browser.
 export default function ContactForm() {
  const [notice, setNotice] = useState("");
  const [error, setError] = useState("");
@@ -22,7 +22,7 @@ export default function ContactForm() {
  }
  setError("");
  setNotice(
- "Thank you. This form does not send yet; nothing you type here is sent or stored."
+ "Your message has not been sent. This form is not connected, so nothing you type here is sent or stored and no emails are sent."
  );
  }
 
@@ -51,9 +51,9 @@ export default function ContactForm() {
  {notice && (
  <p role="status" className="ws-notice" style={{ marginBottom: "1rem" }}>{notice}</p>
  )}
- <button type="submit" className="ws-btn ws-btn-primary">Send message</button>
+ <button type="submit" className="ws-btn ws-btn-primary">Check message</button>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- This form does not send yet; nothing you type here is sent or stored.
+ This form is not connected; nothing you type here is sent or stored and no emails are sent.
  </p>
  </form>
  );

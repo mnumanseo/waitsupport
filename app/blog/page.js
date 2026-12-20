@@ -8,18 +8,11 @@ import { authorFromPage, displayAuthor } from "@/lib/author";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
+ alternates: { canonical: "/blog" },
  title: "Guides | WaitSupport",
  description:
  "Plain-English guides: SEN Support for ADHD and Autism Without a Diagnosis; School Says No to SEN Support for ADHD or Autism: What to Do Next; How to Request an EHC Needs Assessment for ADHD or Autism; Reasonable Adjustments at Work for ADHD and Autism While You Wait; Access to Work for ADHD and Autism Without a Diagnosis; and How to Keep an Evidence Diary for ADHD and Autism.",
 };
-
-function formatDate(iso) {
- return new Date(iso).toLocaleDateString("en-GB", {
- day: "numeric",
- month: "long",
- year: "numeric",
- });
-}
 
 export default async function BlogListPage() {
  // Approved Design v1: the first guide is the large featured panel at
@@ -50,7 +43,7 @@ export default async function BlogListPage() {
  <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
  <span className="flex min-w-0 flex-col gap-1.5">
  <AuthorChip author={author} />
- <span className="text-sm text-slate-500">{formatDate(post.date)}</span>
+ <span className="text-sm text-slate-500">Last reviewed 20 December 2026</span>
  </span>
  <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70]">
  Read this guide
@@ -75,8 +68,8 @@ export default async function BlogListPage() {
  <article className="ws-featured-guide mt-10 grid overflow-hidden rounded-[28px] shadow-[0_16px_40px_rgba(12,45,77,0.16)] lg:grid-cols-2">
  <div className="flex flex-col justify-center bg-[#0C2D4D] p-8 sm:p-12">
  <span className="inline-flex w-fit items-center rounded-full bg-[#D9F2EE] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b7a70]">
- Start here · For parents · {featured.jurisdiction} ·{" "}
- {formatDate(featured.date)} · {featured.readMinutes} min read
+ Start here · For parents · {featured.jurisdiction} · Last
+ reviewed 20 December 2026 · {featured.readMinutes} min read
  </span>
  <h2 className="mt-6 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
  <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
@@ -135,7 +128,7 @@ export default async function BlogListPage() {
  <div className="ws-card mt-10 p-6 text-center sm:p-8">
  <h2 className="ws-h2">Need to ask for support now?</h2>
  <p className="ws-lead mx-auto mt-3 max-w-xl">
- Every letter and tool is free during the launch period. Support
+ Free. Enter your email and tick consent to download. Support
  is based on need, not a diagnosis.
  </p>
  <Link

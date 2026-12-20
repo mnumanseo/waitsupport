@@ -8,7 +8,7 @@ const COLUMNS = [
  {
  heading: "Tools",
  links: [
- { href: "/letter-generator", label: "Support Letter Generator" },
+ { href: "/letter-generator", label: "Letter Generator" },
  { href: "/evidence-pack-builder", label: "Evidence Pack Builder" },
  { href: "/access-to-work-builder", label: "Access to Work Builder" },
  { href: "/pack", label: "Support Pack" },
@@ -61,8 +61,7 @@ export default function SiteFooter() {
  </Link>
  <p className="mt-4 max-w-sm text-[15px] leading-relaxed">
  Support letters while you wait for an autism or ADHD assessment.
- Support based on need, not diagnosis. Free for a limited launch
- period. The words you type into your letter stay in your browser and are not stored by WaitSupport.
+ Support based on need, not diagnosis. Free. The words you type into your letter stay in your browser and are not stored by WaitSupport.
  </p>
  </div>
 

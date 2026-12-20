@@ -30,10 +30,16 @@ export const dynamic = "force-dynamic";
 export const metadata = {
  title: "WaitSupport: Support First",
  description:
- "Support letters while you wait for an autism or ADHD assessment. Support based on need, not diagnosis. First School SENCO letter free.",
+ "Support letters while you wait for an autism or ADHD assessment. Support based on need, not diagnosis. Every letter and tool is free.",
  // Canonical/OG base: real NEXT_PUBLIC_SITE_URL when set, otherwise
  // the live Vercel address, never a placeholder (see lib/site-url.js).
  metadataBase: new URL(siteUrl()),
+ // No alternates.canonical here on purpose: Next.js inherits layout
+ // metadata into every child page, so a canonical set here would
+ // point every page at one URL. Each page sets its own relative
+ // canonical instead, e.g. alternates: { canonical: "/privacy-policy" },
+ // which Next.js resolves against metadataBase above. CMS pages
+ // already do this through pageMetadata() in lib/languages.js.
  icons: { icon: "/favicon.svg" },
  robots: {
  index: false,

@@ -1,4 +1,5 @@
 export const metadata = {
+ alternates: { canonical: "/disclaimer" },
  title: "Disclaimer | WaitSupport",
  description:
  "WaitSupport is general information, not legal or medical advice. Our letters help you make a clear, specific, written request for support.",
@@ -47,14 +48,14 @@ export default function DisclaimerPage() {
  Under the Equality Act 2010, an employer&apos;s duty to make reasonable adjustments
  applies where the person meets the Equality Act disability definition and the employer
  knows, or could reasonably be expected to know, about it. It does not apply
- automatically in every case. That is why our Workplace letter helps you tell your
+ automatically in every case. That is why our Workplace Reasonable Adjustments Letter helps you tell your
  employer, in writing, what is hard and what helps.
  </p>
 
  <h2>How decisions are made</h2>
  <p>
  A letter strengthens a request by making it clear, specific, and written down.
- A school, an employer, or a Local Authority makes its own decision, based on the
+ A school, an employer, or a local authority makes its own decision, based on the
  needs described and the evidence provided.
  </p>
 

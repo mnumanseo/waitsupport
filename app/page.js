@@ -22,10 +22,11 @@ import {
 } from "../components/Icons";
 
 export const metadata = {
+ alternates: { canonical: "/" },
  title:
  "WaitSupport: Support First | Support letters while you wait for an autism or ADHD assessment",
  description:
- "WaitSupport helps parents in England and adults at work in England, Scotland and Wales who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Every letter and tool is free for a limited launch period.",
+ "WaitSupport helps parents in England and adults at work in England, Scotland and Wales who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Every letter and tool is free.",
 };
 
 const LETTER_CARDS = [
@@ -44,7 +45,7 @@ const LETTER_CARDS = [
  badge: "FREE",
  badgeClass: "ws-badge-free",
  audience: "For adults at work",
- title: "Workplace Adjustments Letter",
+ title: "Workplace Reasonable Adjustments Letter",
  line: "Ask your employer for reasonable adjustments, in plain English.",
  },
  {
@@ -53,8 +54,8 @@ const LETTER_CARDS = [
  badge: "FREE",
  badgeClass: "ws-badge-free",
  audience: "For parents",
- title: "EHCP Request Letter",
- line: "Ask your Local Authority for an EHC needs assessment (section 36).",
+ title: "EHCP Section 36 Request Letter",
+ line: "Ask your local authority for an EHC needs assessment (section 36).",
  },
  {
  id: "followup",
@@ -69,7 +70,7 @@ const LETTER_CARDS = [
 
 const HERO_TICKS = [
  "No diagnosis needed to ask",
- "All letters free for a limited launch period",
+ "All letters free",
  "Your letter words stay in your browser",
 ];
 
@@ -98,7 +99,7 @@ const STEPS = [
  {
  icon: MailIcon,
  title: "Choose your letter",
- line: "Pick the letter you need. Every letter is free for a limited launch period, behind a short email and consent step.",
+ line: "Pick the letter you need. Every letter is free. Enter your email and tick consent to download.",
  },
  {
  icon: ChecklistIcon,
@@ -132,13 +133,12 @@ const WHAT_NEXT = [
 
 // The nine pieces in the Support Pack. The School SENCO letter is free
 // for everyone and is not counted in the nine, so it is not listed here.
-// The whole pack is free for a limited launch period and will become
-// paid later.
+// The whole pack is free.
 const PACK_PIECES = [
  "Workplace Reasonable Adjustments Letter",
  "EHCP Section 36 Request Letter",
- "Access to Work Helper",
- "Follow-up / Escalation Letter",
+ "Access to Work Builder",
+ "Follow-up Letter",
  "Evidence Diary",
  "School Meeting Script",
  "Assessment Prep Checklist",
@@ -188,11 +188,11 @@ const FAQ_PREVIEW = [
  },
  {
  q: "Who decides whether support is given?",
- a: "A school, employer or Local Authority makes its own decision. A clear, specific, written request shows exactly what is hard, what helps, and when to review it.",
+ a: "A school, employer or local authority makes its own decision. A clear, specific, written request shows exactly what is hard, what helps, and when to review it.",
  },
  {
  q: "Is everything really free?",
- a: "Yes, free for a limited launch period. Every letter and tool is behind a short email and consent step, with no card and no charge. Email delivery is not connected yet, so your address is not sent to us or stored by us; it only unlocks the tool in your browser.",
+ a: "Yes. Free. Enter your email and tick consent to download. Email delivery is not connected, so your email address is not sent or stored and no emails are sent. Copy or download before you close the tab.",
  },
 ];
 
@@ -247,9 +247,9 @@ export default function HomePage() {
  <p className="ws-lead mt-4">
  The wait can be months, or years. Support should be based on
  need, not diagnosis, so you can ask for help now, while you
- wait. For parents and adults on a long NHS wait who cannot
- afford private assessment, or who are blocked on Right to
- Choose.
+ wait. It is for parents and adults facing a long NHS wait,
+ including people who cannot afford a private assessment or
+ cannot use Right to Choose.
  </p>
  <div className="mt-6 flex flex-wrap gap-3">
  <Link
@@ -454,13 +454,12 @@ export default function HomePage() {
  The Support Pack
  </p>
  <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[34px]">
- Nine pieces, free for a limited launch period
+ Nine pieces, free
  </h2>
  <p className="mt-4 text-lg leading-relaxed text-slate-300">
  The School SENCO letter is free for everyone and is not
- counted in the nine pieces. During the launch period the
- whole Support Pack is free too, but it will become paid later.
- The pack is for the next steps: work, EHCP, evidence,
+ counted in the nine pieces. The whole Support Pack is free
+ too. The pack is for the next steps: work, EHCP, evidence,
  meetings and assessment prep.
  </p>
  <div className="mt-6 flex flex-wrap gap-3">
@@ -476,9 +475,9 @@ export default function HomePage() {
  </Link>
  </div>
  <p className="mt-4 text-sm text-slate-400">
- Free for a limited launch period: no card and no payment. A
- short email and consent step unlocks each tool in your
- browser. The words you type into your letter stay in your browser and are not stored by WaitSupport.
+ Free. Enter your email and tick consent to download. Email
+ delivery is not connected, so your email address is not sent
+ or stored and no emails are sent. The words you type into your letter stay in your browser and are not stored by WaitSupport.
  </p>
  </div>
  <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
@@ -505,8 +504,7 @@ export default function HomePage() {
  <p className="ws-lead mt-3">
  One short entry at a time is enough. Over a few weeks, your
  notes show what is hard and what helps: exactly what a
- school, employer or assessor needs to see. Free for a
- limited launch period.
+ school, employer or assessor needs to see. Free.
  </p>
  <Link
  href="/evidence-pack-builder"
@@ -565,6 +563,7 @@ export default function HomePage() {
  </span>
  <span className="ws-h3 mt-2">{post.title}</span>
  <span className="ws-muted mt-2">{post.excerpt}</span>
+ <span className="mt-3 text-sm text-slate-500">Last reviewed 20 December 2026</span>
  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-[#0b7a70]">
  Read this guide
  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

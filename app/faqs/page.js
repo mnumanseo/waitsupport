@@ -3,9 +3,10 @@ import FaqAccordion from "../../components/FaqAccordion";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
+ alternates: { canonical: "/faqs" },
  title: "FAQs | WaitSupport",
  description:
- "Frequently asked questions about WaitSupport: do you need a diagnosis, how do the letters help, who decides on support, what is in the Support Pack, is everything free for a limited launch period, and is your data stored?",
+ "Frequently asked questions about WaitSupport: do you need a diagnosis, how do the letters help, who decides on support, what is in the Support Pack, is everything free, and is your data stored?",
 };
 
 const FAQS = [
@@ -15,23 +16,23 @@ const FAQS = [
  },
  {
  q: "How does a letter help?",
- a: "Our letters help you make your request clearly, in writing, with a record of what you asked for, what is hard, what helps, and a review date. A clear, specific, written request strengthens your case with a school, an employer, or a Local Authority.",
+ a: "Our letters help you make your request clearly, in writing, with a record of what you asked for, what is hard, what helps, and a review date. A clear, specific, written request strengthens your case with a school, an employer, or a local authority.",
  },
  {
  q: "Who decides whether support is given?",
- a: "A school, an employer, or a Local Authority makes its own decision. A letter makes your request clear, specific, and written down, so the person deciding can see exactly what is hard, what helps, and when to review it.",
+ a: "A school, an employer, or a local authority makes its own decision. A letter makes your request clear, specific, and written down, so the person deciding can see exactly what is hard, what helps, and when to review it.",
  },
  {
  q: "Is everything really free?",
- a: "Yes, free for a limited launch period. Every letter and tool is behind a short email and consent step, with no card and no charge. Email delivery is not connected yet, so your address is not sent to us or stored by us; it only unlocks the tool in your browser. Download or copy your letter before you close the tab. The Support Pack will become paid later.",
+ a: "Yes. Free. Enter your email and tick consent to download. Email delivery is not connected, so your email address is not sent or stored and no emails are sent. Download or copy your letter before you close the tab.",
  },
  {
  q: "What is in the Support Pack?",
- a: "The Support Pack is free for a limited launch period and will become paid later. It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Helper, the Follow-up / Escalation Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine pieces.",
+ a: "The Support Pack is free. It includes nine pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter, the Access to Work Builder, the Follow-up Letter, the Evidence Diary, the School Meeting Script, the Assessment Prep Checklist, the Developmental Timeline and the Documents Checklist. The School SENCO letter is free for everyone and is not counted in the nine pieces.",
  },
  {
  q: "Is my data stored?",
- a: "No. The letters are made in your browser, on your own device. The words you type into your letter stay in your browser and are not stored by WaitSupport. Email delivery is not connected yet, so the email address you type to unlock a letter or tool is not sent to us or stored by us either. See our Privacy Policy for the full detail.",
+ a: "No. The letters are made in your browser, on your own device. The words you type into your letter stay in your browser and are not stored by WaitSupport. Email delivery is not connected, so the email address you type to download a letter or tool is not sent or stored and no emails are sent. See our Privacy Policy for the full detail.",
  },
  {
  q: "Can I edit the letter?",
@@ -39,7 +40,7 @@ const FAQS = [
  },
  {
  q: "What if the school says no?",
- a: "A no is not the end of the road. This answer covers England. First, ask for the reasons in writing, and follow up in writing yourself. Inside the school, the path is SENCO, then Headteacher, then the Governors. Outside the school, your Local Authority SEND team can help, and SENDIASS gives free advice and support. IPSEA gives free legal advice about SEN. You can also ask for an EHC needs assessment yourself. Our guide, School Says No to SEN Support for ADHD or Autism: What to Do Next, explains each step.",
+ a: "A no is not the end of the road. This answer covers England. First, ask for the reasons in writing, and follow up in writing yourself. Inside the school, the path is SENCO, then Headteacher, then the Governors. Outside the school, your local authority SEND team can help, and SENDIASS gives free advice and support. IPSEA gives free legal advice about SEN. You can also ask for an EHC needs assessment yourself. Our guide, School Says No to SEN Support for ADHD or Autism: What to Do Next, explains each step.",
  },
  {
  q: "Does a GP write these letters?",
@@ -55,7 +56,7 @@ const FAQS = [
  },
  {
  q: "Do I need to create an account?",
- a: "No. There are no accounts on WaitSupport. You use the tools in your browser, download or copy your letter, and that is it. The only thing we ask for is an email address and your consent to unlock each letter or tool. Email delivery is not connected yet, so your address is not sent to us or stored by us and no emails are sent.",
+ a: "No. There are no accounts on WaitSupport. You use the tools in your browser, download or copy your letter, and that is it. To download, you enter an email address and tick consent. Email delivery is not connected, so your email address is not sent or stored and no emails are sent.",
  },
  {
  q: "Do I have to tell my employer I'm waiting for an assessment?",
@@ -87,8 +88,8 @@ export default function FaqsPage() {
  <p className="ws-eyebrow">Questions &amp; answers</p>
  <h1 className="ws-h1">FAQs</h1>
  <p className="ws-lead">
- Answers to the questions we hear most. Still stuck?{" "}
- <Link href="/contact-us">Contact us</Link>.
+ Answers to the questions we hear most. Still stuck? Read the{" "}
+ <Link href="/blog">guides</Link>.
  </p>
 
  <div style={{ marginTop: "2rem", maxWidth: "52rem" }}>
@@ -100,8 +101,8 @@ export default function FaqsPage() {
  Ready to ask for support?
  </h2>
  <p>
- Every letter and tool is free for a limited launch period: no
- diagnosis needed, because support is based on need.
+ Every letter and tool is free. No diagnosis is needed,
+ because support is based on need.
  </p>
  <p style={{ marginTop: "1rem" }}>
  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">

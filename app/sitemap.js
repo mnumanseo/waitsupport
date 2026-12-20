@@ -1,9 +1,14 @@
-import { getPublishedPages, getTranslations, getLanguages, getPageBySlug } from "@/lib/data";
+import { getPublishedPages, getLanguages, getPageBySlug } from "@/lib/data";
 import { authorFromPage, displayAuthor } from "@/lib/author";
-import { pageUrl, hreflangEntries } from "@/lib/languages";
+import { pageUrl } from "@/lib/languages";
 import { siteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
+
+// Actual date the static public pages were last updated. Keep this
+// honest: update it only when those pages really change, so the
+// sitemap lastmod is a real date, not the request time.
+const SITE_UPDATED = new Date("2026-12-20T00:00:00.000Z");
 
 // Static public routes that exist as real Next.js pages (not only as
 // CMS/fallback content pages), so they are always in the sitemap.
@@ -45,26 +50,14 @@ async function cmsEntries(base) {
  const languages = (await withTimeout(getLanguages(), 4000)) || [];
  const entries = [];
  for (const p of pages) {
- const translations =
- (await withTimeout(getTranslations(p.translation_group_id || p.id), 4000)) || [];
- const langs = {};
- for (const e of hreflangEntries(p, translations, base, languages)) {
- langs[e.hreflang] = e.href;
- }
+ // No hreflang alternates: WaitSupport is a single-language
+ // (en-GB) site, so hreflang entries would only add noise and
+ // risk pointing at language versions that do not exist.
  entries.push({
  url: pageUrl(p, base, languages),
- lastModified: p.updated_at || p.publish_date || new Date(),
- alternates: { languages: langs },
+ lastModified: p.updated_at || p.publish_date || SITE_UPDATED,
  });
  }
- // Author page joins the sitemap only after a real name is
- // written in the panel AND its public switch is on.
- try {
- const author = displayAuthor(authorFromPage(await getPageBySlug("author")));
- if (author.isPublic && !seen.has(`${root}/author`)) {
- entries.push({ url: `${root}/author`, lastModified: new Date() });
- }
- } catch {}
  return entries;
 }
 
@@ -80,14 +73,14 @@ export default async function sitemap() {
  const url = route ? `${root}/${route}` : root;
  if (seen.has(url.replace(/\/+$/, ""))) continue;
  seen.add(url.replace(/\/+$/, ""));
- entries.push({ url, lastModified: new Date() });
+ entries.push({ url, lastModified: SITE_UPDATED });
  }
  // Author page joins the sitemap only after a real name is
  // written in the panel AND its public switch is on.
  try {
  const author = displayAuthor(authorFromPage(await getPageBySlug("author")));
  if (author.isPublic && !seen.has(`${root}/author`)) {
- entries.push({ url: `${root}/author`, lastModified: new Date() });
+ entries.push({ url: `${root}/author`, lastModified: SITE_UPDATED });
  }
  } catch {}
  return entries;
