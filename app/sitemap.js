@@ -55,7 +55,7 @@ async function cmsEntries(base) {
  // risk pointing at language versions that do not exist.
  entries.push({
  url: pageUrl(p, base, languages),
- lastModified: p.updated_at || p.publish_date || SITE_UPDATED,
+ lastModified: SITE_UPDATED, // content updated 20 Dec 2026; CMS publish_date is older
  });
  }
  return entries;
