@@ -950,6 +950,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  <div className="mt-5">
  <EmailGate
  idPrefix="ws"
+ source={"letter-" + letterType}
  heading="Get your free download"
  what="Copy, PDF and Word for this letter"
  email={email}

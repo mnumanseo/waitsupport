@@ -351,6 +351,7 @@ export default function EvidencePackBuilderPage() {
  <div ref={gateRef} style={{ marginTop: "1rem", scrollMarginTop: "6rem" }}>
  <EmailGate
  idPrefix="ws-evidence"
+ source="evidence-pack-builder"
  heading="Get your free download"
  storedWhat="notes"
  what="Copy, PDF and Word for the diary, meeting replies, follow-up email and evidence pack"

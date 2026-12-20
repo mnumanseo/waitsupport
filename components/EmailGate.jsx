@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Shared free email step for every letter and tool. It only
 // enables Copy / PDF / Word in the browser: email delivery is
@@ -123,6 +123,7 @@ export default function EmailGate({
  onConsentChange,
  attempted = false,
  inputRef = null,
+ source = "download",
 }) {
  const [emailBlurred, setEmailBlurred] = useState(false);
  const ready = isValidEmail(email) && consent;
@@ -130,6 +131,33 @@ export default function EmailGate({
  !ready && (attempted || emailBlurred)
  ? gateMessageFor(email, consent)
  : "";
+
+ // Fire and forget gate submit. The download never waits on
+ // this and never fails because of it. One submit per email
+ // and source in this tab, debounced while typing.
+ const submittedRef = useRef("");
+ useEffect(() => {
+ if (!ready) return;
+ const key = source + ":" + String(email).trim().toLowerCase();
+ if (submittedRef.current === key) return;
+ const timer = setTimeout(() => {
+ submittedRef.current = key;
+ try {
+ fetch("/api/gate", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({
+ email: String(email).trim(),
+ consent: true,
+ source,
+ pageUrl: window.location.href,
+ }),
+ keepalive: true,
+ }).catch(() => {});
+ } catch (e) {}
+ }, 1200);
+ return () => clearTimeout(timer);
+ }, [ready, email, source]);
 
  return (
  <div className="rounded-2xl border border-teal-200 bg-teal-50 p-4">
