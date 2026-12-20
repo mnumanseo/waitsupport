@@ -179,7 +179,7 @@ export default function PackPage() {
               <div className="flex items-start justify-between gap-3">
                 <h3 className="ws-h3 min-w-0">{item.title}</h3>
                 {item.id === "school" ? (
-                  <span className="ws-badge ws-badge-free">Free — launch period</span>
+                  <span className="ws-badge ws-badge-free">FREE</span>
                 ) : (
                   <span className="ws-badge ws-badge-pack">
                     Piece {pieceNumber} of {pieceCount} · Free

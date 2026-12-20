@@ -32,7 +32,7 @@ const LETTER_CARDS = [
   {
     id: "school",
     icon: SchoolIcon,
-    badge: "Free — launch period",
+    badge: "FREE",
     badgeClass: "ws-badge-free",
     audience: "For parents",
     title: "School SENCO Letter",
@@ -41,7 +41,7 @@ const LETTER_CARDS = [
   {
     id: "workplace",
     icon: BriefcaseIcon,
-    badge: "Free — launch period",
+    badge: "FREE",
     badgeClass: "ws-badge-free",
     audience: "For adults at work",
     title: "Workplace Adjustments Letter",
@@ -50,7 +50,7 @@ const LETTER_CARDS = [
   {
     id: "ehcp",
     icon: FileIcon,
-    badge: "Free — launch period",
+    badge: "FREE",
     badgeClass: "ws-badge-free",
     audience: "For parents",
     title: "EHCP Request Letter",
@@ -59,7 +59,7 @@ const LETTER_CARDS = [
   {
     id: "followup",
     icon: FollowupIcon,
-    badge: "Free — launch period",
+    badge: "FREE",
     badgeClass: "ws-badge-free",
     audience: "For parents & adults",
     title: "Follow-up Letter",

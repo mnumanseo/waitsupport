@@ -252,7 +252,7 @@ export default function AccessToWorkBuilderPage() {
   return (
     <main className="ws-container">
       <section className="ws-section">
-        <p className="ws-eyebrow">Access to Work Builder · Free for a limited launch period</p>
+        <p className="ws-eyebrow">Access to Work Builder · Free</p>
         <h1 className="ws-h1">Build my Access to Work wording online</h1>
         <p className="ws-lead">
           Tick the difficulties that apply to you. Your wording is built in

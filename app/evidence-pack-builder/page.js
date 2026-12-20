@@ -315,7 +315,7 @@ export default function EvidencePackBuilderPage() {
   return (
     <main className="ws-container">
       <section className="ws-section">
-        <p className="ws-eyebrow">Evidence Pack Builder · Free for a limited launch period</p>
+        <p className="ws-eyebrow">Evidence Pack Builder · Free</p>
         <h1 className="ws-h1">Evidence Pack Builder</h1>
         <p className="ws-lead">
           Gather your own notes and documents in one place, ready for a school
