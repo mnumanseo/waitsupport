@@ -22,9 +22,7 @@ export default function PrivacyPolicyPage() {
 
  <h2>What we collect</h2>
  <p>
- Right now, nothing from the letters and tools. We do not collect the details you type into a letter: names, difficulties, school or
- employer details. Those stay in your browser. We do not collect medical information, and
- we do not ask for it.
+ We do not collect the details you type into a letter: names, difficulties, school or employer details. Those stay in your browser. We do not collect medical information, and we do not ask for it. Our hosting provider may keep standard technical server logs, such as IP address and browser type, for security.
  </p>
 
  <h2>Your rights (UK GDPR)</h2>
