@@ -65,7 +65,7 @@ export default async function sitemap() {
  // Correct live domain even when NEXT_PUBLIC_SITE_URL is missing or a
  // placeholder such as https://example.com (see lib/site-url.js).
  const base = siteUrl();
- const entries = (await withTimeout(cmsEntries(base), 6000)) || [];
+ const entries = []; // static routes only: CMS fallback duplicates them with a language prefix
  // Append the static routes, deduplicated against the CMS entries.
  const seen = new Set(entries.map((e) => String(e.url).replace(/\/+$/, "")));
  const root = String(base).replace(/\/+$/, "");
