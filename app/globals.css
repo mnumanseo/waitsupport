@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* WaitSupport Approved Design v1 — shared public design system.
+/* WaitSupport Approved Design v1, shared public design system.
    Navy #0C2D4D, teal #0E9488, warm neutral background, white cards.
    Public classes are prefixed ws- so the admin panel (plain Tailwind
    classes, own slate-50 wrapper) is unaffected. */
@@ -133,7 +133,7 @@
     @apply inline-flex items-center justify-center rounded-full border border-[#E9E1D3] bg-white px-3 py-1.5 text-center text-sm font-medium text-slate-700;
   }
 
-  /* Tick lists — corrected v1 style: 24px teal-50 circle, teal check
+  /* Tick lists, corrected v1 style: 24px teal-50 circle, teal check
      centred, text aligned to the top of the circle. */
   .ws-tick-list {
     display: grid;
@@ -199,7 +199,7 @@
     }
   }
 
-  /* Hero letter card — Approved Design v1 demo spec (QA-extracted) */
+  /* Hero letter card, Approved Design v1 demo spec (QA-extracted) */
   .ws-hero-letter-wrap {
     position: relative;
     min-width: 0;

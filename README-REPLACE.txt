@@ -1,4 +1,4 @@
-WaitSupport — Approved Design v1 Fix 2 (version 1.1.2)
+WaitSupport, Approved Design v1 Fix 2 (version 1.1.2)
 Replace-only update / Sirf files replace karni hain
 ====================================================
 
@@ -23,12 +23,12 @@ REPLACE STEPS / REPLACE KARNE KA TAREEQA
 1. Is zip ko unzip karo.
 2. GitHub par apne waitsupport project (main branch) mein project ki
    files in files se replace karo. package.json repo ke root par hona
-   chahiye — koi extra folder nahi banana.
+   chahiye, koi extra folder nahi banana.
 3. Commit karo. Vercel khud redeploy kar dega.
 4. Deploy ke baad check karo:
-   - Header nav par hover karo — navy pill banta hai, khula page bhi
+   - Header nav par hover karo, navy pill banta hai, khula page bhi
      navy pill mein hai (Guides page par Guides pill)
-   - /blog kholo — top par featured guide panel hai, neeche baaki
+   - /blog kholo, top par featured guide panel hai, neeche baaki
      guide cards hain, "Read the guide" sahi article kholta hai
    - Homepage hero ke right side letter card dikh raha hai
    - Letter card par click -> generator top se khulta hai, tick se

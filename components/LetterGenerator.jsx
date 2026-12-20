@@ -4,1041 +4,1041 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LETTER_TYPES, CONDITIONS, buildLetterBlocks, blocksToText } from "../lib/letters";
 import EmailGate, {
-  isValidEmail,
-  gateMessageFor,
-  copyTextToClipboard,
-  downloadPdfText,
-  downloadWordText,
+ isValidEmail,
+ gateMessageFor,
+ copyTextToClipboard,
+ downloadPdfText,
+ downloadWordText,
 } from "./EmailGate";
 
 function formatDate(value) {
-  if (!value) return "";
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return value;
-  const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return d.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+ if (!value) return "";
+ const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+ if (!match) return value;
+ const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+ return d.toLocaleDateString("en-GB", {
+ day: "numeric",
+ month: "long",
+ year: "numeric",
+ });
 }
 
 function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+ return new Date().toISOString().slice(0, 10);
 }
 
 function Icon({ children, className = "h-5 w-5" }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {children}
-    </svg>
-  );
+ return (
+ <svg
+ className={className}
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="1.8"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ aria-hidden="true"
+ focusable="false"
+ >
+ {children}
+ </svg>
+ );
 }
 
 const LockIcon = ({ className }) => (
-  <Icon className={className}>
-    <rect x="4" y="11" width="16" height="10" rx="2" />
-    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-  </Icon>
+ <Icon className={className}>
+ <rect x="4" y="11" width="16" height="10" rx="2" />
+ <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+ </Icon>
 );
 const CheckIcon = ({ className }) => (
-  <Icon className={className}>
-    <path d="M20 6 9 17l-5-5" />
-  </Icon>
+ <Icon className={className}>
+ <path d="M20 6 9 17l-5-5" />
+ </Icon>
 );
 const CopyIcon = ({ className }) => (
-  <Icon className={className}>
-    <rect x="9" y="9" width="12" height="12" rx="2" />
-    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-  </Icon>
+ <Icon className={className}>
+ <rect x="9" y="9" width="12" height="12" rx="2" />
+ <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+ </Icon>
 );
 const DownloadIcon = ({ className }) => (
-  <Icon className={className}>
-    <path d="M12 3v12" />
-    <path d="m7 10 5 5 5-5" />
-    <path d="M4 21h16" />
-  </Icon>
+ <Icon className={className}>
+ <path d="M12 3v12" />
+ <path d="m7 10 5 5 5-5" />
+ <path d="M4 21h16" />
+ </Icon>
 );
 const EyeIcon = ({ className }) => (
-  <Icon className={className}>
-    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-    <circle cx="12" cy="12" r="3" />
-  </Icon>
+ <Icon className={className}>
+ <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+ <circle cx="12" cy="12" r="3" />
+ </Icon>
 );
 
 // One editable block of the letter. The text is only committed to
 // state on blur (typing is captured in a ref on every input), so
 // re-renders never move the cursor while the user is typing.
 function EditableText({ as = "p", text, className = "", ariaLabel, onInput, onCommit }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (el && document.activeElement !== el && el.innerText !== text) {
-      el.innerText = text;
-    }
-  }, [text]);
-  const Tag = as;
-  return (
-    <Tag
-      ref={ref}
-      contentEditable
-      suppressContentEditableWarning
-      role="textbox"
-      aria-multiline="true"
-      aria-label={ariaLabel}
-      tabIndex={0}
-      className={
-        "rounded px-1 -mx-1 transition hover:bg-teal-50 focus:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-[#0E9488] " +
-        className
-      }
-      onInput={(e) => onInput(e.currentTarget.innerText)}
-      onBlur={(e) => onCommit(e.currentTarget.innerText)}
-    >
-      {text}
-    </Tag>
-  );
+ const ref = useRef(null);
+ useEffect(() => {
+ const el = ref.current;
+ if (el && document.activeElement !== el && el.innerText !== text) {
+ el.innerText = text;
+ }
+ }, [text]);
+ const Tag = as;
+ return (
+ <Tag
+ ref={ref}
+ contentEditable
+ suppressContentEditableWarning
+ role="textbox"
+ aria-multiline="true"
+ aria-label={ariaLabel}
+ tabIndex={0}
+ className={
+ "rounded px-1 -mx-1 transition hover:bg-teal-50 focus:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-[#0E9488] " +
+ className
+ }
+ onInput={(e) => onInput(e.currentTarget.innerText)}
+ onBlur={(e) => onCommit(e.currentTarget.innerText)}
+ >
+ {text}
+ </Tag>
+ );
 }
 
 const CARD_LABELS = {
-  school: "School SENCO",
-  workplace: "Workplace",
-  ehcp: "EHCP",
-  followup: "Follow-up",
+ school: "School SENCO",
+ workplace: "Workplace",
+ ehcp: "EHCP",
+ followup: "Follow-up",
 };
 
 const EMPTY_DETAILS = {
-  personName: "",
-  childAge: "",
-  schoolName: "",
-  employerName: "",
-  jobRole: "",
-  firstLetterDate: "",
-  firstReply: "",
-  triedAtSchool: "",
-  extraPoint: "",
+ personName: "",
+ childAge: "",
+ schoolName: "",
+ employerName: "",
+ jobRole: "",
+ firstLetterDate: "",
+ firstReply: "",
+ triedAtSchool: "",
+ extraPoint: "",
 };
 
 export default function LetterGenerator({ initialLetter = "school" }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  // The ?letter= query param is the source of truth for external
-  // navigation (header CTA, homepage cards, guide CTAs, back/forward).
-  // initialLetter only seeds the first render (SSR); after that this
-  // component follows the live param via useSearchParams, and manual
-  // radio switches write the param through router.replace so the
-  // Next router state can never drift from the address bar. (The old
-  // code used history.replaceState for manual switches, so the router
-  // still believed ?letter=school was current and a header-CTA click
-  // to ?letter=school produced no prop/param change at all — the
-  // letter stayed on Workplace/EHCP/Follow-up.)
-  const paramLetter = searchParams?.get("letter");
-  const validInitial = LETTER_TYPES.some((t) => t.id === initialLetter)
-    ? initialLetter
-    : "school";
+ const router = useRouter();
+ const pathname = usePathname();
+ const searchParams = useSearchParams();
+ // The ?letter= query param is the source of truth for external
+ // navigation (header CTA, homepage cards, guide CTAs, back/forward).
+ // initialLetter only seeds the first render (SSR); after that this
+ // component follows the live param via useSearchParams, and manual
+ // radio switches write the param through router.replace so the
+ // Next router state can never drift from the address bar. (The old
+ // code used history.replaceState for manual switches, so the router
+ // still believed ?letter=school was current and a header-CTA click
+ // to ?letter=school produced no prop/param change at all, the
+ // letter stayed on Workplace/EHCP/Follow-up.)
+ const paramLetter = searchParams?.get("letter");
+ const validInitial = LETTER_TYPES.some((t) => t.id === initialLetter)
+ ? initialLetter
+ : "school";
 
-  const [letterType, setLetterType] = useState(validInitial);
-  const [forWho, setForWho] = useState(validInitial === "workplace" ? "adult" : "child");
-  const [condition, setCondition] = useState("autism");
-  const [difficulties, setDifficulties] = useState([]);
-  const [adjustments, setAdjustments] = useState([]);
-  const [details, setDetails] = useState({ ...EMPTY_DETAILS, date: todayISO() });
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState("");
-  const [previewUpdated, setPreviewUpdated] = useState(false);
-  // Manual edits to preview blocks, keyed "letterType:blockId".
-  // edits (state) drives rendering; editsRef is updated on every
-  // keystroke so exports always use the exact edited text.
-  const [edits, setEdits] = useState({});
-  const editsRef = useRef({});
-  const [editStarted, setEditStarted] = useState(false);
+ const [letterType, setLetterType] = useState(validInitial);
+ const [forWho, setForWho] = useState(validInitial === "workplace" ? "adult" : "child");
+ const [condition, setCondition] = useState("autism");
+ const [difficulties, setDifficulties] = useState([]);
+ const [adjustments, setAdjustments] = useState([]);
+ const [details, setDetails] = useState({ ...EMPTY_DETAILS, date: todayISO() });
+ const [email, setEmail] = useState("");
+ const [consent, setConsent] = useState(false);
+ const [status, setStatus] = useState("");
+ const [previewUpdated, setPreviewUpdated] = useState(false);
+ // Manual edits to preview blocks, keyed "letterType:blockId".
+ // edits (state) drives rendering; editsRef is updated on every
+ // keystroke so exports always use the exact edited text.
+ const [edits, setEdits] = useState({});
+ const editsRef = useRef({});
+ const [editStarted, setEditStarted] = useState(false);
 
-  const previewRef = useRef(null);
-  const stepsRef = useRef(null);
-  const emailRef = useRef(null);
-  const letterScrollRef = useRef(null);
-  const [gateAttempted, setGateAttempted] = useState(false);
-  // Child name/age and adult name are kept separately so a round
-  // trip child -> workplace -> child restores them, while the
-  // child's name never appears in the adult letter.
-  const savedChildRef = useRef({ personName: "", childAge: "" });
-  const savedAdultRef = useRef({ personName: "" });
+ const previewRef = useRef(null);
+ const stepsRef = useRef(null);
+ const emailRef = useRef(null);
+ const letterScrollRef = useRef(null);
+ const [gateAttempted, setGateAttempted] = useState(false);
+ // Child name/age and adult name are kept separately so a round
+ // trip child -> workplace -> child restores them, while the
+ // child's name never appears in the adult letter.
+ const savedChildRef = useRef({ personName: "", childAge: "" });
+ const savedAdultRef = useRef({ personName: "" });
 
-  const selectedType = LETTER_TYPES.find((t) => t.id === letterType) || LETTER_TYPES[0];
-  const conditionData = CONDITIONS[condition] || CONDITIONS.autism;
-  // Free-launch period: every letter (SENCO, Workplace, EHCP and
-  // Follow-up) is free. The full preview is always shown, and
-  // Copy / PDF / Word unlock after the email + consent gate.
-  const emailValid = isValidEmail(email);
-  const exportUnlocked = emailValid && consent;
+ const selectedType = LETTER_TYPES.find((t) => t.id === letterType) || LETTER_TYPES[0];
+ const conditionData = CONDITIONS[condition] || CONDITIONS.autism;
+ // Free-launch period: every letter (SENCO, Workplace, EHCP and
+ // Follow-up) is free. The full preview is always shown, and
+ // Copy / PDF / Word unlock after the email + consent gate.
+ const emailValid = isValidEmail(email);
+ const exportUnlocked = emailValid && consent;
 
-  const generated = useMemo(() => {
-    try {
-      return buildLetterBlocks({
-        letterType,
-        condition,
-        forWho,
-        personName: details.personName,
-        childAge: details.childAge,
-        schoolName: details.schoolName,
-        employerName: details.employerName,
-        jobRole: details.jobRole,
-        date: formatDate(details.date),
-        difficulties,
-        adjustments,
-        extraPoint: details.extraPoint,
-        firstLetterDate: formatDate(details.firstLetterDate),
-        firstReply: details.firstReply,
-        triedAtSchool: details.triedAtSchool,
-      });
-    } catch (e) {
-      return null;
-    }
-  }, [letterType, condition, forWho, details, difficulties, adjustments]);
+ const generated = useMemo(() => {
+ try {
+ return buildLetterBlocks({
+ letterType,
+ condition,
+ forWho,
+ personName: details.personName,
+ childAge: details.childAge,
+ schoolName: details.schoolName,
+ employerName: details.employerName,
+ jobRole: details.jobRole,
+ date: formatDate(details.date),
+ difficulties,
+ adjustments,
+ extraPoint: details.extraPoint,
+ firstLetterDate: formatDate(details.firstLetterDate),
+ firstReply: details.firstReply,
+ triedAtSchool: details.triedAtSchool,
+ });
+ } catch (e) {
+ return null;
+ }
+ }, [letterType, condition, forWho, details, difficulties, adjustments]);
 
-  // Generated blocks with committed manual edits laid over them.
-  // Edited blocks keep the user's text when ticks/details change;
-  // new generated blocks appear around them.
-  const displayBlocks = useMemo(() => {
-    if (!generated) return [];
-    return generated.blocks.map((block) => {
-      const edited = edits[letterType + ":" + block.id];
-      if (edited === undefined || block.locked) return block;
-      return block.kind === "list"
-        ? { ...block, items: edited }
-        : { ...block, text: edited };
-    });
-  }, [generated, edits, letterType]);
+ // Generated blocks with committed manual edits laid over them.
+ // Edited blocks keep the user's text when ticks/details change;
+ // new generated blocks appear around them.
+ const displayBlocks = useMemo(() => {
+ if (!generated) return [];
+ return generated.blocks.map((block) => {
+ const edited = edits[letterType + ":" + block.id];
+ if (edited === undefined || block.locked) return block;
+ return block.kind === "list"
+ ? { ...block, items: edited }
+ : { ...block, text: edited };
+ });
+ }, [generated, edits, letterType]);
 
-  // Every letter shows its full preview during the free launch.
-  const visibleBlocks = displayBlocks;
+ // Every letter shows its full preview during the free launch.
+ const visibleBlocks = displayBlocks;
 
-  const hasEdits =
-    editStarted ||
-    Object.keys(edits).some((key) => key.startsWith(letterType + ":"));
+ const hasEdits =
+ editStarted ||
+ Object.keys(edits).some((key) => key.startsWith(letterType + ":"));
 
-  useEffect(() => {
-    if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
-  }, [letterType]);
+ useEffect(() => {
+ if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
+ }, [letterType]);
 
-  // Header CTA / homepage cards / guide CTAs / back-forward change
-  // ?letter= without remounting: follow the live query param so the
-  // radio card, preview heading and lock all switch together. No
-  // first-render skip is needed — on mount paramLetter equals the
-  // seeded letterType, so the equality guard makes this a no-op.
-  // Manual radio switches set letterType first and then write the
-  // same value to the param, so this effect also no-ops for them
-  // (ticks are cleared exactly once, in handleLetterType).
-  useEffect(() => {
-    if (paramLetter && paramLetter !== letterType &&
-        LETTER_TYPES.some((t) => t.id === paramLetter)) {
-      handleLetterType(paramLetter);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paramLetter]);
+ // Header CTA / homepage cards / guide CTAs / back-forward change
+ // ?letter= without remounting: follow the live query param so the
+ // radio card, preview heading and lock all switch together. No
+ // first-render skip is needed, on mount paramLetter equals the
+ // seeded letterType, so the equality guard makes this a no-op.
+ // Manual radio switches set letterType first and then write the
+ // same value to the param, so this effect also no-ops for them
+ // (ticks are cleared exactly once, in handleLetterType).
+ useEffect(() => {
+ if (paramLetter && paramLetter !== letterType &&
+ LETTER_TYPES.some((t) => t.id === paramLetter)) {
+ handleLetterType(paramLetter);
+ }
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, [paramLetter]);
 
-  // Once unlocked, no stale gate error may remain beside the buttons.
-  useEffect(() => {
-    if (exportUnlocked) {
-      setGateAttempted(false);
-      setStatus((prev) =>
-        prev.startsWith("Please enter a valid email") ||
-        prev.startsWith("Please tick the consent")
-          ? ""
-          : prev
-      );
-    }
-  }, [exportUnlocked]);
+ // Once unlocked, no stale gate error may remain beside the buttons.
+ useEffect(() => {
+ if (exportUnlocked) {
+ setGateAttempted(false);
+ setStatus((prev) =>
+ prev.startsWith("Please enter a valid email") ||
+ prev.startsWith("Please tick the consent")
+ ? ""
+ : prev
+ );
+ }
+ }, [exportUnlocked]);
 
-  function markUpdated() {
-    setPreviewUpdated(true);
-  }
+ function markUpdated() {
+ setPreviewUpdated(true);
+ }
 
-  function setField(name, value) {
-    setDetails((prev) => ({ ...prev, [name]: value }));
-    markUpdated();
-  }
+ function setField(name, value) {
+ setDetails((prev) => ({ ...prev, [name]: value }));
+ markUpdated();
+ }
 
-  function handleLetterType(id) {
-    // Child name must not carry into the adult workplace letter (and
-    // the adult name must not carry into child letters).
-    const wasAdult = letterType === "workplace";
-    const willBeAdult = id === "workplace";
-    if (wasAdult !== willBeAdult) {
-      if (willBeAdult) {
-        savedChildRef.current = { personName: details.personName, childAge: details.childAge };
-        setDetails((prev) => ({ ...prev, personName: savedAdultRef.current.personName, childAge: "" }));
-      } else {
-        savedAdultRef.current = { personName: details.personName };
-        setDetails((prev) => ({ ...prev, ...savedChildRef.current }));
-      }
-    }
-    // Difficulty/adjustment ticks are per-letter context (school
-    // ticks must not carry into the workplace letter, etc.).
-    if (id !== letterType) {
-      setDifficulties([]);
-      setAdjustments([]);
-    }
-    setGateAttempted(false);
-    setLetterType(id);
-    if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
-    if (id === "workplace") setForWho("adult");
-    if (id === "school" || id === "ehcp") setForWho("child");
-    setEditStarted(false);
-    // Clear any stale status immediately,
-    // and keep the URL in sync with the chosen letter.
-    setStatus("");
-    // Write ?letter= through the Next router (NOT history.replaceState)
-    // so router state, address bar and letterType always agree; that
-    // is what makes a later header-CTA click to ?letter=school a real
-    // param change the effect above can follow.
-    const params = new URLSearchParams(searchParams?.toString() || "");
-    params.set("letter", id);
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-    markUpdated();
-  }
+ function handleLetterType(id) {
+ // Child name must not carry into the adult workplace letter (and
+ // the adult name must not carry into child letters).
+ const wasAdult = letterType === "workplace";
+ const willBeAdult = id === "workplace";
+ if (wasAdult !== willBeAdult) {
+ if (willBeAdult) {
+ savedChildRef.current = { personName: details.personName, childAge: details.childAge };
+ setDetails((prev) => ({ ...prev, personName: savedAdultRef.current.personName, childAge: "" }));
+ } else {
+ savedAdultRef.current = { personName: details.personName };
+ setDetails((prev) => ({ ...prev, ...savedChildRef.current }));
+ }
+ }
+ // Difficulty/adjustment ticks are per-letter context (school
+ // ticks must not carry into the workplace letter, etc.).
+ if (id !== letterType) {
+ setDifficulties([]);
+ setAdjustments([]);
+ }
+ setGateAttempted(false);
+ setLetterType(id);
+ if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
+ if (id === "workplace") setForWho("adult");
+ if (id === "school" || id === "ehcp") setForWho("child");
+ setEditStarted(false);
+ // Clear any stale status immediately,
+ // and keep the URL in sync with the chosen letter.
+ setStatus("");
+ // Write ?letter= through the Next router (NOT history.replaceState)
+ // so router state, address bar and letterType always agree; that
+ // is what makes a later header-CTA click to ?letter=school a real
+ // param change the effect above can follow.
+ const params = new URLSearchParams(searchParams?.toString() || "");
+ params.set("letter", id);
+ router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+ markUpdated();
+ }
 
-  function handleCondition(key) {
-    if (key === condition) return;
-    // Changing the condition changes the tick lists, so clear ticks.
-    setCondition(key);
-    setDifficulties([]);
-    setAdjustments([]);
-    setStatus("Condition changed — difficulties and adjustments cleared, please tick again.");
-    markUpdated();
-  }
+ function handleCondition(key) {
+ if (key === condition) return;
+ // Changing the condition changes the tick lists, so clear ticks.
+ setCondition(key);
+ setDifficulties([]);
+ setAdjustments([]);
+ setStatus("Condition changed. Difficulties and adjustments cleared. Please tick again.");
+ markUpdated();
+ }
 
-  function toggle(list, setList, value) {
-    setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
-    markUpdated();
-  }
+ function toggle(list, setList, value) {
+ setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+ markUpdated();
+ }
 
-  function captureEdit(blockId, value) {
-    editsRef.current[letterType + ":" + blockId] = value;
-    setEditStarted(true);
-  }
+ function captureEdit(blockId, value) {
+ editsRef.current[letterType + ":" + blockId] = value;
+ setEditStarted(true);
+ }
 
-  function commitEdit(blockId, value) {
-    captureEdit(blockId, value);
-    setEdits((prev) => ({ ...prev, [letterType + ":" + blockId]: value }));
-  }
+ function commitEdit(blockId, value) {
+ captureEdit(blockId, value);
+ setEdits((prev) => ({ ...prev, [letterType + ":" + blockId]: value }));
+ }
 
-  function resetEdits() {
-    const prefix = letterType + ":";
-    Object.keys(editsRef.current)
-      .filter((key) => key.startsWith(prefix))
-      .forEach((key) => delete editsRef.current[key]);
-    setEdits((prev) =>
-      Object.fromEntries(Object.entries(prev).filter(([key]) => !key.startsWith(prefix)))
-    );
-    setEditStarted(false);
-    setStatus("Your edits to this letter have been reset to the generated text.");
-  }
+ function resetEdits() {
+ const prefix = letterType + ":";
+ Object.keys(editsRef.current)
+ .filter((key) => key.startsWith(prefix))
+ .forEach((key) => delete editsRef.current[key]);
+ setEdits((prev) =>
+ Object.fromEntries(Object.entries(prev).filter(([key]) => !key.startsWith(prefix)))
+ );
+ setEditStarted(false);
+ setStatus("Your edits to this letter have been reset to the generated text.");
+ }
 
-  function fillExample() {
-    const twoWeeksAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)
-      .toISOString()
-      .slice(0, 10);
-    setDetails((prev) => ({
-      ...prev,
-      personName: "Alex",
-      childAge: "8",
-      schoolName: "Riverside Primary School",
-      employerName: "Example Retail Ltd",
-      jobRole: "Sales Assistant",
-      date: todayISO(),
-      firstLetterDate: twoWeeksAgo,
-      firstReply: "Thank you for your letter. We are looking into this.",
-      triedAtSchool: "Extra help in class\nA visual timetable",
-      extraPoint:
-        forWho === "child"
-          ? "For example, Alex finds the lunch hall very noisy and needs a quiet place to eat."
-          : "For example, the open-plan office gets very noisy after lunch, and a quieter desk would help me finish my work.",
-    }));
-    setDifficulties(conditionData.difficulties.slice(0, 2).map((d) => d.id));
-    setAdjustments(conditionData.adjustments.slice(0, 2));
-    // The example never fills a fake email or consent.
-    setStatus("Example details filled in — change anything to match your own situation.");
-    markUpdated();
-  }
+ function fillExample() {
+ const twoWeeksAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)
+ .toISOString()
+ .slice(0, 10);
+ setDetails((prev) => ({
+ ...prev,
+ personName: "Alex",
+ childAge: "8",
+ schoolName: "Riverside Primary School",
+ employerName: "Example Retail Ltd",
+ jobRole: "Sales Assistant",
+ date: todayISO(),
+ firstLetterDate: twoWeeksAgo,
+ firstReply: "Thank you for your letter. We are looking into this.",
+ triedAtSchool: "Extra help in class\nA visual timetable",
+ extraPoint:
+ forWho === "child"
+ ? "For example, Alex finds the lunch hall very noisy and needs a quiet place to eat."
+ : "For example, the open-plan office gets very noisy after lunch, and a quieter desk would help me finish my work.",
+ }));
+ setDifficulties(conditionData.difficulties.slice(0, 2).map((d) => d.id));
+ setAdjustments(conditionData.adjustments.slice(0, 2));
+ // The example never fills a fake email or consent.
+ setStatus("Example details filled in. Change anything to match your own situation.");
+ markUpdated();
+ }
 
-  function clearAll() {
-    setDetails({ ...EMPTY_DETAILS, date: todayISO() });
-    setDifficulties([]);
-    setAdjustments([]);
-    setEmail("");
-    setConsent(false);
-    editsRef.current = {};
-    setEdits({});
-    setEditStarted(false);
-    setStatus("Cleared. Start again by ticking what applies.");
-    markUpdated();
-  }
+ function clearAll() {
+ setDetails({ ...EMPTY_DETAILS, date: todayISO() });
+ setDifficulties([]);
+ setAdjustments([]);
+ setEmail("");
+ setConsent(false);
+ editsRef.current = {};
+ setEdits({});
+ setEditStarted(false);
+ setStatus("Cleared. Start again by ticking what applies.");
+ markUpdated();
+ }
 
-  function scrollToPreview() {
-    setPreviewUpdated(false);
-    if (previewRef.current) {
-      previewRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
+ function scrollToPreview() {
+ setPreviewUpdated(false);
+ if (previewRef.current) {
+ previewRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+ }
+ }
 
-  function scrollToSteps() {
-    if (stepsRef.current) {
-      stepsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
+ function scrollToSteps() {
+ if (stepsRef.current) {
+ stepsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+ }
+ }
 
-  // The exact text to export: generated blocks with every manual
-  // edit (including un-blurred keystrokes) laid over them.
-  function editedLetterText() {
-    if (!generated) return "";
-    const merged = generated.blocks.map((block) => {
-      const edited = editsRef.current[letterType + ":" + block.id];
-      if (edited === undefined || block.locked) return block;
-      return block.kind === "list"
-        ? { ...block, items: edited }
-        : { ...block, text: edited };
-    });
-    return blocksToText(merged);
-  }
+ // The exact text to export: generated blocks with every manual
+ // edit (including un-blurred keystrokes) laid over them.
+ function editedLetterText() {
+ if (!generated) return "";
+ const merged = generated.blocks.map((block) => {
+ const edited = editsRef.current[letterType + ":" + block.id];
+ if (edited === undefined || block.locked) return block;
+ return block.kind === "list"
+ ? { ...block, items: edited }
+ : { ...block, text: edited };
+ });
+ return blocksToText(merged);
+ }
 
-  function guardExport() {
-    if (!generated) {
-      setStatus("The letter could not be built. Please check your choices.");
-      return false;
-    }
-    if (!exportUnlocked) {
-      setGateAttempted(true);
-      setStatus(gateMessageFor(email, consent));
-      if (emailRef.current) emailRef.current.focus();
-      return false;
-    }
-    setGateAttempted(false);
-    return true;
-  }
+ function guardExport() {
+ if (!generated) {
+ setStatus("The letter could not be built. Please check your choices.");
+ return false;
+ }
+ if (!exportUnlocked) {
+ setGateAttempted(true);
+ setStatus(gateMessageFor(email, consent));
+ if (emailRef.current) emailRef.current.focus();
+ return false;
+ }
+ setGateAttempted(false);
+ return true;
+ }
 
-  async function handleCopy() {
-    if (!guardExport()) return;
-    const ok = await copyTextToClipboard(editedLetterText());
-    setStatus(
-      ok
-        ? "Letter copied to your clipboard."
-        : "Copy did not work in this browser — please select the letter text and copy it by hand."
-    );
-  }
+ async function handleCopy() {
+ if (!guardExport()) return;
+ const ok = await copyTextToClipboard(editedLetterText());
+ setStatus(
+ ok
+ ? "Letter copied to your clipboard."
+ : "Copy did not work in this browser. Please select the letter text and copy it by hand."
+ );
+ }
 
-  async function handleDownloadPdf() {
-    if (!guardExport()) return;
-    try {
-      await downloadPdfText(editedLetterText(), letterType + "-letter.pdf");
-      setStatus("PDF downloaded.");
-    } catch (e) {
-      setStatus("The PDF download did not work in this browser. Please use Copy, then paste into a document.");
-    }
-  }
+ async function handleDownloadPdf() {
+ if (!guardExport()) return;
+ try {
+ await downloadPdfText(editedLetterText(), letterType + "-letter.pdf");
+ setStatus("PDF downloaded.");
+ } catch (e) {
+ setStatus("The PDF download did not work in this browser. Please use Copy, then paste into a document.");
+ }
+ }
 
-  async function handleDownloadWord() {
-    if (!guardExport()) return;
-    const kind = await downloadWordText(editedLetterText(), letterType + "-letter");
-    setStatus(
-      kind === "docx"
-        ? "Word document downloaded."
-        : "Word download fell back to a .doc file — it will open in Word."
-    );
-  }
+ async function handleDownloadWord() {
+ if (!guardExport()) return;
+ const kind = await downloadWordText(editedLetterText(), letterType + "-letter");
+ setStatus(
+ kind === "docx"
+ ? "Word document downloaded."
+ : "Word download fell back to a .doc file; it will open in Word."
+ );
+ }
 
-  function renderBlock(block) {
-    if (block.kind === "legal") {
-      return (
-        <div
-          key={block.id}
-          className="rounded-xl border-l-4 border-[#0E9488] bg-slate-100 p-3"
-        >
-          <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
-            <LockIcon className="h-3.5 w-3.5" />
-            Fixed legal wording — locked
-          </p>
-          <p contentEditable={false} className="font-medium text-slate-800">
-            {block.text}
-          </p>
-        </div>
-      );
-    }
-    if (block.kind === "list") {
-      const items = block.items || [];
-      return (
-        <ul key={block.id} className="list-disc space-y-1 pl-5">
-          {items.map((item, i) => (
-            <EditableText
-              key={block.id + "-" + i}
-              as="li"
-              text={item}
-              ariaLabel={"Edit list item " + (i + 1)}
-              onInput={(value) => {
-                const next = items.slice();
-                next[i] = value;
-                captureEdit(block.id, next);
-              }}
-              onCommit={(value) => {
-                const next = items.slice();
-                next[i] = value;
-                commitEdit(block.id, next);
-              }}
-            />
-          ))}
-        </ul>
-      );
-    }
-    const extra =
-      block.kind === "subject"
-        ? "font-bold text-[#0C2D4D]"
-        : block.kind === "header" || block.kind === "signoff"
-          ? "whitespace-pre-line"
-          : block.kind === "note"
-            ? "italic text-slate-600"
-            : "";
-    return (
-      <EditableText
-        key={block.id}
-        text={block.text}
-        className={extra}
-        ariaLabel={"Edit this part of the letter"}
-        onInput={(value) => captureEdit(block.id, value)}
-        onCommit={(value) => commitEdit(block.id, value)}
-      />
-    );
-  }
+ function renderBlock(block) {
+ if (block.kind === "legal") {
+ return (
+ <div
+ key={block.id}
+ className="rounded-xl border-l-4 border-[#0E9488] bg-slate-100 p-3"
+ >
+ <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
+ <LockIcon className="h-3.5 w-3.5" />
+ Fixed legal wording (locked)
+ </p>
+ <p contentEditable={false} className="font-medium text-slate-800">
+ {block.text}
+ </p>
+ </div>
+ );
+ }
+ if (block.kind === "list") {
+ const items = block.items || [];
+ return (
+ <ul key={block.id} className="list-disc space-y-1 pl-5">
+ {items.map((item, i) => (
+ <EditableText
+ key={block.id + "-" + i}
+ as="li"
+ text={item}
+ ariaLabel={"Edit list item " + (i + 1)}
+ onInput={(value) => {
+ const next = items.slice();
+ next[i] = value;
+ captureEdit(block.id, next);
+ }}
+ onCommit={(value) => {
+ const next = items.slice();
+ next[i] = value;
+ commitEdit(block.id, next);
+ }}
+ />
+ ))}
+ </ul>
+ );
+ }
+ const extra =
+ block.kind === "subject"
+ ? "font-bold text-[#0C2D4D]"
+ : block.kind === "header" || block.kind === "signoff"
+ ? "whitespace-pre-line"
+ : block.kind === "note"
+ ? "italic text-slate-600"
+ : "";
+ return (
+ <EditableText
+ key={block.id}
+ text={block.text}
+ className={extra}
+ ariaLabel={"Edit this part of the letter"}
+ onInput={(value) => captureEdit(block.id, value)}
+ onCommit={(value) => commitEdit(block.id, value)}
+ />
+ );
+ }
 
-  const segmentedLabel = (selected) =>
-    "cursor-pointer rounded-full px-4 py-2 text-sm transition focus-within:ring-2 focus-within:ring-[#0E9488] focus-within:ring-offset-1 " +
-    (selected
-      ? "bg-[#0C2D4D] font-semibold text-white shadow"
-      : "text-slate-700 hover:text-[#0C2D4D]");
+ const segmentedLabel = (selected) =>
+ "cursor-pointer rounded-full px-4 py-2 text-sm transition focus-within:ring-2 focus-within:ring-[#0E9488] focus-within:ring-offset-1 " +
+ (selected
+ ? "bg-[#0C2D4D] font-semibold text-white shadow"
+ : "text-slate-700 hover:text-[#0C2D4D]");
 
-  const tickLabel = (selected) =>
-    "flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-sm transition focus-within:ring-2 focus-within:ring-[#0E9488] focus-within:ring-offset-1 " +
-    (selected
-      ? "border-[#0E9488] bg-teal-50 font-medium text-[#0C2D4D]"
-      : "border-slate-200 bg-white text-slate-800 hover:border-teal-300");
+ const tickLabel = (selected) =>
+ "flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-sm transition focus-within:ring-2 focus-within:ring-[#0E9488] focus-within:ring-offset-1 " +
+ (selected
+ ? "border-[#0E9488] bg-teal-50 font-medium text-[#0C2D4D]"
+ : "border-slate-200 bg-white text-slate-800 hover:border-teal-300");
 
-  return (
-    <section aria-label="Support letter generator" className="ws-section">
-      <p className="ws-eyebrow">Letter generator</p>
-      <h2 className="ws-h2">Build your letter</h2>
-      <p className="ws-lead">
-        Tick what applies, add your details, and edit the letter in the live
-        preview. Every letter is free for a limited launch period — Copy, PDF
-        and Word unlock after the email and consent gate beside the preview.
-        The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
-      </p>
+ return (
+ <section aria-label="Support letter generator" className="ws-section">
+ <p className="ws-eyebrow">Letter generator</p>
+ <h2 className="ws-h2">Build your letter</h2>
+ <p className="ws-lead">
+ Tick what applies, add your details, and edit the letter in the live
+ preview. Every letter is free for a limited launch period. Copy, PDF
+ and Word unlock after the email and consent gate beside the preview.
+ The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
+ </p>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_30rem]">
-        {/* ---------- Steps column ---------- */}
-        <div ref={stepsRef} className="scroll-mt-24 space-y-6">
-          {/* Step 1 — letter type */}
-          <div className="ws-card p-5 sm:p-6">
-            <p className="ws-eyebrow">Step 1</p>
-            <h3 className="ws-h2">Choose your letter</h3>
-            <div
-              className="mt-4 grid gap-3 sm:grid-cols-2"
-              role="radiogroup"
-              aria-label="Letter type"
-            >
-              {LETTER_TYPES.map((t) => (
-                <label
-                  key={t.id}
-                  className={
-                    "cursor-pointer rounded-2xl border-2 p-4 transition focus-within:ring-2 focus-within:ring-[#0E9488] focus-within:ring-offset-1 " +
-                    (letterType === t.id
-                      ? "border-[#0E9488] bg-teal-50"
-                      : "border-slate-200 bg-white hover:border-teal-300")
-                  }
-                >
-                  <input
-                    type="radio"
-                    name="ws-letterType"
-                    value={t.id}
-                    checked={letterType === t.id}
-                    onChange={() => handleLetterType(t.id)}
-                    className="sr-only"
-                  />
-                  <span className="flex items-start justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wide text-[#0E9488]">
-                      {CARD_LABELS[t.id] || t.title}
-                    </span>
-                    <span className="ws-badge ws-badge-free">FREE</span>
-                  </span>
-                  <span className="mt-1 block font-bold text-[#0C2D4D]">{t.title}</span>
-                  <span className="mt-1 block text-sm text-slate-600">{t.audience}</span>
-                  <span className="mt-2 block text-sm font-medium text-slate-700">
-                    Free for a limited launch period — copy, PDF and Word
-                    unlock with your email beside the preview.
-                  </span>
-                </label>
-              ))}
-            </div>
-          </div>
+ <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_30rem]">
+ {/* ---------- Steps column ---------- */}
+ <div ref={stepsRef} className="scroll-mt-24 space-y-6">
+ {/* Step 1, letter type */}
+ <div className="ws-card p-5 sm:p-6">
+ <p className="ws-eyebrow">Step 1</p>
+ <h3 className="ws-h2">Choose your letter</h3>
+ <div
+ className="mt-4 grid gap-3 sm:grid-cols-2"
+ role="radiogroup"
+ aria-label="Letter type"
+ >
+ {LETTER_TYPES.map((t) => (
+ <label
+ key={t.id}
+ className={
+ "cursor-pointer rounded-2xl border-2 p-4 transition focus-within:ring-2 focus-within:ring-[#0E9488] focus-within:ring-offset-1 " +
+ (letterType === t.id
+ ? "border-[#0E9488] bg-teal-50"
+ : "border-slate-200 bg-white hover:border-teal-300")
+ }
+ >
+ <input
+ type="radio"
+ name="ws-letterType"
+ value={t.id}
+ checked={letterType === t.id}
+ onChange={() => handleLetterType(t.id)}
+ className="sr-only"
+ />
+ <span className="flex items-start justify-between gap-2">
+ <span className="text-xs font-bold uppercase tracking-wide text-[#0E9488]">
+ {CARD_LABELS[t.id] || t.title}
+ </span>
+ <span className="ws-badge ws-badge-free">FREE</span>
+ </span>
+ <span className="mt-1 block font-bold text-[#0C2D4D]">{t.title}</span>
+ <span className="mt-1 block text-sm text-slate-600">{t.audience}</span>
+ <span className="mt-2 block text-sm font-medium text-slate-700">
+ Free for a limited launch period. Copy, PDF and Word
+ unlock with your email beside the preview.
+ </span>
+ </label>
+ ))}
+ </div>
+ </div>
 
-          {/* Step 2 — who + condition */}
-          <div className="ws-card p-5 sm:p-6">
-            <p className="ws-eyebrow">Step 2</p>
-            <h3 className="ws-h2">Who is it for?</h3>
-            <p className="mt-3 text-sm font-semibold text-slate-800">
-              Is the letter for a child or an adult?
-            </p>
-            <div
-              className="mt-2 inline-flex rounded-full bg-slate-100 p-1"
-              role="radiogroup"
-              aria-label="Who the letter is for"
-            >
-              {[
-                { id: "child", label: "Child" },
-                { id: "adult", label: "Adult" },
-              ].map((o) => (
-                <label key={o.id} className={segmentedLabel(forWho === o.id)}>
-                  <input
-                    type="radio"
-                    name="ws-forWho"
-                    value={o.id}
-                    checked={forWho === o.id}
-                    onChange={() => {
-                      setForWho(o.id);
-                      markUpdated();
-                    }}
-                    className="sr-only"
-                  />
-                  {o.label}
-                </label>
-              ))}
-            </div>
+ {/* Step 2, who + condition */}
+ <div className="ws-card p-5 sm:p-6">
+ <p className="ws-eyebrow">Step 2</p>
+ <h3 className="ws-h2">Who is it for?</h3>
+ <p className="mt-3 text-sm font-semibold text-slate-800">
+ Is the letter for a child or an adult?
+ </p>
+ <div
+ className="mt-2 inline-flex rounded-full bg-slate-100 p-1"
+ role="radiogroup"
+ aria-label="Who the letter is for"
+ >
+ {[
+ { id: "child", label: "Child" },
+ { id: "adult", label: "Adult" },
+ ].map((o) => (
+ <label key={o.id} className={segmentedLabel(forWho === o.id)}>
+ <input
+ type="radio"
+ name="ws-forWho"
+ value={o.id}
+ checked={forWho === o.id}
+ onChange={() => {
+ setForWho(o.id);
+ markUpdated();
+ }}
+ className="sr-only"
+ />
+ {o.label}
+ </label>
+ ))}
+ </div>
 
-            <p className="mt-5 text-sm font-semibold text-slate-800">
-              Which condition is the letter about?
-            </p>
-            <p className="text-sm text-slate-600">
-              Changing this clears your ticks in Step 3, because the lists change.
-            </p>
-            <div
-              className="mt-2 inline-flex flex-wrap rounded-full bg-slate-100 p-1"
-              role="radiogroup"
-              aria-label="Condition"
-            >
-              {Object.entries(CONDITIONS).map(([key, c]) => (
-                <label key={key} className={segmentedLabel(condition === key)}>
-                  <input
-                    type="radio"
-                    name="ws-condition"
-                    value={key}
-                    checked={condition === key}
-                    onChange={() => handleCondition(key)}
-                    className="sr-only"
-                  />
-                  {c.label}
-                </label>
-              ))}
-            </div>
-          </div>
+ <p className="mt-5 text-sm font-semibold text-slate-800">
+ Which condition is the letter about?
+ </p>
+ <p className="text-sm text-slate-600">
+ Changing this clears your ticks in Step 3, because the lists change.
+ </p>
+ <div
+ className="mt-2 inline-flex flex-wrap rounded-full bg-slate-100 p-1"
+ role="radiogroup"
+ aria-label="Condition"
+ >
+ {Object.entries(CONDITIONS).map(([key, c]) => (
+ <label key={key} className={segmentedLabel(condition === key)}>
+ <input
+ type="radio"
+ name="ws-condition"
+ value={key}
+ checked={condition === key}
+ onChange={() => handleCondition(key)}
+ className="sr-only"
+ />
+ {c.label}
+ </label>
+ ))}
+ </div>
+ </div>
 
-          {/* Step 3 — difficulties + adjustments */}
-          <div className="ws-card p-5 sm:p-6">
-            <p className="ws-eyebrow">Step 3</p>
-            <h3 className="ws-h2">Tick difficulties and adjustments</h3>
-            <p className="mt-2 text-sm text-slate-600">
-              Only what you tick appears in the letter. Nothing is added for you.
-            </p>
+ {/* Step 3, difficulties + adjustments */}
+ <div className="ws-card p-5 sm:p-6">
+ <p className="ws-eyebrow">Step 3</p>
+ <h3 className="ws-h2">Tick difficulties and adjustments</h3>
+ <p className="mt-2 text-sm text-slate-600">
+ Only what you tick appears in the letter. Nothing is added for you.
+ </p>
 
-            <fieldset className="mt-4">
-              <legend className="font-semibold text-[#0C2D4D]">
-                Difficulties ({conditionData.label})
-              </legend>
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                {conditionData.difficulties.map((d) => (
-                  <label key={d.id} className={tickLabel(difficulties.includes(d.id))}>
-                    <input
-                      type="checkbox"
-                      checked={difficulties.includes(d.id)}
-                      onChange={() => toggle(difficulties, setDifficulties, d.id)}
-                      className="ws-checkbox shrink-0"
-                    />
-                    <span>{d.label}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+ <fieldset className="mt-4">
+ <legend className="font-semibold text-[#0C2D4D]">
+ Difficulties ({conditionData.label})
+ </legend>
+ <div className="mt-2 grid gap-2 sm:grid-cols-2">
+ {conditionData.difficulties.map((d) => (
+ <label key={d.id} className={tickLabel(difficulties.includes(d.id))}>
+ <input
+ type="checkbox"
+ checked={difficulties.includes(d.id)}
+ onChange={() => toggle(difficulties, setDifficulties, d.id)}
+ className="ws-checkbox shrink-0"
+ />
+ <span>{d.label}</span>
+ </label>
+ ))}
+ </div>
+ </fieldset>
 
-            <fieldset className="mt-5">
-              <legend className="font-semibold text-[#0C2D4D]">
-                {letterType === "ehcp"
-                  ? "Support that would help"
-                  : "Adjustments to ask for"}
-              </legend>
-              {letterType === "ehcp" && (
-                <p className="mt-1 text-sm text-slate-600">
-                  This letter goes to the Local Authority SEND Team, not the school.
-                </p>
-              )}
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                {conditionData.adjustments.map((a) => (
-                  <label key={a} className={tickLabel(adjustments.includes(a))}>
-                    <input
-                      type="checkbox"
-                      checked={adjustments.includes(a)}
-                      onChange={() => toggle(adjustments, setAdjustments, a)}
-                      className="ws-checkbox shrink-0"
-                    />
-                    <span>{a}</span>
-                  </label>
-                ))}
-              </div>
-              <p className="mt-2 text-sm text-slate-600" aria-live="polite">
-                {difficulties.length}{" "}
-                {difficulties.length === 1 ? "difficulty" : "difficulties"} and{" "}
-                {adjustments.length}{" "}
-                {adjustments.length === 1 ? "adjustment" : "adjustments"} ticked.
-              </p>
-            </fieldset>
-          </div>
+ <fieldset className="mt-5">
+ <legend className="font-semibold text-[#0C2D4D]">
+ {letterType === "ehcp"
+ ? "Support that would help"
+ : "Adjustments to ask for"}
+ </legend>
+ {letterType === "ehcp" && (
+ <p className="mt-1 text-sm text-slate-600">
+ This letter goes to the Local Authority SEND Team, not the school.
+ </p>
+ )}
+ <div className="mt-2 grid gap-2 sm:grid-cols-2">
+ {conditionData.adjustments.map((a) => (
+ <label key={a} className={tickLabel(adjustments.includes(a))}>
+ <input
+ type="checkbox"
+ checked={adjustments.includes(a)}
+ onChange={() => toggle(adjustments, setAdjustments, a)}
+ className="ws-checkbox shrink-0"
+ />
+ <span>{a}</span>
+ </label>
+ ))}
+ </div>
+ <p className="mt-2 text-sm text-slate-600" aria-live="polite">
+ {difficulties.length}{" "}
+ {difficulties.length === 1 ? "difficulty" : "difficulties"} and{" "}
+ {adjustments.length}{" "}
+ {adjustments.length === 1 ? "adjustment" : "adjustments"} ticked.
+ </p>
+ </fieldset>
+ </div>
 
-          {/* Step 4 — details */}
-          <div className="ws-card p-5 sm:p-6">
-            <p className="ws-eyebrow">Step 4</p>
-            <h3 className="ws-h2">Your details</h3>
-            <p className="mt-2 text-sm text-slate-600">
-              Leave anything blank and it stays as a [placeholder] you can edit in
-              the preview.
-            </p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="ws-label" htmlFor="ws-personName">
-                  {forWho === "child" ? "Child's name" : "Your name"}
-                </label>
-                <input
-                  id="ws-personName"
-                  type="text"
-                  value={details.personName}
-                  onChange={(e) => setField("personName", e.target.value)}
-                  className="ws-input"
-                  placeholder={forWho === "child" ? "Child's name" : "Your name"}
-                  autoComplete="name"
-                />
-              </div>
-              {forWho === "child" && (
-                <div>
-                  <label className="ws-label" htmlFor="ws-childAge">
-                    Child's age
-                  </label>
-                  <input
-                    id="ws-childAge"
-                    type="number"
-                    min="0"
-                    max="18"
-                    value={details.childAge}
-                    onChange={(e) => setField("childAge", e.target.value)}
-                    className="ws-input"
-                    placeholder="e.g. 8"
-                  />
-                </div>
-              )}
-              {(letterType === "school" ||
-                letterType === "ehcp" ||
-                letterType === "followup") && (
-                <div>
-                  <label className="ws-label" htmlFor="ws-schoolName">
-                    School name
-                  </label>
-                  <input
-                    id="ws-schoolName"
-                    type="text"
-                    value={details.schoolName}
-                    onChange={(e) => setField("schoolName", e.target.value)}
-                    className="ws-input"
-                    placeholder="School name"
-                  />
-                </div>
-              )}
-              {(letterType === "workplace" || letterType === "followup") && (
-                <div>
-                  <label className="ws-label" htmlFor="ws-employerName">
-                    Employer name
-                  </label>
-                  <input
-                    id="ws-employerName"
-                    type="text"
-                    value={details.employerName}
-                    onChange={(e) => setField("employerName", e.target.value)}
-                    className="ws-input"
-                    placeholder="Employer name"
-                  />
-                  {letterType === "followup" && (
-                    <p className="mt-1 text-xs text-slate-500">
-                      For a follow-up, fill in the school or employer your first
-                      letter went to.
-                    </p>
-                  )}
-                </div>
-              )}
-              {letterType === "workplace" && (
-                <div>
-                  <label className="ws-label" htmlFor="ws-jobRole">
-                    Job role
-                  </label>
-                  <input
-                    id="ws-jobRole"
-                    type="text"
-                    value={details.jobRole}
-                    onChange={(e) => setField("jobRole", e.target.value)}
-                    className="ws-input"
-                    placeholder="e.g. Sales Assistant"
-                  />
-                </div>
-              )}
-              <div>
-                <label className="ws-label" htmlFor="ws-date">
-                  Date
-                </label>
-                <input
-                  id="ws-date"
-                  type="date"
-                  value={details.date}
-                  onChange={(e) => setField("date", e.target.value)}
-                  className="ws-input"
-                />
-              </div>
-              {letterType === "followup" && (
-                <>
-                  <div>
-                    <label className="ws-label" htmlFor="ws-firstLetterDate">
-                      Date of your first letter
-                    </label>
-                    <input
-                      id="ws-firstLetterDate"
-                      type="date"
-                      value={details.firstLetterDate}
-                      onChange={(e) => setField("firstLetterDate", e.target.value)}
-                      className="ws-input"
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="ws-label" htmlFor="ws-firstReply">
-                      What did their reply say? (leave blank if no reply)
-                    </label>
-                    <input
-                      id="ws-firstReply"
-                      type="text"
-                      value={details.firstReply}
-                      onChange={(e) => setField("firstReply", e.target.value)}
-                      className="ws-input"
-                      placeholder="e.g. We are looking into this."
-                    />
-                  </div>
-                </>
-              )}
-              {letterType === "ehcp" && (
-                <div className="sm:col-span-2">
-                  <label className="ws-label" htmlFor="ws-triedAtSchool">
-                    What has the school already tried? (one per line)
-                  </label>
-                  <textarea
-                    id="ws-triedAtSchool"
-                    value={details.triedAtSchool}
-                    onChange={(e) => setField("triedAtSchool", e.target.value)}
-                    className="ws-input"
-                    rows={3}
-                    placeholder="In your own words — only what you write here goes in the letter."
-                  />
-                </div>
-              )}
-              <div className="sm:col-span-2">
-                <label className="ws-label" htmlFor="ws-extraPoint">
-                  Add your own point (optional)
-                </label>
-                <textarea
-                  id="ws-extraPoint"
-                  value={details.extraPoint}
-                  onChange={(e) => setField("extraPoint", e.target.value)}
-                  className="ws-input"
-                  rows={3}
-                  placeholder="One short point in your own words, with an example if you can."
-                />
-              </div>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <button type="button" onClick={fillExample} className="ws-btn ws-btn-ghost">
-                Fill with example
-              </button>
-              <button type="button" onClick={clearAll} className="ws-btn ws-btn-ghost">
-                Clear / reset
-              </button>
-            </div>
-          </div>
-        </div>
+ {/* Step 4, details */}
+ <div className="ws-card p-5 sm:p-6">
+ <p className="ws-eyebrow">Step 4</p>
+ <h3 className="ws-h2">Your details</h3>
+ <p className="mt-2 text-sm text-slate-600">
+ Leave anything blank and it stays as a [placeholder] you can edit in
+ the preview.
+ </p>
+ <div className="mt-4 grid gap-4 sm:grid-cols-2">
+ <div>
+ <label className="ws-label" htmlFor="ws-personName">
+ {forWho === "child" ? "Child's name" : "Your name"}
+ </label>
+ <input
+ id="ws-personName"
+ type="text"
+ value={details.personName}
+ onChange={(e) => setField("personName", e.target.value)}
+ className="ws-input"
+ placeholder={forWho === "child" ? "Child's name" : "Your name"}
+ autoComplete="name"
+ />
+ </div>
+ {forWho === "child" && (
+ <div>
+ <label className="ws-label" htmlFor="ws-childAge">
+ Child's age
+ </label>
+ <input
+ id="ws-childAge"
+ type="number"
+ min="0"
+ max="18"
+ value={details.childAge}
+ onChange={(e) => setField("childAge", e.target.value)}
+ className="ws-input"
+ placeholder="e.g. 8"
+ />
+ </div>
+ )}
+ {(letterType === "school" ||
+ letterType === "ehcp" ||
+ letterType === "followup") && (
+ <div>
+ <label className="ws-label" htmlFor="ws-schoolName">
+ School name
+ </label>
+ <input
+ id="ws-schoolName"
+ type="text"
+ value={details.schoolName}
+ onChange={(e) => setField("schoolName", e.target.value)}
+ className="ws-input"
+ placeholder="School name"
+ />
+ </div>
+ )}
+ {(letterType === "workplace" || letterType === "followup") && (
+ <div>
+ <label className="ws-label" htmlFor="ws-employerName">
+ Employer name
+ </label>
+ <input
+ id="ws-employerName"
+ type="text"
+ value={details.employerName}
+ onChange={(e) => setField("employerName", e.target.value)}
+ className="ws-input"
+ placeholder="Employer name"
+ />
+ {letterType === "followup" && (
+ <p className="mt-1 text-xs text-slate-500">
+ For a follow-up, fill in the school or employer your first
+ letter went to.
+ </p>
+ )}
+ </div>
+ )}
+ {letterType === "workplace" && (
+ <div>
+ <label className="ws-label" htmlFor="ws-jobRole">
+ Job role
+ </label>
+ <input
+ id="ws-jobRole"
+ type="text"
+ value={details.jobRole}
+ onChange={(e) => setField("jobRole", e.target.value)}
+ className="ws-input"
+ placeholder="e.g. Sales Assistant"
+ />
+ </div>
+ )}
+ <div>
+ <label className="ws-label" htmlFor="ws-date">
+ Date
+ </label>
+ <input
+ id="ws-date"
+ type="date"
+ value={details.date}
+ onChange={(e) => setField("date", e.target.value)}
+ className="ws-input"
+ />
+ </div>
+ {letterType === "followup" && (
+ <>
+ <div>
+ <label className="ws-label" htmlFor="ws-firstLetterDate">
+ Date of your first letter
+ </label>
+ <input
+ id="ws-firstLetterDate"
+ type="date"
+ value={details.firstLetterDate}
+ onChange={(e) => setField("firstLetterDate", e.target.value)}
+ className="ws-input"
+ />
+ </div>
+ <div className="sm:col-span-2">
+ <label className="ws-label" htmlFor="ws-firstReply">
+ What did their reply say? (leave blank if no reply)
+ </label>
+ <input
+ id="ws-firstReply"
+ type="text"
+ value={details.firstReply}
+ onChange={(e) => setField("firstReply", e.target.value)}
+ className="ws-input"
+ placeholder="e.g. We are looking into this."
+ />
+ </div>
+ </>
+ )}
+ {letterType === "ehcp" && (
+ <div className="sm:col-span-2">
+ <label className="ws-label" htmlFor="ws-triedAtSchool">
+ What has the school already tried? (one per line)
+ </label>
+ <textarea
+ id="ws-triedAtSchool"
+ value={details.triedAtSchool}
+ onChange={(e) => setField("triedAtSchool", e.target.value)}
+ className="ws-input"
+ rows={3}
+ placeholder="In your own words. Only what you write here goes in the letter."
+ />
+ </div>
+ )}
+ <div className="sm:col-span-2">
+ <label className="ws-label" htmlFor="ws-extraPoint">
+ Add your own point (optional)
+ </label>
+ <textarea
+ id="ws-extraPoint"
+ value={details.extraPoint}
+ onChange={(e) => setField("extraPoint", e.target.value)}
+ className="ws-input"
+ rows={3}
+ placeholder="One short point in your own words, with an example if you can."
+ />
+ </div>
+ </div>
+ <div className="mt-4 flex flex-wrap gap-3">
+ <button type="button" onClick={fillExample} className="ws-btn ws-btn-ghost">
+ Fill with example
+ </button>
+ <button type="button" onClick={clearAll} className="ws-btn ws-btn-ghost">
+ Clear / reset
+ </button>
+ </div>
+ </div>
+ </div>
 
-        {/* ---------- Live preview column ---------- */}
-        <aside
-          ref={previewRef}
-          aria-label="Live letter preview"
-          className="scroll-mt-24 lg:sticky lg:top-24"
-        >
-          <div className="ws-card p-5 sm:p-6">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="ws-eyebrow">Live preview</p>
-                <h3 className="text-lg font-bold text-[#0C2D4D]">
-                  {generated ? generated.title : selectedType.title}
-                </h3>
-              </div>
-              <span className="ws-badge ws-badge-free">FREE</span>
-            </div>
+ {/* ---------- Live preview column ---------- */}
+ <aside
+ ref={previewRef}
+ aria-label="Live letter preview"
+ className="scroll-mt-24 lg:sticky lg:top-24"
+ >
+ <div className="ws-card p-5 sm:p-6">
+ <div className="flex items-start justify-between gap-3">
+ <div>
+ <p className="ws-eyebrow">Live preview</p>
+ <h3 className="text-lg font-bold text-[#0C2D4D]">
+ {generated ? generated.title : selectedType.title}
+ </h3>
+ </div>
+ <span className="ws-badge ws-badge-free">FREE</span>
+ </div>
 
-            <button
-              type="button"
-              onClick={scrollToSteps}
-              className="ws-btn ws-btn-ghost mt-3 lg:hidden"
-            >
-              Back to steps
-            </button>
+ <button
+ type="button"
+ onClick={scrollToSteps}
+ className="ws-btn ws-btn-ghost mt-3 lg:hidden"
+ >
+ Back to steps
+ </button>
 
-            <p className="mt-3 text-sm text-slate-600">
-              Tap any paragraph to edit it in your own words. The legal wording is
-              locked and cannot be edited.
-            </p>
-            {hasEdits && (
-              <div className="ws-notice mt-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-sm">
-                  <CheckIcon className="h-4 w-4 shrink-0" />
-                  Your edits are kept when you tick or type.
-                </span>
-                <button
-                  type="button"
-                  onClick={resetEdits}
-                  className="text-sm font-semibold text-[#0C2D4D] underline focus:outline-none focus:ring-2 focus:ring-[#0E9488]"
-                >
-                  Reset edits
-                </button>
-              </div>
-            )}
+ <p className="mt-3 text-sm text-slate-600">
+ Tap any paragraph to edit it in your own words. The legal wording is
+ locked and cannot be edited.
+ </p>
+ {hasEdits && (
+ <div className="ws-notice mt-3 flex flex-wrap items-center justify-between gap-2">
+ <span className="flex items-center gap-1.5 text-sm">
+ <CheckIcon className="h-4 w-4 shrink-0" />
+ Your edits are kept when you tick or type.
+ </span>
+ <button
+ type="button"
+ onClick={resetEdits}
+ className="text-sm font-semibold text-[#0C2D4D] underline focus:outline-none focus:ring-2 focus:ring-[#0E9488]"
+ >
+ Reset edits
+ </button>
+ </div>
+ )}
 
-            {generated ? (
-              <div ref={letterScrollRef} className="mt-4 max-h-[55vh] min-h-[320px] space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-800 shadow-sm">
-                {visibleBlocks.map(renderBlock)}
+ {generated ? (
+ <div ref={letterScrollRef} className="mt-4 max-h-[55vh] min-h-[320px] space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-800 shadow-sm">
+ {visibleBlocks.map(renderBlock)}
 
-              </div>
-            ) : (
-              <p className="mt-4 text-sm text-slate-600">
-                The letter could not be built. Please check your choices.
-              </p>
-            )}
+ </div>
+ ) : (
+ <p className="mt-4 text-sm text-slate-600">
+ The letter could not be built. Please check your choices.
+ </p>
+ )}
 
-            <div className="mt-5">
-              <EmailGate
-                idPrefix="ws"
-                heading="Get your free letter"
-                what="Copy, PDF and Word for this letter"
-                email={email}
-                consent={consent}
-                onEmailChange={setEmail}
-                onConsentChange={setConsent}
-                attempted={gateAttempted}
-                inputRef={emailRef}
-              />
-            </div>
+ <div className="mt-5">
+ <EmailGate
+ idPrefix="ws"
+ heading="Get your free letter"
+ what="Copy, PDF and Word for this letter"
+ email={email}
+ consent={consent}
+ onEmailChange={setEmail}
+ onConsentChange={setConsent}
+ attempted={gateAttempted}
+ inputRef={emailRef}
+ />
+ </div>
 
-            <div className="mt-4 grid grid-cols-3 gap-2.5">
-              {[
-                { label: "Copy", onClick: handleCopy, icon: CopyIcon, primary: true },
-                { label: "PDF", onClick: handleDownloadPdf, icon: DownloadIcon },
-                { label: "Word", onClick: handleDownloadWord, icon: DownloadIcon },
-              ].map((btn) => {
-                const BtnIcon = btn.icon;
-                const locked = !exportUnlocked;
-                return (
-                  <button
-                    key={btn.label}
-                    type="button"
-                    onClick={btn.onClick}
-                    aria-disabled={locked}
-                    title={
-                      locked
-                        ? "Enter your email and tick consent to unlock"
-                        : undefined
-                    }
-                    className={
-                      "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
-                      (locked
-                        ? "cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500 shadow-none hover:bg-slate-100"
-                        : btn.primary
-                          ? "ws-btn-primary"
-                          : "ws-btn-navy")
-                    }
-                  >
-                    {locked ? (
-                      <LockIcon className="h-4 w-4 shrink-0" />
-                    ) : (
-                      <BtnIcon className="h-4 w-4 shrink-0" />
-                    )}
-                    {btn.label}
-                  </button>
-                );
-              })}
-            </div>
-            {!exportUnlocked && (
-              <p className="mt-2 text-center text-xs font-medium text-slate-500">
-                Locked until you enter your email and tick consent above.
-              </p>
-            )}
+ <div className="mt-4 grid grid-cols-3 gap-2.5">
+ {[
+ { label: "Copy", onClick: handleCopy, icon: CopyIcon, primary: true },
+ { label: "PDF", onClick: handleDownloadPdf, icon: DownloadIcon },
+ { label: "Word", onClick: handleDownloadWord, icon: DownloadIcon },
+ ].map((btn) => {
+ const BtnIcon = btn.icon;
+ const locked = !exportUnlocked;
+ return (
+ <button
+ key={btn.label}
+ type="button"
+ onClick={btn.onClick}
+ aria-disabled={locked}
+ title={
+ locked
+ ? "Enter your email and tick consent to unlock"
+ : undefined
+ }
+ className={
+ "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
+ (locked
+ ? "cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500 shadow-none hover:bg-slate-100"
+ : btn.primary
+ ? "ws-btn-primary"
+ : "ws-btn-navy")
+ }
+ >
+ {locked ? (
+ <LockIcon className="h-4 w-4 shrink-0" />
+ ) : (
+ <BtnIcon className="h-4 w-4 shrink-0" />
+ )}
+ {btn.label}
+ </button>
+ );
+ })}
+ </div>
+ {!exportUnlocked && (
+ <p className="mt-2 text-center text-xs font-medium text-slate-500">
+ Locked until you enter your email and tick consent above.
+ </p>
+ )}
 
-            <div aria-live="polite" role="status">
-              {status && (
-                <p className="ws-notice mt-3 text-sm">{status}</p>
-              )}
-            </div>
+ <div aria-live="polite" role="status">
+ {status && (
+ <p className="ws-notice mt-3 text-sm">{status}</p>
+ )}
+ </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              This is general information, not legal advice. A letter like this
-              makes your request clear, specific, and written down, with a
-              record of what you asked for.
-            </p>
-          </div>
-        </aside>
-      </div>
+ <p className="mt-4 text-xs leading-relaxed text-slate-500">
+ This is general information, not legal advice. A letter like this
+ makes your request clear, specific, and written down with a
+ record of what you asked for.
+ </p>
+ </div>
+ </aside>
+ </div>
 
-      {/* Mobile sticky preview bar */}
-      <div className="h-20 lg:hidden" aria-hidden="true" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 shadow-[0_-4px_16px_rgba(12,45,77,0.12)] backdrop-blur lg:hidden">
-        <button
-          type="button"
-          onClick={scrollToPreview}
-          className="flex w-full items-center justify-between gap-3 rounded-full bg-[#0C2D4D] px-5 py-3 text-left text-white focus:outline-none focus:ring-2 focus:ring-[#0E9488] focus:ring-offset-2"
-          aria-label="Live preview — view or edit your letter"
-        >
-          <span className="min-w-0">
-            <span className="block text-sm font-bold">Live preview</span>
-            <span className="block truncate text-xs text-teal-100">
-              {previewUpdated ? "Preview updated" : selectedType.title}
-            </span>
-          </span>
-          <span className="flex shrink-0 items-center gap-2 text-sm font-semibold">
-            {previewUpdated && (
-              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-[#0C2D4D]">
-                Updated
-              </span>
-            )}
-            <EyeIcon className="h-5 w-5" />
-            View / edit letter
-          </span>
-        </button>
-      </div>
-    </section>
-  );
+ {/* Mobile sticky preview bar */}
+ <div className="h-20 lg:hidden" aria-hidden="true" />
+ <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 shadow-[0_-4px_16px_rgba(12,45,77,0.12)] backdrop-blur lg:hidden">
+ <button
+ type="button"
+ onClick={scrollToPreview}
+ className="flex w-full items-center justify-between gap-3 rounded-full bg-[#0C2D4D] px-5 py-3 text-left text-white focus:outline-none focus:ring-2 focus:ring-[#0E9488] focus:ring-offset-2"
+ aria-label="Live preview: view or edit your letter"
+ >
+ <span className="min-w-0">
+ <span className="block text-sm font-bold">Live preview</span>
+ <span className="block truncate text-xs text-teal-100">
+ {previewUpdated ? "Preview updated" : selectedType.title}
+ </span>
+ </span>
+ <span className="flex shrink-0 items-center gap-2 text-sm font-semibold">
+ {previewUpdated && (
+ <span className="rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-[#0C2D4D]">
+ Updated
+ </span>
+ )}
+ <EyeIcon className="h-5 w-5" />
+ View / edit letter
+ </span>
+ </button>
+ </div>
+ </section>
+ );
 }

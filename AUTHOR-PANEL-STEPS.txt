@@ -1,4 +1,4 @@
-Author page — panel steps (Roman Urdu + English)
+Author page, panel steps (Roman Urdu + English)
 ==================================================
 
 Author page /author par hai, lekin abhi PUBLIC nahi hai:
@@ -12,7 +12,7 @@ Panel mein naam/bio likhne ke steps:
    supabase/author-type.sql Run karo.
 2. /admin/login se sign in karo.
 3. Left menu mein "Author" par click karo.
-4. Author name likho. Role line optional hai — khaali choro ge
+4. Author name likho. Role line optional hai, khaali choro ge
    to kuch nazar nahi aayega. Initials khaali choro ge to naam
    se khud ban jayenge. Bio ke 3 paragraph likho.
 5. "Save author profile" dabao.

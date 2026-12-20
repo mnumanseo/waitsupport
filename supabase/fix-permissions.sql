@@ -1,4 +1,4 @@
--- Admin Panel — secure permissions (run ONCE on existing installs)
+-- Admin Panel, secure permissions (run ONCE on existing installs)
 -- Supabase Dashboard > SQL Editor > New query > paste > Run.
 -- Safe to run more than once. No redeploy needed.
 --
@@ -12,7 +12,7 @@
 -- If the panel shows "permission denied for table pages" AFTER this,
 -- check Vercel: SUPABASE_SERVICE_ROLE_KEY must hold the service_role
 -- key (Supabase Dashboard > Settings > API), not the anon/public key.
--- Fix the key and redeploy — do not re-grant anon access.
+-- Fix the key and redeploy, do not re-grant anon access.
 
 alter table pages enable row level security;
 alter table sections enable row level security;
