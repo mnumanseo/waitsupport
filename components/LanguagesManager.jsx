@@ -89,7 +89,7 @@ export default function LanguagesManager() {
  <div>
  <h1 className="text-2xl font-bold">Settings: Languages</h1>
  <p className="mt-1 text-sm text-slate-500">
- Enable the languages this site is published in. The default language, English (US), has no URL prefix;
+ Enable the languages this site is published in. The default language, English (UK), has no URL prefix;
  English (UK) is a separate option under <code>/en-gb</code> when enabled, and every other language appears
  under its code, e.g. <code>/es</code>, <code>/es/blog/...</code>. Use &quot;Make default&quot; on an English
  variant to swap which one is the default (the other moves to its own prefix). Only enabled languages appear
