@@ -19,7 +19,7 @@ export default function TinyEditor({ value, onChange, height = 220 }) {
  return (
  <Editor
  tinymceScriptSrc="/tinymce/tinymce.min.js"
- value={value || ""}
+ initialValue={value || ""}
  onEditorChange={(content) => onChange && onChange(content)}
  init={{
  height,

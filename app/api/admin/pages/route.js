@@ -42,6 +42,7 @@ export async function POST(req) {
  return NextResponse.json({ error: "Supabase not configured, connect Supabase to save changes (see DEPLOY.md)." }, { status: 503 });
  }
  const body = await req.json().catch(() => ({}));
+ const admin = getSupabaseAdmin();
  if (body.slug === undefined || body.slug === null) body.slug = "";
  // A slug must be unique per language: the same slug may exist in
  // English (US) and in Spanish (different URLs), but never twice in
@@ -55,7 +56,6 @@ export async function POST(req) {
  return NextResponse.json({ error: `A page with slug "${body.slug || "(homepage)"}" already exists in this language. Use a different slug.` }, { status: 409 });
  }
  }
- const admin = getSupabaseAdmin();
  const { data: page, error } = await admin
  .from("pages")
  .insert({

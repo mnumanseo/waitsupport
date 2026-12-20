@@ -37,7 +37,7 @@ export default function PageEditor({ initialPage, isNew, parents = [], subPages 
  type: "tool",
  parent_id: "",
  title: "",
- language_code: "en-US",
+ language_code: "en-GB",
  translation_group_id: "",
  meta_title: "",
  meta_description: "",
@@ -170,7 +170,7 @@ export default function PageEditor({ initialPage, isNew, parents = [], subPages 
  }
  }
 
- const enabledLangs = (languages.length ? languages.filter((l) => l.enabled) : [{ code: "en", full_code: page.language_code || "en-US", name: "English (US)", is_default: true }]);
+ const enabledLangs = (languages.length ? languages.filter((l) => l.enabled) : [{ code: "en", full_code: page.language_code || "en-US", name: "English (UK)", is_default: true }]);
  // "Duplicate / Translate from English": creates a draft copy in the
  // chosen language with the same sections/variable names and empty
  // values, then opens it for translation.
@@ -406,7 +406,7 @@ export default function PageEditor({ initialPage, isNew, parents = [], subPages 
  <button onClick={() => addVariable(si)} className="mt-5 flex h-8 w-8 items-center justify-center rounded-full bg-green-600 text-lg font-bold text-white hover:bg-green-700" title="Add variable in this section">+</button>
  <button onClick={() => deleteVariable(si, vi)} className="mt-5 flex h-8 w-8 items-center justify-center rounded-full bg-red-600 text-lg font-bold text-white hover:bg-red-700" title="Delete this variable">−</button>
  </div>
- <TinyEditor value={v.value_html || ""} onChange={(content) => updateVariable(si, vi, { value_html: content })} />
+ <TinyEditor key={v.id || `${si}-${vi}`} value={v.value_html || ""} onChange={(content) => updateVariable(si, vi, { value_html: content })} />
  </div>
  ))}
  {section.variables.length === 0 && (
