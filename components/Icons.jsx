@@ -230,46 +230,30 @@ export function ChevronDownIcon({ className = "h-6 w-6", ...props }) {
  );
 }
 
-// Envelope + check logo mark (Approved Design v1, not a book, W or shield).
-export function LogoMark({ className = "h-11 w-11", ...props }) {
+// Supported W logo mark (Nomi approved Option A, 20 Dec 2026):
+// a W cradle holding a single dot, the person waiting held up.
+// Exact geometry from the approved demo. variant="dark" is for
+// dark backgrounds (footer, author circle): white W, light teal dot.
+export function LogoMark({ className = "h-11 w-11", variant = "light", ...props }) {
+ const w = variant === "dark" ? "#FFFFFF" : "#0C2D4D";
+ const dot = variant === "dark" ? "#2DD4BF" : "#0E9488";
  return (
  <svg
- viewBox="0 0 48 48"
+ viewBox="0 0 64 64"
  role="img"
  aria-label="WaitSupport"
  className={className}
  {...props}
  >
- <rect
- x="1"
- y="1"
- width="46"
- height="46"
- rx="12"
- fill="#0C2D4D"
- stroke="#FFFFFF"
- strokeOpacity="0.18"
- strokeWidth="1.5"
- />
- <g
- fill="none"
- stroke="#FFFFFF"
- strokeWidth="2.6"
- strokeLinecap="round"
- strokeLinejoin="round"
- >
- <rect x="9" y="14" width="27" height="19" rx="3" />
- <path d="m10 16.5 12.5 9.5L35 16.5" />
- </g>
- <circle cx="36" cy="35" r="8.5" fill="#0E9488" stroke="#FFFFFF" strokeWidth="2" />
  <path
- d="m32.3 35.2 2.6 2.6 4.8-5.3"
+ d="M7 20 L20 52 L32 31 L44 52 L57 20"
  fill="none"
- stroke="#FFFFFF"
- strokeWidth="2.4"
+ stroke={w}
+ strokeWidth="9"
  strokeLinecap="round"
  strokeLinejoin="round"
  />
+ <circle cx="32" cy="15" r="7.5" fill={dot} />
  </svg>
  );
 }

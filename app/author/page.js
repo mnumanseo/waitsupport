@@ -1,5 +1,6 @@
 import { getPageBySlug } from "../../lib/data";
 import { authorFromPage, displayAuthor } from "../../lib/author";
+import { LogoMark } from "../../components/Icons";
 
 // Author profile placeholder. NOT public yet: noindex, not in the
 // sitemap, and nothing on the site links here. Name, optional role,
@@ -34,7 +35,11 @@ export default async function AuthorPage() {
  aria-hidden="true"
  className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#0C2D4D] text-lg font-bold tracking-wide text-white ring-2 ring-[#0E9488]/30"
  >
- {author.author_initials}
+ {author.author_initials === "WS" ? (
+ <LogoMark className="h-10 w-10" variant="dark" aria-hidden="true" />
+ ) : (
+ author.author_initials
+ )}
  </span>
  <h1 className="ws-h1" style={{ marginTop: "1rem" }}>{author.author_name}</h1>
  {bios.map((bio, i) => (

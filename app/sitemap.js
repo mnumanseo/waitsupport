@@ -2,6 +2,7 @@ import { getPublishedPages, getLanguages, getPageBySlug } from "@/lib/data";
 import { authorFromPage, displayAuthor } from "@/lib/author";
 import { pageUrl } from "@/lib/languages";
 import { siteUrl } from "@/lib/site-url";
+import { BLOGS } from "@/lib/blogs";
 
 export const dynamic = "force-dynamic";
 
@@ -26,12 +27,10 @@ const STATIC_ROUTES = [
  "terms-and-conditions",
  "disclaimer",
  "cookie-policy",
- "blog/sen-support-without-diagnosis",
- "blog/how-to-request-ehcp-assessment",
- "blog/workplace-reasonable-adjustments",
- "blog/what-to-do-if-school-says-no",
- "blog/how-to-keep-an-evidence-diary",
- "blog/access-to-work-adhd-autism-without-diagnosis",
+ // Guide routes come from lib/blogs.js, the same source the blog
+ // pages render from, so sitemap slugs can never drift from the
+ // live guide URLs.
+ ...BLOGS.map((post) => `blog/${post.slug}`),
 ];
 
 // CMS entries are a bonus; the sitemap must never hang or fail because

@@ -49,7 +49,7 @@ export default function SiteFooter() {
  className="inline-flex items-center gap-3"
  aria-label="WaitSupport: Support First, home"
  >
- <LogoMark className="h-11 w-11" />
+ <LogoMark className="h-11 w-11" variant="dark" />
  <span className="leading-tight">
  <span className="block text-xl font-bold tracking-tight text-white">
  WaitSupport

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BLOGS } from "@/lib/blogs";
-import { ArrowRightIcon, MailIcon } from "@/components/Icons";
+import { ArrowRightIcon, LogoMark, MailIcon } from "@/components/Icons";
 import { AuthorChip } from "@/components/AuthorBits";
 import { getPageBySlug } from "@/lib/data";
 import { authorFromPage, displayAuthor } from "@/lib/author";
@@ -78,7 +78,7 @@ export default async function BlogListPage() {
  {featured.excerpt}
  </p>
  <span className="mt-5 flex items-center gap-2 text-sm text-slate-200">
- <span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold tracking-wide text-[#0C2D4D]">{author.initials}</span>
+ <span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold tracking-wide text-[#0C2D4D]">{author.initials === "WS" ? <LogoMark className="h-5 w-5" aria-hidden="true" /> : author.initials}</span>
  <span className="font-medium">{author.name}</span>
  </span>
  <Link

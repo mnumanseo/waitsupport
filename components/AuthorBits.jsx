@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "./Icons";
 
 // Featured author pieces for guides (Approved Design v1 style,
 // initials circle, no image, no role line). `author` is the
@@ -11,12 +12,17 @@ function Initials({ initials, size = "md" }) {
  : size === "sm"
  ? "h-7 w-7 text-[10px]"
  : "h-11 w-11 text-sm";
+ const markCls = size === "lg" ? "h-9 w-9" : size === "sm" ? "h-5 w-5" : "h-7 w-7";
  return (
  <span
  aria-hidden="true"
  className={`inline-flex ${cls} shrink-0 items-center justify-center rounded-full bg-[#0C2D4D] font-bold tracking-wide text-white ring-2 ring-[#0E9488]/30`}
  >
- {initials}
+ {initials === "WS" ? (
+ <LogoMark className={markCls} variant="dark" aria-hidden="true" />
+ ) : (
+ initials
+ )}
  </span>
  );
 }

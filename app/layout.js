@@ -40,7 +40,7 @@ export const metadata = {
  // canonical instead, e.g. alternates: { canonical: "/privacy-policy" },
  // which Next.js resolves against metadataBase above. CMS pages
  // already do this through pageMetadata() in lib/languages.js.
- icons: { icon: "/favicon.svg" },
+ icons: { icon: "/favicon.svg", apple: "/apple-icon.svg" },
  robots: {
  index: false,
  follow: false,
