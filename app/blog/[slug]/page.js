@@ -245,8 +245,8 @@ export default async function BlogPostPage({ params }) {
 
  {/* Demo Approved Design v1 right sidebar widget: 3 sticky
  cards, stacks below the article on mobile. */}
- <aside aria-label="Guide sidebar" className="space-y-4 self-start">
- {toc.length > 0 && <nav aria-label="On this page" className="ws-card sticky top-[102px] z-10 hidden max-h-[calc(100vh-122px)] overflow-y-auto rounded-[20px] p-6 lg:block"><h2 className="text-lg font-bold text-[#0C2D4D]">On this page</h2><TocLinks toc={toc} /></nav>}
+ <aside aria-label="Guide sidebar" className="h-full"><div className="space-y-4 lg:sticky lg:top-[102px] lg:max-h-[calc(100vh-122px)] lg:overflow-y-auto lg:pr-1">
+ {toc.length > 0 && <nav aria-label="On this page" className="ws-card hidden rounded-[20px] p-6 lg:block"><h2 className="text-lg font-bold text-[#0C2D4D]">On this page</h2><TocLinks toc={toc} /></nav>}
  <div className="rounded-[20px] bg-[#0C2D4D] p-6 shadow-sm">
  <h2 className="text-lg font-bold text-white">{sidebar.heading}</h2>
  <p className="mt-2 text-[15px] leading-relaxed text-[#c9d9e6]">
@@ -323,7 +323,7 @@ export default async function BlogPostPage({ params }) {
  </p>
  )}
  </div>
- </aside>
+ </div></aside>
  </div>
  </section>
  </main>
