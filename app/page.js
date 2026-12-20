@@ -253,7 +253,7 @@ export default function HomePage() {
  </p>
  <div className="mt-6 flex flex-wrap gap-3">
  <Link
- href="/letter-generator?letter=school"
+ href="/letter-generator?letter=school#letter-tool"
  className="ws-btn ws-btn-primary"
  >
  Create my free SENCO Letter
@@ -313,7 +313,7 @@ export default function HomePage() {
  return (
  <Link
  key={card.id}
- href={`/letter-generator?letter=${card.id}`}
+ href={`/letter-generator?letter=${card.id}#letter-tool`}
  className="ws-card group flex h-full flex-col transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(12,45,77,0.12)]"
  >
  <span className="flex items-start justify-between gap-3">
@@ -468,7 +468,7 @@ export default function HomePage() {
  <ArrowRightIcon className="h-5 w-5" />
  </Link>
  <Link
- href="/letter-generator?letter=school"
+ href="/letter-generator?letter=school#letter-tool"
  className="ws-btn border border-white/40 text-white hover:border-white hover:bg-white/10"
  >
  Create my free SENCO Letter

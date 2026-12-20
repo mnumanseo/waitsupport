@@ -90,11 +90,11 @@ const DISPLAY_ITEMS = PACK_ITEMS.flatMap((rawItem) => {
 
 // Direct link to the tool for each piece.
 const TOOL_LINKS = {
- school: "/letter-generator?letter=school",
- workplace: "/letter-generator?letter=workplace",
- ehcp: "/letter-generator?letter=ehcp",
+ school: "/letter-generator?letter=school#letter-tool",
+ workplace: "/letter-generator?letter=workplace#letter-tool",
+ ehcp: "/letter-generator?letter=ehcp#letter-tool",
  "access-to-work": "/access-to-work-builder",
- followup: "/letter-generator?letter=followup",
+ followup: "/letter-generator?letter=followup#letter-tool",
  "evidence-diary": "/evidence-pack-builder",
  "meeting-script": "/evidence-pack-builder",
  "assessment-prep": "/evidence-pack-builder",
@@ -151,7 +151,7 @@ export default function PackPage() {
  </p>
  <p>Free. No sign-up needed. Download or copy your letter before you close the tab.</p>
  <p style={{ marginTop: "1rem" }}>
- <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+ <Link href="/letter-generator?letter=school#letter-tool" className="ws-btn ws-btn-primary">
  Start with my free School SENCO Letter
  </Link>
  </p>
@@ -326,7 +326,7 @@ export default function PackPage() {
  </li>
  </ul>
  <p style={{ marginTop: "1.25rem" }}>
- <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-navy">
+ <Link href="/letter-generator?letter=school#letter-tool" className="ws-btn ws-btn-navy">
  Start with the free School SENCO Letter
  </Link>{" "}
  <Link href="/evidence-pack-builder" className="ws-btn ws-btn-ghost">

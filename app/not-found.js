@@ -21,7 +21,7 @@ export default function NotFound() {
  </p>
  <p style={{ marginTop: "1.5rem", display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
  <Link href="/" className="ws-btn ws-btn-primary">Go to the homepage</Link>
- <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-ghost">
+ <Link href="/letter-generator?letter=school#letter-tool" className="ws-btn ws-btn-ghost">
  Free SENCO Letter
  </Link>
  <Link href="/blog" className="ws-btn ws-btn-ghost">Read the guides</Link>

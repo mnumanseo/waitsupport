@@ -105,7 +105,7 @@ export default function FaqsPage() {
  because support is based on need.
  </p>
  <p style={{ marginTop: "1rem" }}>
- <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+ <Link href="/letter-generator?letter=school#letter-tool" className="ws-btn ws-btn-primary">
  Get my free School SENCO Letter
  </Link>
  </p>

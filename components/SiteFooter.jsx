@@ -8,7 +8,7 @@ const COLUMNS = [
  {
  heading: "Tools",
  links: [
- { href: "/letter-generator", label: "Letter Generator" },
+ { href: "/letter-generator#letter-tool", label: "Letter Generator" },
  { href: "/evidence-pack-builder", label: "Evidence Pack Builder" },
  { href: "/access-to-work-builder", label: "Access to Work Builder" },
  { href: "/pack", label: "Support Pack" },

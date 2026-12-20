@@ -452,7 +452,7 @@ export default function AccessToWorkBuilderPage() {
  }}
  >
  <Link
- href="/letter-generator?letter=workplace"
+ href="/letter-generator?letter=workplace#letter-tool"
  className="ws-btn ws-btn-primary"
  >
  Build my Workplace Reasonable Adjustments Letter, free

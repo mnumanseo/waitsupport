@@ -145,7 +145,7 @@ export default function AboutUsPage() {
  <h2>How it works</h2>
  <p>
  Everything is free, with no sign-up. Use the{" "}
- <Link href="/letter-generator?letter=school">Letter Generator</Link> to make
+ <Link href="/letter-generator?letter=school#letter-tool">Letter Generator</Link> to make
  your School SENCO Letter. The <Link href="/pack">Support Pack</Link> adds nine
  pieces: the Workplace Reasonable Adjustments Letter, the EHCP Section 36
  Request Letter, the Access to Work Builder, the Follow-up Letter, the

@@ -132,7 +132,7 @@ export default async function BlogListPage() {
  is based on need, not a diagnosis.
  </p>
  <Link
- href="/letter-generator?letter=school"
+ href="/letter-generator?letter=school#letter-tool"
  className="ws-btn ws-btn-primary mt-6"
  >
  Get my free School SENCO Letter
