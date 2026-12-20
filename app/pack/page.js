@@ -142,19 +142,14 @@ export default function PackPage() {
  <p className="ws-lead">
  The School SENCO Letter is free for everyone. The Support Pack adds the letters
  and tools for school, work and assessment: support while you wait, not
- assessment-only. Free. Enter your email and tick consent to download.
+ assessment-only. Free. No sign-up needed.
  </p>
 
  <div className="ws-card" style={{ marginTop: "1.5rem" }}>
  <p className="ws-h2" style={{ marginTop: 0 }}>
  Free
  </p>
- <p>Free. Enter your email and tick consent to download.</p>
- <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
- Email delivery is not connected, so your email address is not
- sent or stored and no emails are sent. Download or copy your
- letter before you close the tab.
- </p>
+ <p>Free. No sign-up needed. Download or copy your letter before you close the tab.</p>
  <p style={{ marginTop: "1rem" }}>
  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
  Start with my free School SENCO Letter
@@ -261,9 +256,7 @@ export default function PackPage() {
  <p className="ws-eyebrow">After the free letter</p>
  <h2 className="ws-h2">What happens after you get the free letter</h2>
  <p>
- Email delivery is not connected, so no emails are sent and your
- email address is not sent or stored. Download or copy your
- letter before you close the tab.
+ Download or copy your letter before you close the tab. The words you type into your letter stay in your browser and are not stored by WaitSupport.
  </p>
  <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
  <article className="ws-card">
@@ -303,16 +296,15 @@ export default function PackPage() {
  <li className="ws-tick">
  <Tick />
  <span>
- <strong>Free.</strong> Enter your email and tick consent to
- download.
+ <strong>Free.</strong> No sign-up needed. Every letter and
+ tool opens straight away, and downloads work straight away.
  </span>
  </li>
  <li className="ws-tick">
  <Tick />
  <span>
- <strong>The email step stays in your browser.</strong> Email
- delivery is not connected, so your email address is not sent or
- stored and no emails are sent.
+ <strong>Made in your browser.</strong> The words you type
+ stay in your browser and are not stored by WaitSupport.
  </span>
  </li>
  <li className="ws-tick">

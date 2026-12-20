@@ -24,7 +24,7 @@ const FAQS = [
  },
  {
  q: "Is everything really free?",
- a: "Yes. Free. Enter your email and tick consent to download. Email delivery is not connected, so your email address is not sent or stored and no emails are sent. Download or copy your letter before you close the tab.",
+ a: "Yes. Every letter and tool is free, with no sign-up. Open the tool, tick what applies, then copy or download. Download or copy your letter before you close the tab.",
  },
  {
  q: "What is in the Support Pack?",
@@ -32,7 +32,7 @@ const FAQS = [
  },
  {
  q: "Is my data stored?",
- a: "No. The letters are made in your browser, on your own device. The words you type into your letter stay in your browser and are not stored by WaitSupport. Email delivery is not connected, so the email address you type to download a letter or tool is not sent or stored and no emails are sent. See our Privacy Policy for the full detail.",
+ a: "No. The letters are made in your browser, on your own device. The words you type into your letter stay in your browser and are not stored by WaitSupport. See our Privacy Policy for the full detail.",
  },
  {
  q: "Can I edit the letter?",
@@ -56,7 +56,7 @@ const FAQS = [
  },
  {
  q: "Do I need to create an account?",
- a: "No. There are no accounts on WaitSupport. You use the tools in your browser, download or copy your letter, and that is it. To download, you enter an email address and tick consent. Email delivery is not connected, so your email address is not sent or stored and no emails are sent.",
+ a: "No. There are no accounts on WaitSupport and no sign-up. You use the tools in your browser, download or copy your letter, and that is it."
  },
  {
  q: "Do I have to tell my employer I'm waiting for an assessment?",

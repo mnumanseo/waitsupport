@@ -21,37 +21,37 @@ export const dynamic = "force-dynamic";
 const BANNERS = {
  "sen-support-without-diagnosis": {
  heading: "Turn this into a letter to your child's school",
- line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO Letter. Free. Enter your email and tick consent to download.",
+ line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO Letter. Free. No sign-up needed.",
  buttonText: "Build my SENCO Letter",
  href: "/letter-generator?letter=school",
  },
  "what-to-do-if-school-says-no": {
  heading: "Turn this into a letter to your child's school",
- line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO Letter. Free. Enter your email and tick consent to download.",
+ line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO Letter. Free. No sign-up needed.",
  buttonText: "Build my SENCO Letter",
  href: "/letter-generator?letter=school",
  },
  "how-to-request-ehcp-assessment": {
  heading: "Write your EHCP assessment request",
- line: "Tick what applies to your child and build your EHCP Section 36 Request Letter online, ready to edit and download. Free. Enter your email and tick consent to download.",
+ line: "Tick what applies to your child and build your EHCP Section 36 Request Letter online, ready to edit and download. Free. No sign-up needed.",
  buttonText: "Build my EHCP request letter",
  href: "/letter-generator?letter=ehcp",
  },
  "workplace-reasonable-adjustments": {
  heading: "Ask for adjustments at work, in writing",
- line: "Tick the difficulties that apply, choose the adjustments that would help, and download your letter. Free. Enter your email and tick consent to download.",
+ line: "Tick the difficulties that apply, choose the adjustments that would help, and download your letter. Free. No sign-up needed.",
  buttonText: "Build my workplace letter",
  href: "/letter-generator?letter=workplace",
  },
  "access-to-work-adhd-autism-without-diagnosis": {
  heading: "Build your Access to Work wording online",
- line: "Tick the barriers that apply at work and turn them into clear wording for your application. Free. Enter your email and tick consent to download. The words you type into your wording stay in your browser and are not stored by WaitSupport.",
+ line: "Tick the barriers that apply at work and turn them into clear wording for your application. Free. No sign-up needed.",
  buttonText: "Build my Access to Work wording",
  href: "/access-to-work-builder",
  },
  "how-to-keep-an-evidence-diary": {
  heading: "Start your evidence diary",
- line: "Record what happened, what it affected and what helped, then use it in your letters and meetings. Free. Enter your email and tick consent to download.",
+ line: "Record what happened, what it affected and what helped, then use it in your letters and meetings. Free. No sign-up needed.",
  buttonText: "Open the Evidence Pack Builder",
  href: "/evidence-pack-builder",
  },

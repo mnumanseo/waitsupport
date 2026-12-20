@@ -61,7 +61,7 @@ on conflict (id) do nothing;
 -- ---------- variables ----------
 insert into variables (id, section_id, name, value_html, sort_order) values
 ('20000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'hero_heading', '<h1>Support First</h1>', 0),
-('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'hero_subtext', '<p>Waiting for an NHS autism or ADHD assessment? You do not need to wait for support. Get the School SENCO Letter and the Support Pack. Free. Enter your email and tick consent to download.</p>', 1),
+('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'hero_subtext', '<p>Waiting for an NHS autism or ADHD assessment? You do not need to wait for support. Get the School SENCO Letter and the Support Pack. Free. No sign-up needed.</p>', 1),
 ('20000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000002', 'how_step1_title', '<h2>1. Pick your letter</h2>', 0),
 ('20000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000002', 'how_step1_text', '<p>Choose the School SENCO Letter, the Support Pack, or the Evidence Pack Builder. Free.</p>', 1),
 ('20000000-0000-0000-0000-000000000005', '10000000-0000-0000-0000-000000000002', 'how_step2_title', '<h2>2. Answer a few plain questions</h2>', 2),
@@ -81,7 +81,7 @@ insert into variables (id, section_id, name, value_html, sort_order) values
 ('20000000-0000-0000-0000-000000000019', '10000000-0000-0000-0000-000000000011', 'faq_q2', '<h2>What does the free letter do?</h2>', 2),
 ('20000000-0000-0000-0000-000000000020', '10000000-0000-0000-0000-000000000011', 'faq_a2', '<p>The School SENCO Letter asks your child’s school for SEN support now, while you wait for an assessment. It asks for a meeting and a review date.</p>', 3),
 ('20000000-0000-0000-0000-000000000021', '10000000-0000-0000-0000-000000000012', 'hero_heading', '<h1>The Support Pack</h1>', 0),
-('20000000-0000-0000-0000-000000000022', '10000000-0000-0000-0000-000000000012', 'hero_subtext', '<p>Free. Enter your email and tick consent to download. Seven tools to help you ask for support while you wait for an autism or ADHD assessment.</p>', 1),
+('20000000-0000-0000-0000-000000000022', '10000000-0000-0000-0000-000000000012', 'hero_subtext', '<p>Free. No sign-up needed. Seven tools to help you ask for support while you wait for an autism or ADHD assessment.</p>', 1),
 ('20000000-0000-0000-0000-000000000023', '10000000-0000-0000-0000-000000000013', 'pack_contents', '<h2>What is in the pack</h2><ul><li>Workplace Reasonable Adjustments Letter</li><li>EHCP Section 36 Request Letter</li><li>Access to Work Builder</li><li>Follow-up Letter</li><li>Evidence Diary</li><li>School Meeting Script</li><li>Assessment Prep Checklist, Developmental Timeline and Documents Checklist</li></ul><p>The School SENCO Letter is Free, and it is not counted in the nine Support Pack pieces.</p>', 0),
 ('20000000-0000-0000-0000-000000000024', '10000000-0000-0000-0000-000000000014', 'hero_heading', '<h1>Evidence Pack Builder</h1>', 0),
 ('20000000-0000-0000-0000-000000000025', '10000000-0000-0000-0000-000000000014', 'hero_subtext', '<p>Build your evidence pack step by step: your diary, your timeline, and your documents checklist. That is everything to take to a meeting or an assessment.</p>', 1),

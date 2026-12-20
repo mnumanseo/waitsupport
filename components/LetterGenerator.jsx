@@ -3,13 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LETTER_TYPES, CONDITIONS, buildLetterBlocks, blocksToText } from "../lib/letters";
-import EmailGate, {
- isValidEmail,
- gateMessageFor,
+import {
  copyTextToClipboard,
  downloadPdfText,
  downloadWordText,
-} from "./EmailGate";
+} from "./DownloadHelpers";
 
 function formatDate(value) {
  if (!value) return "";
@@ -160,8 +158,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  const [difficulties, setDifficulties] = useState([]);
  const [adjustments, setAdjustments] = useState([]);
  const [details, setDetails] = useState({ ...EMPTY_DETAILS, date: todayISO() });
- const [email, setEmail] = useState("");
- const [consent, setConsent] = useState(false);
  const [status, setStatus] = useState("");
  const [previewUpdated, setPreviewUpdated] = useState(false);
  // Manual edits to preview blocks, keyed "letterType:blockId".
@@ -173,9 +169,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
 
  const previewRef = useRef(null);
  const stepsRef = useRef(null);
- const emailRef = useRef(null);
  const letterScrollRef = useRef(null);
- const [stepAttempted, setStepAttempted] = useState(false);
  // Child name/age and adult name are kept separately so a round
  // trip child -> workplace -> child restores them, while the
  // child's name never appears in the adult letter.
@@ -186,10 +180,8 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  const conditionData = CONDITIONS[condition] || CONDITIONS.autism;
  // Every letter (School SENCO Letter, Workplace Reasonable
  // Adjustments Letter, EHCP Section 36 Request Letter and
- // Follow-up Letter) is free. The full preview is always shown;
- // Copy, PDF and Word need the email and consent step.
- const emailValid = isValidEmail(email);
- const exportReady = emailValid && consent;
+ // Follow-up Letter) is free and open. The full preview is always
+ // shown, and Copy, PDF and Word work straight away.
 
  const generated = useMemo(() => {
  try {
@@ -256,18 +248,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  // eslint-disable-next-line react-hooks/exhaustive-deps
  }, [paramLetter]);
 
- // Once ready, no stale step error may remain beside the buttons.
- useEffect(() => {
- if (exportReady) {
- setStepAttempted(false);
- setStatus((prev) =>
- prev.startsWith("Please enter a valid email") ||
- prev.startsWith("Please tick the consent")
- ? ""
- : prev
- );
- }
- }, [exportReady]);
 
  function markUpdated() {
  setPreviewUpdated(true);
@@ -376,7 +356,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  }));
  setDifficulties(conditionData.difficulties.slice(0, 2).map((d) => d.id));
  setAdjustments(conditionData.adjustments.slice(0, 2));
- // The example never fills a fake email or consent.
  setStatus("Example details filled in. Change anything to match your own situation.");
  markUpdated();
  }
@@ -385,8 +364,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  setDetails({ ...EMPTY_DETAILS, date: todayISO() });
  setDifficulties([]);
  setAdjustments([]);
- setEmail("");
- setConsent(false);
  editsRef.current = {};
  setEdits({});
  setEditStarted(false);
@@ -426,13 +403,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  setStatus("The letter could not be built. Please check your choices.");
  return false;
  }
- if (!exportReady) {
- setStepAttempted(true);
- setStatus(gateMessageFor(email, consent));
- if (emailRef.current) emailRef.current.focus();
- return false;
- }
- setStepAttempted(false);
  return true;
  }
 
@@ -546,8 +516,8 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  <h2 className="ws-h2">Build your letter</h2>
  <p className="ws-lead">
  Tick what applies, add your details, and edit the letter in the live
- preview. Free. Enter your email and tick consent to download
- Copy, PDF and Word beside the preview.
+ preview. Free. No sign-up needed. Copy, PDF and Word are
+ beside the preview.
  The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
  </p>
 
@@ -590,7 +560,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  <span className="mt-1 block font-bold text-[#0C2D4D]">{LETTER_TITLES[t.id] || t.title}</span>
  <span className="mt-1 block text-sm text-slate-600">{t.audience}</span>
  <span className="mt-2 block text-sm font-medium text-slate-700">
- Free. Enter your email and tick consent to download.
+ Free. No sign-up needed.
  </span>
  </label>
  ))}
@@ -947,20 +917,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  </p>
  )}
 
- <div className="mt-5">
- <EmailGate
- idPrefix="ws"
- source={"letter-" + letterType}
- heading="Get your free download"
- what="Copy, PDF and Word for this letter"
- email={email}
- consent={consent}
- onEmailChange={setEmail}
- onConsentChange={setConsent}
- attempted={stepAttempted}
- inputRef={emailRef}
- />
- </div>
 
  <div className="mt-4 grid grid-cols-3 gap-2.5">
  {[
@@ -969,42 +925,22 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  { label: "Word", onClick: handleDownloadWord, icon: DownloadIcon },
  ].map((btn) => {
  const BtnIcon = btn.icon;
- const notReady = !exportReady;
  return (
  <button
  key={btn.label}
  type="button"
  onClick={btn.onClick}
- aria-disabled={notReady}
- title={
- notReady
- ? "Enter your email and tick consent to download"
- : undefined
- }
  className={
  "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
- (notReady
- ? "cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500 shadow-none hover:bg-slate-100"
- : btn.primary
- ? "ws-btn-primary"
- : "ws-btn-navy")
+ (btn.primary ? "ws-btn-primary" : "ws-btn-navy")
  }
  >
- {notReady ? (
- <LockIcon className="h-4 w-4 shrink-0" />
- ) : (
  <BtnIcon className="h-4 w-4 shrink-0" />
- )}
  {btn.label}
  </button>
  );
  })}
  </div>
- {!exportReady && (
- <p className="mt-2 text-center text-xs font-medium text-slate-500">
- Enter your email and tick consent above to download.
- </p>
- )}
 
  <div aria-live="polite" role="status">
  {status && (

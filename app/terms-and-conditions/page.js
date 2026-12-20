@@ -22,10 +22,7 @@ export default function TermsPage() {
 
  <h2>Everything is free</h2>
  <p>
- Every letter and tool on WaitSupport is free, behind a short email and consent
- step. Email delivery is not connected, so your address is not sent to us or
- stored by us, the consent you give is not sent to us or recorded by us, and no
- emails are sent. Both only open the tool in your browser.
+ Every letter and tool on WaitSupport is free, with no sign-up and no account.
  Download or copy your letter before you close the tab. See our{" "}
  <Link href="/privacy-policy">Privacy Policy</Link> for how your information is handled.
  </p>

@@ -99,7 +99,7 @@ const STEPS = [
  {
  icon: MailIcon,
  title: "Choose your letter",
- line: "Pick the letter you need. Every letter is free. Enter your email and tick consent to download.",
+ line: "Pick the letter you need. Every letter is free. No sign-up needed.",
  },
  {
  icon: ChecklistIcon,
@@ -192,7 +192,7 @@ const FAQ_PREVIEW = [
  },
  {
  q: "Is everything really free?",
- a: "Yes. Free. Enter your email and tick consent to download. Email delivery is not connected, so your email address is not sent or stored and no emails are sent. Copy or download before you close the tab.",
+ a: "Yes. Every letter and tool is free, with no sign-up. Copy or download before you close the tab.",
  },
 ];
 
@@ -475,9 +475,7 @@ export default function HomePage() {
  </Link>
  </div>
  <p className="mt-4 text-sm text-slate-400">
- Free. Enter your email and tick consent to download. Email
- delivery is not connected, so your email address is not sent
- or stored and no emails are sent. The words you type into your letter stay in your browser and are not stored by WaitSupport.
+ Free. No sign-up needed. The words you type into your letter stay in your browser and are not stored by WaitSupport. Copy or download your letter before you close the tab.
  </p>
  </div>
  <div className="rounded-2xl border border-white/10 bg-white/5 p-6">

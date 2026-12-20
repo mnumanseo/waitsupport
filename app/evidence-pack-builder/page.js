@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import EmailGate, {
- isValidEmail,
- gateMessageFor,
+import { useState } from "react";
+import {
  copyTextToClipboard,
  downloadPdfText,
  downloadWordText,
-} from "../../components/EmailGate";
+} from "../../components/DownloadHelpers";
 import {
  DIARY_HINTS,
  DIARY_EXAMPLE,
@@ -21,15 +19,6 @@ import {
 
 const DIARY_COLUMNS = ["When", "Where", "What happened", "What it affected", "What helped"];
 
-function LockIcon() {
- return (
- <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ verticalAlign: "-2px", marginRight: "0.4rem" }}>
- <rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="2" />
- <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2" />
- <circle cx="12" cy="15" r="1.6" fill="currentColor" />
- </svg>
- );
-}
 
 function Tick() {
  return (
@@ -46,14 +35,8 @@ export default function EvidencePackBuilderPage() {
  const [entry, setEntry] = useState({ when: "", where: "", what: "", affected: "", helped: "" });
  const [rows, setRows] = useState([]);
  const [entryError, setEntryError] = useState("");
- const [email, setEmail] = useState("");
- const [consent, setConsent] = useState(false);
- const [stepAttempted, setStepAttempted] = useState(false);
  const [exportStatus, setExportStatus] = useState("");
  const [followUpEmail, setFollowUpEmail] = useState(MEETING_SCRIPT.afterMeeting.template);
- const gateRef = useRef(null);
- const emailRef = useRef(null);
- const exportReady = isValidEmail(email) && consent;
  const [timelineAnswers, setTimelineAnswers] = useState({});
  const [documentsChecked, setDocumentsChecked] = useState({});
  const [assessmentChecked, setAssessmentChecked] = useState({});
@@ -97,23 +80,8 @@ export default function EvidencePackBuilderPage() {
 
  // Every export on this page (diary, meeting replies, follow-up
  // email, Access to Work answers and the whole evidence pack) is
- // free after the email and consent step, in the browser.
- function guardExport() {
- if (exportReady) {
- setStepAttempted(false);
- return true;
- }
- setStepAttempted(true);
- setExportStatus(gateMessageFor(email, consent));
- if (gateRef.current) {
- gateRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
- }
- if (emailRef.current) emailRef.current.focus({ preventScroll: true });
- return false;
- }
-
+ // free and open, in the browser.
  async function copyExport(text, doneMessage) {
- if (!guardExport()) return;
  const ok = await copyTextToClipboard(text);
  setExportStatus(
  ok
@@ -123,7 +91,6 @@ export default function EvidencePackBuilderPage() {
  }
 
  async function pdfExport(text, filename, doneMessage) {
- if (!guardExport()) return;
  try {
  await downloadPdfText(text, filename);
  setExportStatus(doneMessage);
@@ -133,7 +100,6 @@ export default function EvidencePackBuilderPage() {
  }
 
  async function wordExport(text, filenameBase, doneMessage) {
- if (!guardExport()) return;
  const kind = await downloadWordText(text, filenameBase);
  setExportStatus(
  kind === "docx"
@@ -227,44 +193,29 @@ export default function EvidencePackBuilderPage() {
  }
 
  function exportButtons({ text, filenameBase, label }) {
- const notReady = !exportReady;
  const btnClass = (kind) =>
- "ws-btn " +
- (notReady
- ? "ws-btn-ghost"
- : kind === "copy"
- ? "ws-btn-primary"
- : "ws-btn-navy");
+ "ws-btn " + (kind === "copy" ? "ws-btn-primary" : "ws-btn-navy");
  return (
  <span style={{ display: "inline-flex", flexWrap: "wrap", gap: "0.75rem" }}>
  <button
  type="button"
  className={btnClass("copy")}
- aria-disabled={notReady}
- title={notReady ? "Enter your email and tick consent to download" : undefined}
  onClick={() => copyExport(text(), label + " copied to your clipboard.")}
  >
- {notReady && <LockIcon />}
  {`Copy ${label === "Access to Work answers" ? label : label.toLowerCase()}`}
  </button>
  <button
  type="button"
  className={btnClass("pdf")}
- aria-disabled={notReady}
- title={notReady ? "Enter your email and tick consent to download" : undefined}
  onClick={() => pdfExport(text(), filenameBase + ".pdf", label + " PDF downloaded.")}
  >
- {notReady && <LockIcon />}
  Download PDF
  </button>
  <button
  type="button"
  className={btnClass("word")}
- aria-disabled={notReady}
- title={notReady ? "Enter your email and tick consent to download" : undefined}
  onClick={() => wordExport(text(), filenameBase, label + " Word document downloaded.")}
  >
- {notReady && <LockIcon />}
  Download Word
  </button>
  </span>
@@ -343,26 +294,11 @@ export default function EvidencePackBuilderPage() {
  </div>
  </nav>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- <strong>Free.</strong> Enter your email and tick consent to
- download every export on this page: the diary, meeting
+ <strong>Free.</strong> No sign-up needed. Every export on
+ this page works straight away: the diary, meeting
  replies, the follow-up email, Access to Work answers and the
  whole evidence pack.
  </p>
- <div ref={gateRef} style={{ marginTop: "1rem", scrollMarginTop: "6rem" }}>
- <EmailGate
- idPrefix="ws-evidence"
- source="evidence-pack-builder"
- heading="Get your free download"
- storedWhat="notes"
- what="Copy, PDF and Word for the diary, meeting replies, follow-up email and evidence pack"
- email={email}
- consent={consent}
- onEmailChange={setEmail}
- onConsentChange={setConsent}
- attempted={stepAttempted}
- inputRef={emailRef}
- />
- </div>
  <p style={{ marginTop: "1rem", display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
  {exportButtons({ text: evidencePackText, filenameBase: "evidence-pack", label: "Evidence pack" })}
  </p>
@@ -534,8 +470,7 @@ export default function EvidencePackBuilderPage() {
  {exportButtons({ text: diaryText, filenameBase: "evidence-diary", label: "Diary" })}
  </p>
  <p>
- Diary copy, PDF and Word are free. Enter your email and tick
- consent at the top of this page to download.
+ Diary copy, PDF and Word are free, with no sign-up.
  Your entries are exported exactly as you typed them.
  </p>
 
@@ -735,8 +670,8 @@ export default function EvidencePackBuilderPage() {
  <div className="ws-card" style={{ marginTop: "2rem", textAlign: "center" }}>
  <h2 className="ws-h2" style={{ marginTop: 0 }}>Everything here is free</h2>
  <p>
- Free. Enter your email and tick consent to download your
- evidence pack above, then build a letter or your Access to
+ Free. No sign-up needed. Download your evidence pack
+ above, then build a letter or your Access to
  Work wording.
  </p>
  <p style={{ marginTop: "1rem" }}>

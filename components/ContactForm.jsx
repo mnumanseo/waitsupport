@@ -22,7 +22,7 @@ export default function ContactForm() {
  }
  setError("");
  setNotice(
- "Your message has not been sent. This form is not connected, so nothing you type here is sent or stored and no emails are sent."
+ "Your message has not been sent. This form is not connected, so nothing you type here is sent or stored."
  );
  }
 
@@ -53,7 +53,7 @@ export default function ContactForm() {
  )}
  <button type="submit" className="ws-btn ws-btn-primary">Check message</button>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- This form is not connected; nothing you type here is sent or stored and no emails are sent.
+ This form is not connected; nothing you type here is sent or stored.
  </p>
  </form>
  );

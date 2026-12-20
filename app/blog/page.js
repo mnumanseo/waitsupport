@@ -128,7 +128,7 @@ export default async function BlogListPage() {
  <div className="ws-card mt-10 p-6 text-center sm:p-8">
  <h2 className="ws-h2">Need to ask for support now?</h2>
  <p className="ws-lead mx-auto mt-3 max-w-xl">
- Free. Enter your email and tick consent to download. Support
+ Free. No sign-up needed. Support
  is based on need, not a diagnosis.
  </p>
  <Link

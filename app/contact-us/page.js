@@ -5,7 +5,7 @@ export const metadata = {
  alternates: { canonical: "/contact-us" },
  title: "Contact Us | WaitSupport",
  description:
- "Contact page for WaitSupport. The form is not connected: nothing you type here is sent or stored, and no emails are sent. We cannot give legal or medical advice.",
+ "Contact page for WaitSupport. The form is not connected: nothing you type here is sent or stored. We cannot give legal or medical advice.",
 };
 
 // The form is a client component that never submits anywhere:
@@ -47,7 +47,7 @@ export default function ContactUsPage() {
  first. We cannot act urgently.
  </p>
  <p className="ws-notice ws-notice-amber">
- This form is not connected: nothing you type here is sent or stored, and no emails are sent.
+ This form is not connected: nothing you type here is sent or stored.
  </p>
  <h2>What this page is for</h2>
  <ul>

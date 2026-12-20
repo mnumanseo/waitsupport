@@ -7,7 +7,7 @@ export const metadata = {
  alternates: { canonical: "/letter-generator" },
  title: "Letter Generator | WaitSupport",
  description:
- "Create a support letter while you wait for an autism or ADHD assessment. Free. Enter your email and tick consent to download. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
+ "Create a support letter while you wait for an autism or ADHD assessment. Free. No sign-up needed. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
 };
 
 const VALID_LETTERS = ["school", "workplace", "ehcp", "followup"];
@@ -118,7 +118,7 @@ export default function LetterGeneratorPage({ searchParams }) {
  <h1 className="ws-h1 mt-3">Create your letter here</h1>
  <p className="ws-lead mt-4">
  Choose a letter, tick what applies, edit your own details, then
- copy or download it. {"Every letter is free. Enter your email and tick consent, then use Copy, PDF or Word beside the preview to download it."}
+ copy or download it. {"Every letter is free. No sign-up needed. Use Copy, PDF or Word beside the preview to download it."}
  The letters are the School SENCO Letter, Workplace Reasonable
  Adjustments Letter, EHCP Section 36 Request Letter and
  Follow-up Letter.
@@ -213,12 +213,10 @@ export default function LetterGeneratorPage({ searchParams }) {
  </div>
 
  <p className="ws-muted mt-8 max-w-4xl">
- Free. Enter your email and tick consent to download. The
+ Free. No sign-up needed. The
  School SENCO Letter, Workplace Reasonable Adjustments Letter,
  EHCP Section 36 Request Letter and Follow-up Letter are all
- free in the Letter Generator above. Email delivery is not
- connected, so your email address is not sent or stored and no
- emails are sent. The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
+ free in the Letter Generator above. The words you type into your letter stay in your browser and are not stored by WaitSupport. Download or copy your letter before closing this tab.
  </p>
  </section>
  </main>

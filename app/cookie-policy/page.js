@@ -34,7 +34,7 @@ export default function CookiePolicyPage() {
  <h2>Analytics: none yet</h2>
  <p>
  We do not currently use any analytics or tracking on this site. If analytics is added in
- future, this policy will be updated first to name it, and consent will be asked for
+ future, this policy will be updated first to name it, and we will ask you first
  where the law requires it.
  </p>
 

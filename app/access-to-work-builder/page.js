@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
-import EmailGate, {
- isValidEmail,
- gateMessageFor,
+import { useMemo, useState } from "react";
+import {
  copyTextToClipboard,
  downloadPdfText,
  downloadWordText,
-} from "../../components/EmailGate";
+} from "../../components/DownloadHelpers";
 
 // Example difficulties from the Access to Work guide draft
 // (example difficulties section). Each tick turns into barrier /
@@ -122,15 +120,6 @@ const BARRIER_GROUPS = [
 
 const ALL_ITEMS = BARRIER_GROUPS.flatMap((g) => g.items);
 
-function LockIcon() {
- return (
- <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ verticalAlign: "-2px", marginRight: "0.4rem" }}>
- <rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="2" />
- <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2" />
- <circle cx="12" cy="15" r="1.6" fill="currentColor" />
- </svg>
- );
-}
 
 export default function AccessToWorkBuilderPage() {
  const [condition, setCondition] = useState("both");
@@ -141,14 +130,8 @@ export default function AccessToWorkBuilderPage() {
  // wording; once edited, ticks no longer overwrite the text
  // until the user chooses to rebuild it.
  const [editedText, setEditedText] = useState(null);
- const [email, setEmail] = useState("");
- const [consent, setConsent] = useState(false);
- const [stepAttempted, setStepAttempted] = useState(false);
  const [status, setStatus] = useState("");
- const gateRef = useRef(null);
- const emailRef = useRef(null);
 
- const exportReady = isValidEmail(email) && consent;
  const visibleGroups = BARRIER_GROUPS.filter(
  (g) => condition === "both" || g.id === condition
  );
@@ -191,22 +174,7 @@ export default function AccessToWorkBuilderPage() {
  }
  }
 
- function guardExport() {
- if (exportReady) {
- setStepAttempted(false);
- return true;
- }
- setStepAttempted(true);
- setStatus(gateMessageFor(email, consent));
- if (gateRef.current) {
- gateRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
- }
- if (emailRef.current) emailRef.current.focus({ preventScroll: true });
- return false;
- }
-
  async function handleCopy() {
- if (!guardExport()) return;
  const ok = await copyTextToClipboard(previewText);
  setStatus(
  ok
@@ -216,7 +184,6 @@ export default function AccessToWorkBuilderPage() {
  }
 
  async function handlePdf() {
- if (!guardExport()) return;
  try {
  await downloadPdfText(previewText, "access-to-work-wording.pdf");
  setStatus("PDF downloaded.");
@@ -226,7 +193,6 @@ export default function AccessToWorkBuilderPage() {
  }
 
  async function handleWord() {
- if (!guardExport()) return;
  const kind = await downloadWordText(previewText, "access-to-work-wording");
  setStatus(
  kind === "docx"
@@ -247,7 +213,6 @@ export default function AccessToWorkBuilderPage() {
  ? "border-[#0E9488] bg-teal-50 font-medium text-[#0C2D4D]"
  : "border-slate-200 bg-white text-slate-800 hover:border-teal-300");
 
- const notReady = !exportReady;
 
  return (
  <main className="ws-container">
@@ -280,7 +245,7 @@ export default function AccessToWorkBuilderPage() {
  </Link>.
  </p>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- {"Free. Enter your email and tick consent, then use Copy, PDF or Word beside the preview to download your wording."} Describe a
+ {"Free. No sign-up needed. Use Copy, PDF or Word beside the preview to download your wording."} Describe a
  harder day, not your best day. If you cope by
  working late, skipping breaks or spending the weekend recovering,
  write that down. The effort counts, not just the result.
@@ -430,21 +395,6 @@ export default function AccessToWorkBuilderPage() {
  </p>
  )}
 
- <div ref={gateRef} className="mt-5" style={{ scrollMarginTop: "6rem" }}>
- <EmailGate
- idPrefix="ws-atw"
- source="access-to-work-builder"
- heading="Get your free download"
- storedWhat="wording"
- what="Copy, PDF and Word for your Access to Work wording"
- email={email}
- consent={consent}
- onEmailChange={setEmail}
- onConsentChange={setConsent}
- attempted={stepAttempted}
- inputRef={emailRef}
- />
- </div>
 
  <div className="mt-4 grid grid-cols-3 gap-2.5">
  {[
@@ -456,31 +406,15 @@ export default function AccessToWorkBuilderPage() {
  key={btn.label}
  type="button"
  onClick={btn.onClick}
- aria-disabled={notReady}
- title={
- notReady
- ? "Enter your email and tick consent to download"
- : undefined
- }
  className={
  "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
- (notReady
- ? "cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500 shadow-none hover:bg-slate-100"
- : btn.primary
- ? "ws-btn-primary"
- : "ws-btn-navy")
+ (btn.primary ? "ws-btn-primary" : "ws-btn-navy")
  }
  >
- {notReady && <LockIcon />}
  {btn.label}
  </button>
  ))}
  </div>
- {notReady && (
- <p className="mt-2 text-center text-xs font-medium text-slate-500">
- Enter your email and tick consent above to download.
- </p>
- )}
  <div aria-live="polite" role="status">
  {status && <p className="ws-notice mt-3 text-sm">{status}</p>}
  </div>
