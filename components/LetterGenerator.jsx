@@ -278,7 +278,6 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  setDifficulties([]);
  setAdjustments([]);
  }
- setStepAttempted(false);
  setLetterType(id);
  if (letterScrollRef.current) letterScrollRef.current.scrollTop = 0;
  if (id === "workplace") setForWho("adult");
