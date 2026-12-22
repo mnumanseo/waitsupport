@@ -95,11 +95,11 @@ const TOOL_LINKS = {
  ehcp: "/letter-generator?letter=ehcp#letter-tool",
  "access-to-work": "/access-to-work-builder",
  followup: "/letter-generator?letter=followup#letter-tool",
- "evidence-diary": "/evidence-pack-builder",
- "meeting-script": "/evidence-pack-builder",
- "assessment-prep": "/evidence-pack-builder",
- "developmental-timeline": "/evidence-pack-builder",
- "documents-checklist": "/evidence-pack-builder",
+ "evidence-diary": "/evidence-pack-builder#evidence-diary",
+ "meeting-script": "/evidence-pack-builder#school-meeting-script",
+ "assessment-prep": "/evidence-pack-builder#assessment-prep",
+ "developmental-timeline": "/evidence-pack-builder#developmental-timeline",
+ "documents-checklist": "/evidence-pack-builder#documents-checklist",
 };
 
 function Tick() {

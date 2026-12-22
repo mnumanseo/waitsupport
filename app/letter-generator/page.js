@@ -118,8 +118,7 @@ export default function LetterGeneratorPage({ searchParams }) {
  <h1 className="ws-h1 mt-3">Create your letter here</h1>
  <p className="ws-lead mt-4">
  Choose a letter, tick what applies, edit your own details, then
- copy or download it. {"Every letter is free. No sign-up needed. Use Copy, PDF or Word beside the preview to download it."}
- The letters are the School SENCO Letter, Workplace Reasonable
+ copy or download it.{" "}{"Every letter is free. No sign-up needed. Use Copy, PDF or Word beside the preview to download it."}{" "}The letters are the School SENCO Letter, Workplace Reasonable
  Adjustments Letter, EHCP Section 36 Request Letter and
  Follow-up Letter.
  </p>

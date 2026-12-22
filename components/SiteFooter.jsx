@@ -94,7 +94,7 @@ export default function SiteFooter() {
  request by making it clear, specific, and written down.
  </p>
  <p className="mt-3 text-slate-400">
- © {new Date().getFullYear()} WaitSupport: Support First
+ {`© ${new Date().getFullYear()} WaitSupport: Support First`}
  </p>
  </div>
  </div>
