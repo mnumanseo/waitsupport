@@ -185,9 +185,7 @@ export default function EvidencePackBuilderPage() {
  });
  parts.push(
  "",
- ACCESS_TO_WORK.note,
- "",
- "This is general information, not legal or medical advice."
+ ACCESS_TO_WORK.note
  );
  return parts.join("\n");
  }

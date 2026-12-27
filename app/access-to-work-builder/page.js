@@ -234,7 +234,7 @@ export default function AccessToWorkBuilderPage() {
  support wording you can edit and copy into your application.
  </p>
  <p style={{ marginTop: "0.75rem" }}>
- <strong>Who can apply:</strong> you must be 16 or over, in paid
+ <strong>Who can apply:</strong>{" "}you must be 16 or over, in paid
  work or due to start or return to paid work within 12 weeks,
  and living in England, Scotland or Wales. You do not need a
  diagnosis. Northern Ireland has a different scheme. This
