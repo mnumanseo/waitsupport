@@ -57,15 +57,7 @@ export default function SiteHeader() {
  aria-label="WaitSupport: Support First, home"
  onClick={() => setOpen(false)}
  >
- <LogoMark className="h-11 w-11" />
- <span className="leading-tight">
- <span className="block text-xl font-bold tracking-tight text-[#0C2D4D]">
- WaitSupport
- </span>
- <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#0E9488]">
- Support First
- </span>
- </span>
+ <img src="/logo.svg" alt="WaitSupport: Support First" className="h-11 w-auto" />
  </Link>
 
  <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">

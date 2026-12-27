@@ -49,15 +49,7 @@ export default function SiteFooter() {
  className="inline-flex items-center gap-3"
  aria-label="WaitSupport: Support First, home"
  >
- <LogoMark className="h-11 w-11" variant="dark" />
- <span className="leading-tight">
- <span className="block text-xl font-bold tracking-tight text-white">
- WaitSupport
- </span>
- <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-teal-300">
- Support First
- </span>
- </span>
+ <img src="/logo-dark.svg" alt="WaitSupport: Support First" className="h-11 w-auto" />
  </Link>
  <p className="mt-4 max-w-sm text-[15px] leading-relaxed">
  Support letters while you wait for an autism or ADHD assessment.

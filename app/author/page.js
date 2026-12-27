@@ -36,7 +36,7 @@ export default async function AuthorPage() {
  className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#0C2D4D] text-lg font-bold tracking-wide text-white ring-2 ring-[#0E9488]/30"
  >
  {author.author_initials === "WS" ? (
- <LogoMark className="h-10 w-10" variant="dark" aria-hidden="true" />
+ <img src="/favicon.svg" alt="" className="h-10 w-10" />
  ) : (
  author.author_initials
  )}

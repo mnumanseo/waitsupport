@@ -19,7 +19,7 @@ function Initials({ initials, size = "md" }) {
  className={`inline-flex ${cls} shrink-0 items-center justify-center rounded-full bg-[#0C2D4D] font-bold tracking-wide text-white ring-2 ring-[#0E9488]/30`}
  >
  {initials === "WS" ? (
- <LogoMark className={markCls} variant="dark" aria-hidden="true" />
+ <img src="/favicon.svg" alt="" className={markCls} />
  ) : (
  initials
  )}
