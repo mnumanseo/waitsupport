@@ -23,6 +23,8 @@ import {
 } from "../components/Icons";
 
 export const metadata = {
+ openGraph: { title: "SENCO, EHCP and Workplace Support Letters | WaitSupport", description: "Free SENCO, EHCP, workplace adjustments and Access to Work letters for ADHD and autism while you wait for assessment. Build, edit, download. No sign-up.", url: "https://waitsupport.co.uk", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "SENCO, EHCP and Workplace Support Letters | WaitSupport", description: "Free SENCO, EHCP, workplace adjustments and Access to Work letters for ADHD and autism while you wait for assessment. Build, edit, download. No sign-up.", images: ["https://waitsupport.co.uk/og-image.svg"] },
  alternates: { canonical: "/" },
  title: "SENCO, EHCP and Workplace Support Letters | WaitSupport",
  description: "Free SENCO, EHCP, workplace adjustments and Access to Work letters for ADHD and autism while you wait for assessment. Build, edit, download. No sign-up.",

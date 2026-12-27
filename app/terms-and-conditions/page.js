@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 export const metadata = {
+ openGraph: { title: "Terms and Conditions | WaitSupport Letters and Tools", description: "The terms for using WaitSupport free letters and tools, including what the templates can and cannot do and why you should check wording before sending.", url: "https://waitsupport.co.uk/terms-and-conditions", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Terms and Conditions | WaitSupport Letters and Tools", description: "The terms for using WaitSupport free letters and tools, including what the templates can and cannot do and why you should check wording before sending.", images: ["https://waitsupport.co.uk/og-image.svg"] },
  title: "Terms and Conditions | WaitSupport Letters and Tools",
  description: "The terms for using WaitSupport free letters and tools, including what the templates can and cannot do and why you should check wording before sending.",
  alternates: { canonical: "/terms-and-conditions" },

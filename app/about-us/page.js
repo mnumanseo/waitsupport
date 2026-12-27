@@ -2,6 +2,8 @@ import Link from "next/link";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
+ openGraph: { title: "About WaitSupport | ADHD and Autism Support Letters", description: "WaitSupport makes free, needs-led letters and tools for people waiting for ADHD and autism assessment, so support at school and work can start now.", url: "https://waitsupport.co.uk/about-us", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "About WaitSupport | ADHD and Autism Support Letters", description: "WaitSupport makes free, needs-led letters and tools for people waiting for ADHD and autism assessment, so support at school and work can start now.", images: ["https://waitsupport.co.uk/og-image.svg"] },
  alternates: { canonical: "/about-us" },
  title: "About WaitSupport | ADHD and Autism Support Letters",
  description: "WaitSupport makes free, needs-led letters and tools for people waiting for ADHD and autism assessment, so support at school and work can start now.",

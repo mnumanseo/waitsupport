@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
  const page = await getPageBySlug("blog").catch(() => null);
- return { alternates: { canonical: "/blog" }, title: "ADHD and Autism Support Guides While You Wait | WaitSupport", description: "Plain English guides for ADHD and autism support at school and work while you wait for assessment, with free letters and tools you can use straight away." };
+ return { alternates: { canonical: "/blog" }, title: "ADHD and Autism Support Guides While You Wait | WaitSupport", description: "Plain English guides for ADHD and autism support at school and work while you wait for assessment, with free letters and tools you can use straight away.", openGraph: { title: "ADHD and Autism Support Guides While You Wait | WaitSupport", description: "Plain English guides for ADHD and autism support at school and work while you wait for assessment, with free letters and tools you can use straight away.", url: "https://waitsupport.co.uk/blog", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", title: "ADHD and Autism Support Guides While You Wait | WaitSupport", description: "Plain English guides for ADHD and autism support at school and work while you wait for assessment, with free letters and tools you can use straight away.", images: ["https://waitsupport.co.uk/og-image.svg"] } };
 }
 function plain(html, fallback) { const text = String(html || "").replace(/<[^>]*>/g, "").trim(); return text || fallback; }
 

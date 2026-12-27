@@ -1,4 +1,6 @@
 export const metadata = {
+ openGraph: { title: "Privacy Policy | WaitSupport Support Letters and Tools", description: "How WaitSupport handles your information: no sign-up, letters made in your browser, typed words not stored, and no analytics or tracking cookies.", url: "https://waitsupport.co.uk/privacy-policy", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Privacy Policy | WaitSupport Support Letters and Tools", description: "How WaitSupport handles your information: no sign-up, letters made in your browser, typed words not stored, and no analytics or tracking cookies.", images: ["https://waitsupport.co.uk/og-image.svg"] },
  title: "Privacy Policy | WaitSupport Support Letters and Tools",
  description: "How WaitSupport handles your information: no sign-up, letters made in your browser, typed words not stored, and no analytics or tracking cookies.",
  alternates: { canonical: "/privacy-policy" },

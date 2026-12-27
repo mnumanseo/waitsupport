@@ -1,4 +1,6 @@
 export const metadata = {
+ openGraph: { title: "Disclaimer: General Information Only | WaitSupport", description: "WaitSupport gives general information, not legal or medical advice. Read what our ADHD and autism support letters and guides can and cannot do.", url: "https://waitsupport.co.uk/disclaimer", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Disclaimer: General Information Only | WaitSupport", description: "WaitSupport gives general information, not legal or medical advice. Read what our ADHD and autism support letters and guides can and cannot do.", images: ["https://waitsupport.co.uk/og-image.svg"] },
  alternates: { canonical: "/disclaimer" },
  title: "Disclaimer: General Information Only | WaitSupport",
  description: "WaitSupport gives general information, not legal or medical advice. Read what our ADHD and autism support letters and guides can and cannot do.",
