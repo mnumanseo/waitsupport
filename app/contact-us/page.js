@@ -2,8 +2,8 @@ import ContactForm from "@/components/ContactForm";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
- openGraph: { title: "Contact WaitSupport About Support Letters and Tools", description: "What this contact page is for, what WaitSupport cannot do, and where to get urgent SEN help from SENDIASS or IPSEA while the form is not connected yet.", url: "https://waitsupport.co.uk/contact-us", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Contact WaitSupport About Support Letters and Tools", description: "What this contact page is for, what WaitSupport cannot do, and where to get urgent SEN help from SENDIASS or IPSEA while the form is not connected yet.", images: ["https://waitsupport.co.uk/og-image.svg"] },
+ openGraph: { title: "Contact WaitSupport About Support Letters and Tools", description: "What this contact page is for, what WaitSupport cannot do, and where to get urgent SEN help from SENDIASS or IPSEA while the form is not connected yet.", url: "https://waitsupport.co.uk/contact-us", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Contact WaitSupport About Support Letters and Tools", description: "What this contact page is for, what WaitSupport cannot do, and where to get urgent SEN help from SENDIASS or IPSEA while the form is not connected yet.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/contact-us" },
  title: "Contact WaitSupport About Support Letters and Tools",
  description: "What this contact page is for, what WaitSupport cannot do, and where to get urgent SEN help from SENDIASS or IPSEA while the form is not connected yet.",

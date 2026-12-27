@@ -5,8 +5,8 @@ import { siteUrl } from "../../lib/site-url";
 import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
 export const metadata = {
- openGraph: { title: "Free ADHD and Autism Support Pack Tools | WaitSupport", description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.", url: "https://waitsupport.co.uk/pack", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Free ADHD and Autism Support Pack Tools | WaitSupport", description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.", images: ["https://waitsupport.co.uk/og-image.svg"] },
+ openGraph: { title: "Free ADHD and Autism Support Pack Tools | WaitSupport", description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.", url: "https://waitsupport.co.uk/pack", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Free ADHD and Autism Support Pack Tools | WaitSupport", description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/pack" },
  title: "Free ADHD and Autism Support Pack Tools | WaitSupport",
  description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.",

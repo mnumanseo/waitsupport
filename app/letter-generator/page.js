@@ -5,8 +5,8 @@ import LetterGenerator from "../../components/LetterGenerator";
 import { CheckIcon, ScaleIcon } from "../../components/Icons";
 
 export const metadata = {
- openGraph: { title: "Free SENCO, EHCP and Workplace Letters | WaitSupport", description: "Build a free SENCO, EHCP, workplace adjustments or follow-up letter for ADHD and autism. Tick what applies, edit the wording and download. No sign-up.", url: "https://waitsupport.co.uk/letter-generator", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Free SENCO, EHCP and Workplace Letters | WaitSupport", description: "Build a free SENCO, EHCP, workplace adjustments or follow-up letter for ADHD and autism. Tick what applies, edit the wording and download. No sign-up.", images: ["https://waitsupport.co.uk/og-image.svg"] },
+ openGraph: { title: "Free SENCO, EHCP and Workplace Letters | WaitSupport", description: "Build a free SENCO, EHCP, workplace adjustments or follow-up letter for ADHD and autism. Tick what applies, edit the wording and download. No sign-up.", url: "https://waitsupport.co.uk/letter-generator", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Free SENCO, EHCP and Workplace Letters | WaitSupport", description: "Build a free SENCO, EHCP, workplace adjustments or follow-up letter for ADHD and autism. Tick what applies, edit the wording and download. No sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/letter-generator" },
  title: "Free SENCO, EHCP and Workplace Letters | WaitSupport",
  description: "Build a free SENCO, EHCP, workplace adjustments or follow-up letter for ADHD and autism. Tick what applies, edit the wording and download. No sign-up.",

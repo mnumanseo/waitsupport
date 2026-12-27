@@ -111,7 +111,7 @@ export async function generateMetadata({ params }) {
  if (!post) return { title: "Not found | WaitSupport" };
  return {
  title: META[`/blog/${params.slug}`]?.title || post.seoTitle || `${post.title} | WaitSupport`,
- description: META[`/blog/${params.slug}`]?.description || post.metaDescription || post.excerpt, alternates: { canonical: `/blog/${params.slug}` }, openGraph: { title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, url: `https://waitsupport.co.uk/blog/${params.slug}`, siteName: "WaitSupport", locale: "en_GB", type: "article", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, images: ["https://waitsupport.co.uk/og-image.svg"] },
+ description: META[`/blog/${params.slug}`]?.description || post.metaDescription || post.excerpt, alternates: { canonical: `/blog/${params.slug}` }, openGraph: { title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, url: `https://waitsupport.co.uk/blog/${params.slug}`, siteName: "WaitSupport", locale: "en_GB", type: "article", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, images: ["https://waitsupport.co.uk/og-image.png"] },
  };
 }
 
@@ -154,7 +154,7 @@ export default async function BlogPostPage({ params }) {
  "@context": "https://schema.org",
  "@type": "Article",
  headline: post.title,
- description: META[`/blog/${params.slug}`]?.description || post.metaDescription || post.excerpt, alternates: { canonical: `/blog/${params.slug}` }, openGraph: { title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, url: `https://waitsupport.co.uk/blog/${params.slug}`, siteName: "WaitSupport", locale: "en_GB", type: "article", images: [{ url: "https://waitsupport.co.uk/og-image.svg", width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, images: ["https://waitsupport.co.uk/og-image.svg"] },
+ description: META[`/blog/${params.slug}`]?.description || post.metaDescription || post.excerpt, alternates: { canonical: `/blog/${params.slug}` }, openGraph: { title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, url: `https://waitsupport.co.uk/blog/${params.slug}`, siteName: "WaitSupport", locale: "en_GB", type: "article", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] }, twitter: { card: "summary_large_image", title: META[`/blog/${params.slug}`]?.title, description: META[`/blog/${params.slug}`]?.description, images: ["https://waitsupport.co.uk/og-image.png"] },
  author: author.isPublic ? { "@type": "Person", name: author.name } : { "@type": "Organization", name: "WaitSupport editorial team" },
  publisher: { "@type": "Organization", name: "WaitSupport", logo: `${base}/favicon.svg` }, inLanguage: "en-GB",
  datePublished: post.date,
