@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PACK_ITEMS } from "../../lib/brand";
+import { webApp } from "../../lib/schema";
 import { siteUrl } from "../../lib/site-url";
 import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
@@ -134,7 +135,7 @@ export default function PackPage() {
  <main className="ws-container">
  <script
  type="application/ld+json"
- dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+ dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, webApp("WaitSupport Support Pack","/pack","Free support letters and evidence tools while you wait for an autism or ADHD assessment.")]) }}
  />
  <section className="ws-section">
  <p className="ws-eyebrow">The Support Pack</p>

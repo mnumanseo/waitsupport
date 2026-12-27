@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { webApp, breadcrumb } from "../../lib/schema";
 import { Suspense } from "react";
 import LetterGenerator from "../../components/LetterGenerator";
 import { CheckIcon, ScaleIcon } from "../../components/Icons";
@@ -112,6 +113,7 @@ export default function LetterGeneratorPage({ searchParams }) {
 
  return (
  <main>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([webApp("Letter Generator","/letter-generator","Create a free support letter while you wait for an autism or ADHD assessment."), breadcrumb("Letter Generator","/letter-generator")]) }} />
  <section className="ws-container pb-8 pt-10 sm:pt-14">
  <div className="max-w-4xl">
  <p className="ws-eyebrow">Letter Generator</p>

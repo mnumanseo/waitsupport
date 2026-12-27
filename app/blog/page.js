@@ -1,3 +1,5 @@
+import { siteUrl } from "@/lib/site-url";
+import { breadcrumb } from "@/lib/schema";
 import Link from "next/link";
 import { BLOGS } from "@/lib/blogs";
 import { ArrowRightIcon, LogoMark, MailIcon } from "@/components/Icons";
@@ -56,6 +58,7 @@ export default async function BlogListPage() {
 
  return (
  <main className="ws-container">
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([{"@context":"https://schema.org","@type":"CollectionPage",name:"Guides",url:`${siteUrl()}/blog`,inLanguage:"en-GB"}, breadcrumb("Guides","/blog")]) }} />
  <section className="ws-section">
  <p className="ws-eyebrow">{plain(vars.eyebrow, "Guides")}</p>
  <h1 className="ws-h1 mt-3">{plain(vars.hero_heading, "Guides for while you wait")}</h1>

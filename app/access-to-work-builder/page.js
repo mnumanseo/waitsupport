@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { webApp, breadcrumb } from "../../lib/schema";
 import { useMemo, useState } from "react";
 import {
  copyTextToClipboard,
@@ -216,6 +217,7 @@ export default function AccessToWorkBuilderPage() {
 
  return (
  <main className="ws-container">
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([webApp("Access to Work Builder","/access-to-work-builder","Free tool to prepare Access to Work application wording."), breadcrumb("Access to Work Builder","/access-to-work-builder")]) }} />
  <section className="ws-section">
  <p className="ws-eyebrow">Access to Work Builder · Free</p>
  <h1 className="ws-h1">Build my Access to Work wording online</h1>

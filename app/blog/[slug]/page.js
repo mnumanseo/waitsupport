@@ -111,7 +111,6 @@ export async function generateMetadata({ params }) {
  return {
  title: post.seoTitle || `${post.title} | WaitSupport`,
  description: post.metaDescription || post.excerpt,
- alternates: { canonical: `/blog/${params.slug}` },
  };
 }
 
@@ -153,9 +152,8 @@ export default async function BlogPostPage({ params }) {
  "@type": "Article",
  headline: post.title,
  description: post.metaDescription || post.excerpt,
- alternates: { canonical: `/blog/${params.slug}` },
  author: author.isPublic ? { "@type": "Person", name: author.name } : { "@type": "Organization", name: "WaitSupport editorial team" },
- publisher: { "@type": "Organization", name: "WaitSupport" },
+ publisher: { "@type": "Organization", name: "WaitSupport", logo: `${base}/favicon.svg` }, inLanguage: "en-GB",
  datePublished: post.date,
  dateModified: post.updated || post.date,
  mainEntityOfPage: `${base}/blog/${post.slug}`,

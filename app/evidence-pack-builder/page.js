@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { webApp, breadcrumb } from "../../lib/schema";
 import { useState } from "react";
 import {
  copyTextToClipboard,
@@ -263,6 +264,7 @@ export default function EvidencePackBuilderPage() {
 
  return (
  <main className="ws-container">
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([webApp("Evidence Pack Builder","/evidence-pack-builder","Free evidence diary, timeline, checklist and meeting script tools."), breadcrumb("Evidence Pack Builder","/evidence-pack-builder")]) }} />
  <section className="ws-section">
  <p className="ws-eyebrow">Evidence Pack Builder · Free</p>
  <h1 className="ws-h1">Evidence Pack Builder</h1>

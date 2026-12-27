@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FaqAccordion from "../../components/FaqAccordion";
+import { faqSchema } from "../../lib/schema";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
@@ -82,7 +83,7 @@ export default function FaqsPage() {
  <main className="ws-container">
  <script
  type="application/ld+json"
- dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+ dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, faqSchema(FAQS)]) }}
  />
  <section className="ws-section">
  <p className="ws-eyebrow">Questions &amp; answers</p>

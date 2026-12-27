@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BLOGS } from "../lib/blogs";
+import { faqSchema } from "../lib/schema";
 import { siteUrl } from "../lib/site-url";
 import FaqAccordion from "../components/FaqAccordion";
 import {
@@ -216,12 +217,13 @@ const SITUATIONS = [
 
 export default function HomePage() {
  const guides = BLOGS.slice(0, 3);
+ const homeSchema = [ {"@context":"https://schema.org","@type":"WebSite",name:"WaitSupport",url:siteUrl(),inLanguage:"en-GB",publisher:{"@type":"Organization",name:"WaitSupport",logo:`${siteUrl()}/favicon.svg`}}, {"@context":"https://schema.org","@type":"WebPage",name:"Support letters while you wait for an autism or ADHD assessment",url:siteUrl(),inLanguage:"en-GB"}, faqSchema(FAQ_PREVIEW)];
  const organizationSchema = {
  "@context": "https://schema.org",
  "@type": "Organization",
  name: "WaitSupport",
  slogan: "Support First",
- url: siteUrl(),
+ url: siteUrl(), logo: `${siteUrl()}/favicon.svg`,
  description:
  "Support letters while you wait for an autism or ADHD assessment. School and EHCP content covers England; workplace content covers England, Scotland and Wales.",
  };
@@ -230,7 +232,7 @@ export default function HomePage() {
  <main>
  <script
  type="application/ld+json"
- dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+ dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, ...homeSchema]) }}
  />
  {/* Compact hero, the generator lives on its own page. */}
  <section className="ws-container pb-10 pt-10 sm:pt-[52px]">
