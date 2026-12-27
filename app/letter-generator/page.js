@@ -6,9 +6,8 @@ import { CheckIcon, ScaleIcon } from "../../components/Icons";
 
 export const metadata = {
  alternates: { canonical: "/letter-generator" },
- title: "Letter Generator | WaitSupport",
- description:
- "Create a support letter while you wait for an autism or ADHD assessment. Free. No sign-up needed. The words you type into your letter stay in your browser and are not stored by WaitSupport.",
+ title: "Free SENCO, EHCP and Workplace Letters | WaitSupport",
+ description: "Build a free SENCO, EHCP, workplace adjustments or follow-up letter for ADHD and autism. Tick what applies, edit the wording and download. No sign-up.",
 };
 
 const VALID_LETTERS = ["school", "workplace", "ehcp", "followup"];

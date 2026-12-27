@@ -24,10 +24,8 @@ import {
 
 export const metadata = {
  alternates: { canonical: "/" },
- title:
- "WaitSupport: Support First | Support letters while you wait for an autism or ADHD assessment",
- description:
- "WaitSupport helps parents in England and adults at work in England, Scotland and Wales who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Every letter and tool is free.",
+ title: "SENCO, EHCP and Workplace Support Letters | WaitSupport",
+ description: "Free SENCO, EHCP, workplace adjustments and Access to Work letters for ADHD and autism while you wait for assessment. Build, edit, download. No sign-up.",
 };
 
 const LETTER_CARDS = [

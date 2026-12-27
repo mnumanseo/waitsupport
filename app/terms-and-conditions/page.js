@@ -1,9 +1,8 @@
 import Link from "next/link";
 
 export const metadata = {
- title: "Terms and Conditions | WaitSupport",
- description:
- "Terms for using WaitSupport: every letter and tool is free, the Support Pack, template use, and what our letters can and cannot do.",
+ title: "Terms and Conditions | WaitSupport Letters and Tools",
+ description: "The terms for using WaitSupport free letters and tools, including what the templates can and cannot do and why you should check wording before sending.",
  alternates: { canonical: "/terms-and-conditions" },
 };
 

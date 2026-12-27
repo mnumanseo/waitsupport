@@ -1,8 +1,7 @@
 export const metadata = {
  alternates: { canonical: "/disclaimer" },
- title: "Disclaimer | WaitSupport",
- description:
- "WaitSupport is general information, not legal or medical advice. Our letters help you make a clear, specific, written request for support.",
+ title: "Disclaimer: General Information Only | WaitSupport",
+ description: "WaitSupport gives general information, not legal or medical advice. Read what our ADHD and autism support letters and guides can and cannot do.",
 };
 
 export default function DisclaimerPage() {

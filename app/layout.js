@@ -41,14 +41,6 @@ export const metadata = {
  // which Next.js resolves against metadataBase above. CMS pages
  // already do this through pageMetadata() in lib/languages.js.
  icons: { icon: "/favicon.svg", apple: "/apple-icon.svg" },
- robots: {
- index: false,
- follow: false,
- googleBot: {
- index: false,
- follow: false,
- },
- },
 };
 
 // <html lang> follows the page language: middleware marks prefixed

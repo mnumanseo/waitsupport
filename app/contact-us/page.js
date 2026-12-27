@@ -3,9 +3,8 @@ import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
  alternates: { canonical: "/contact-us" },
- title: "Contact Us | WaitSupport",
- description:
- "Contact page for WaitSupport. The form is not connected: nothing you type here is sent or stored. We cannot give legal or medical advice.",
+ title: "Contact WaitSupport About Support Letters and Tools",
+ description: "What this contact page is for, what WaitSupport cannot do, and where to get urgent SEN help from SENDIASS or IPSEA while the form is not connected yet.",
 };
 
 // The form is a client component that never submits anywhere:

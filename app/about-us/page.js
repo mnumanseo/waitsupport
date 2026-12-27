@@ -3,9 +3,8 @@ import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
  alternates: { canonical: "/about-us" },
- title: "About Us | WaitSupport",
- description:
- "WaitSupport helps parents and adults waiting for an NHS autism or ADHD assessment get support based on need, not diagnosis. Every letter and tool is free. Support First.",
+ title: "About WaitSupport | ADHD and Autism Support Letters",
+ description: "WaitSupport makes free, needs-led letters and tools for people waiting for ADHD and autism assessment, so support at school and work can start now.",
 };
 
 export default function AboutUsPage() {

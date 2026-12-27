@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { META } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOGS } from "@/lib/blogs";
@@ -109,8 +110,8 @@ export async function generateMetadata({ params }) {
  const post = BLOGS.find((p) => p.slug === params.slug);
  if (!post) return { title: "Not found | WaitSupport" };
  return {
- title: post.seoTitle || `${post.title} | WaitSupport`,
- description: post.metaDescription || post.excerpt,
+ title: META[`/blog/${params.slug}`]?.title || post.seoTitle || `${post.title} | WaitSupport`,
+ description: META[`/blog/${params.slug}`]?.description || post.metaDescription || post.excerpt, alternates: { canonical: `/blog/${params.slug}` },
  };
 }
 
@@ -153,7 +154,7 @@ export default async function BlogPostPage({ params }) {
  "@context": "https://schema.org",
  "@type": "Article",
  headline: post.title,
- description: post.metaDescription || post.excerpt,
+ description: META[`/blog/${params.slug}`]?.description || post.metaDescription || post.excerpt, alternates: { canonical: `/blog/${params.slug}` },
  author: author.isPublic ? { "@type": "Person", name: author.name } : { "@type": "Organization", name: "WaitSupport editorial team" },
  publisher: { "@type": "Organization", name: "WaitSupport", logo: `${base}/favicon.svg` }, inLanguage: "en-GB",
  datePublished: post.date,

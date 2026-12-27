@@ -5,9 +5,8 @@ import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
  alternates: { canonical: "/faqs" },
- title: "FAQs | WaitSupport",
- description:
- "Frequently asked questions about WaitSupport: do you need a diagnosis, how do the letters help, who decides on support, what is in the Support Pack, is everything free, and is your data stored?",
+ title: "ADHD and Autism Support FAQs While You Wait | WaitSupport",
+ description: "Answers about free ADHD and autism support letters, SENCO and EHCP requests, workplace adjustments and what to do while you wait for assessment.",
 };
 
 const FAQS = [

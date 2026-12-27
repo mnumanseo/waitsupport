@@ -1,8 +1,7 @@
 export const metadata = {
  alternates: { canonical: "/access-to-work-builder" },
- title: "Access to Work Builder | WaitSupport",
- description:
- "Free. No sign-up needed. Tick the work difficulties that apply to you, ADHD, autism, or both, and build barrier, effect and support wording for your Access to Work application. You do not need a diagnosis to apply. The words you type into your wording stay in your browser and are not stored by WaitSupport.",
+ title: "Access to Work Wording Builder, Free | WaitSupport",
+ description: "Build clear Access to Work application wording for ADHD and autism barriers at work. Tick what applies, edit it and download free. No sign-up needed.",
 };
 
 export default function AccessToWorkBuilderLayout({ children }) {

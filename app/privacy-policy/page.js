@@ -1,7 +1,6 @@
 export const metadata = {
- title: "Privacy Policy | WaitSupport",
- description:
- "How WaitSupport handles your information: every letter and tool is free, letters are made in your browser, and the words you type into your letter stay in your browser and are not stored by WaitSupport.",
+ title: "Privacy Policy | WaitSupport Support Letters and Tools",
+ description: "How WaitSupport handles your information: no sign-up, letters made in your browser, typed words not stored, and no analytics or tracking cookies.",
  alternates: { canonical: "/privacy-policy" },
 };
 

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
  const page = await getPageBySlug("blog").catch(() => null);
- return { alternates: { canonical: "/blog" }, title: page?.meta_title || "Guides | WaitSupport", description: page?.meta_description || "Plain-English guides for while you wait for an autism or ADHD assessment." };
+ return { alternates: { canonical: "/blog" }, title: "ADHD and Autism Support Guides While You Wait | WaitSupport", description: "Plain English guides for ADHD and autism support at school and work while you wait for assessment, with free letters and tools you can use straight away." };
 }
 function plain(html, fallback) { const text = String(html || "").replace(/<[^>]*>/g, "").trim(); return text || fallback; }
 

@@ -1,8 +1,7 @@
 export const metadata = {
  alternates: { canonical: "/cookie-policy" },
- title: "Cookie Policy | WaitSupport",
- description:
- "WaitSupport sets no cookies for the Letter Generator, the Evidence Pack Builder or the Access to Work Builder, and they use no browser storage either.",
+ title: "Cookie Policy | WaitSupport Letters, Tools and Guides",
+ description: "Which cookies WaitSupport uses on its letters, tools and guides, why the admin sign-in cookie is separate, and what happens if analytics is added.",
 };
 
 export default function CookiePolicyPage() {

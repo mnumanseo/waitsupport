@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 // Actual date the static public pages were last updated. Keep this
 // honest: update it only when those pages really change, so the
 // sitemap lastmod is a real date, not the request time.
-const SITE_UPDATED = new Date("2026-12-20T00:00:00.000Z");
+const SITE_UPDATED = new Date("2026-12-27T00:00:00.000Z");
 
 // Static public routes that exist as real Next.js pages (not only as
 // CMS/fallback content pages), so they are always in the sitemap.

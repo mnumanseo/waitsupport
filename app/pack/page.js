@@ -6,9 +6,8 @@ import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
 export const metadata = {
  alternates: { canonical: "/pack" },
- title: "Support Pack | WaitSupport",
- description:
- "The Support Pack is free. Nine pieces: Workplace Reasonable Adjustments Letter, EHCP Section 36 Request Letter, Access to Work Builder, Follow-up Letter, Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist. The School SENCO Letter is free for everyone and is not counted in the nine.",
+ title: "Free ADHD and Autism Support Pack Tools | WaitSupport",
+ description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.",
 };
 
 // Who each item is for. Teaser copy only, no full letter text.
