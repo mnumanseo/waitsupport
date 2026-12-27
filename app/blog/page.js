@@ -58,7 +58,7 @@ export default async function BlogListPage() {
 
  return (
  <main className="ws-container">
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([{"@context":"https://schema.org","@type":"CollectionPage",name:"Guides",url:`${siteUrl()}/blog`,inLanguage:"en-GB"}, breadcrumb("Guides","/blog")]) }} />
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([{"@context":"https://schema.org","@type":"CollectionPage",name:"Guides",url:`${siteUrl()}/blog`,inLanguage:"en-GB"}, breadcrumb("Guides","/blog"), {"@context":"https://schema.org","@type":"ItemList",itemListElement:BLOGS.map((post,i)=>({"@type":"ListItem",position:i+1,name:post.title,url:`${siteUrl()}/blog/${post.slug}`}))}]) }} />
  <section className="ws-section">
  <p className="ws-eyebrow">{plain(vars.eyebrow, "Guides")}</p>
  <h1 className="ws-h1 mt-3">{plain(vars.hero_heading, "Guides for while you wait")}</h1>

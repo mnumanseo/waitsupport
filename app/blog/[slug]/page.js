@@ -146,7 +146,9 @@ export default async function BlogPostPage({ params }) {
  const { html: guideHtml, toc } = addHeadingIds(dbBody || post.bodyHtml);
  const bodySegments = splitGuideBody(guideHtml);
  const base = siteUrl();
- const schema = [
+ const faqSection = guideHtml.split(/<h2[^>]*>Frequently asked questions<\/h2>/i)[1] || "";
+ const guideFaqs = [...faqSection.matchAll(/<h3[^>]*>(.*?)<\/h3>\s*<p>(.*?)<\/p>/gis)].map(m=>({q:m[1].replace(/<[^>]+>/g,"").trim(),a:m[2].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim()}));
+ const schema = [...(guideFaqs.length ? [{"@context":"https://schema.org","@type":"FAQPage",mainEntity:guideFaqs.map(i=>({"@type":"Question",name:i.q,acceptedAnswer:{"@type":"Answer",text:i.a}}))}] : []),
  {
  "@context": "https://schema.org",
  "@type": "Article",
