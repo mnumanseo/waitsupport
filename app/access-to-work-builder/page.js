@@ -7,6 +7,7 @@ import {
  copyTextToClipboard,
  downloadPdfText,
  downloadWordText,
+ printText,
 } from "../../components/DownloadHelpers";
 
 // Example difficulties from the Access to Work guide draft
@@ -398,11 +399,12 @@ export default function AccessToWorkBuilderPage() {
  )}
 
 
- <div className="mt-4 grid grid-cols-3 gap-2.5">
+ <div className="mt-4 grid grid-cols-4 gap-2.5">
  {[
  { label: "Copy", onClick: handleCopy, primary: true },
  { label: "PDF", onClick: handlePdf },
  { label: "Word", onClick: handleWord },
+ { label: "Print", onClick: () => printText(previewText, "Access to Work wording") },
  ].map((btn) => (
  <button
  key={btn.label}

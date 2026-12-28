@@ -7,6 +7,7 @@ import {
  copyTextToClipboard,
  downloadPdfText,
  downloadWordText,
+ printText,
 } from "../../components/DownloadHelpers";
 import {
  DIARY_HINTS,
@@ -216,6 +217,9 @@ export default function EvidencePackBuilderPage() {
  onClick={() => wordExport(text(), filenameBase, label + " Word document downloaded.")}
  >
  Download Word
+ </button>
+ <button type="button" className={btnClass("print")} onClick={() => printText(text(), label)}>
+ Print
  </button>
  </span>
  );

@@ -7,6 +7,7 @@ import {
  copyTextToClipboard,
  downloadPdfText,
  downloadWordText,
+ printText,
 } from "./DownloadHelpers";
 
 function formatDate(value) {
@@ -917,11 +918,12 @@ export default function LetterGenerator({ initialLetter = "school" }) {
  )}
 
 
- <div className="mt-4 grid grid-cols-3 gap-2.5">
+ <div className="mt-4 grid grid-cols-4 gap-2.5">
  {[
  { label: "Copy", onClick: handleCopy, icon: CopyIcon, primary: true },
  { label: "PDF", onClick: handleDownloadPdf, icon: DownloadIcon },
  { label: "Word", onClick: handleDownloadWord, icon: DownloadIcon },
+ { label: "Print", onClick: () => printText(editedLetterText(), "WaitSupport letter"), icon: DownloadIcon },
  ].map((btn) => {
  const BtnIcon = btn.icon;
  return (

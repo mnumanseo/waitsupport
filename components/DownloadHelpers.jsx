@@ -73,3 +73,11 @@ export async function downloadWordText(text, filenameBase) {
  return "doc";
  }
 }
+
+export function printText(text, title) {
+ const w = window.open("", "_blank");
+ if (!w) return false;
+ const esc = text.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ w.document.write("<!doctype html><html><head><title>"+title+"</title><style>@page{size:A4;margin:20mm}body{font-family:Georgia,serif;font-size:12pt;line-height:1.6;color:#111;white-space:pre-wrap}</style></head><body>"+esc+"</body></html>");
+ w.document.close(); w.focus(); w.print(); return true;
+}
