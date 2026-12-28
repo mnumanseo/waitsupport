@@ -248,7 +248,7 @@ export default function AccessToWorkBuilderPage() {
  </Link>.
  </p>
  <p className="ws-notice" style={{ marginTop: "1rem" }}>
- {"Free. No sign-up needed. Use Copy, PDF or Word beside the preview to download your wording."} Describe a
+ {"Free. No sign-up needed. Use Copy, PDF, Word or Print beside the preview to download or print your wording."} Describe a
  harder day, not your best day. If you cope by
  working late, skipping breaks or spending the weekend recovering,
  write that down. The effort counts, not just the result.
