@@ -1,9 +1,9 @@
 export const metadata = {
- openGraph: { title: "Access to Work Wording Builder, Free | WaitSupport", description: "Build clear Access to Work application wording for ADHD and autism barriers at work. Tick what applies, edit it and download free. No sign-up needed.", url: "https://waitsupport.co.uk/access-to-work-builder", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Access to Work Wording Builder, Free | WaitSupport", description: "Build clear Access to Work application wording for ADHD and autism barriers at work. Tick what applies, edit it and download free. No sign-up needed.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ openGraph: { title: "ADHD and Autism Access to Work Examples, Free Builder", description: "See ADHD and autism Access to Work examples, then build your own application wording from the barriers you tick. Edit and download free, no sign-up.", url: "https://waitsupport.co.uk/access-to-work-builder", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "ADHD and Autism Access to Work Examples, Free Builder", description: "See ADHD and autism Access to Work examples, then build your own application wording from the barriers you tick. Edit and download free, no sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/access-to-work-builder" },
- title: "Access to Work Wording Builder, Free | WaitSupport",
- description: "Build clear Access to Work application wording for ADHD and autism barriers at work. Tick what applies, edit it and download free. No sign-up needed.",
+ title: "ADHD and Autism Access to Work Examples, Free Builder",
+ description: "See ADHD and autism Access to Work examples, then build your own application wording from the barriers you tick. Edit and download free, no sign-up.",
 };
 
 export default function AccessToWorkBuilderLayout({ children }) {
