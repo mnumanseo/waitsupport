@@ -37,7 +37,7 @@ export default function PackGrid({ items }) {
  {piece.guide && <p className="mt-4">Related guide: <Link href={piece.guide.href} className="font-semibold text-[#0b7a70] underline">{piece.guide.title}</Link></p>}
  <div className="mt-5 rounded-xl border border-[#EDE6DA] bg-[#FAF7F2] p-4">
  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Sample page, teaching example</p>
- <div className="mt-2 max-h-[50vh] pb-4 overflow-y-auto whitespace-pre-line font-serif leading-relaxed">{piece.sample}</div>
+ {piece.id === "evidence-diary" ? (<div className="mt-2 overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr>{["When","Where","What happened","What it affected","What helped"].map(h=><th key={h} className="border border-slate-300 bg-[#E6F4F1] px-2 py-1">{h}</th>)}</tr></thead><tbody><tr>{["12 November","Maths class","Noise caused a headache","Work left incomplete","Ear defenders helped in 10 minutes"].map((c,i)=><td key={i} className="border border-slate-300 px-2 py-1">{c}</td>)}</tr></tbody></table><p className="mt-2 text-sm">Teaching example only.</p></div>) : (<div className="mt-2 max-h-[50vh] pb-4 overflow-y-auto whitespace-pre-line font-serif leading-relaxed">{piece.sample}</div>)}
  </div>
  <div className="sticky bottom-0 mt-5 flex flex-wrap gap-2 bg-white py-3">
  <Link href={piece.href} className="ws-btn ws-btn-primary">Use this piece free</Link>
