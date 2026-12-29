@@ -6,11 +6,11 @@ import { siteUrl } from "../../lib/site-url";
 import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
 export const metadata = {
- openGraph: { title: "Free ADHD and Autism Support Pack Tools | WaitSupport", description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.", url: "https://waitsupport.co.uk/pack", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Free ADHD and Autism Support Pack Tools | WaitSupport", description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ openGraph: { title: "Free Support Pack: SENCO, EHCP and Workplace Letters", description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.", url: "https://waitsupport.co.uk/pack", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Free Support Pack: SENCO, EHCP and Workplace Letters", description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/pack" },
- title: "Free ADHD and Autism Support Pack Tools | WaitSupport",
- description: "Nine free letters and tools for school, work and assessment waits, including EHCP and workplace letters, an evidence diary and meeting scripts. No sign-up.",
+ title: "Free Support Pack: SENCO, EHCP and Workplace Letters",
+ description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.",
 };
 
 // Who each item is for. Teaser copy only, no full letter text.
@@ -131,24 +131,7 @@ const SAMPLES = {
  "meeting-script": "School Meeting Script\n\nMy three biggest concerns:\n1. [Concern with dated example]\n2. [Concern with dated example]\n3. [Concern with dated example]\n\nQuestions to ask:\n- What are you seeing in class, break and lunch?\n- What support will be tried, by whom, from when?\n- When will we review it?\n\nIf school says wait:\nWhile we wait for assessment, can we agree what support will be tried now based on the needs we can already see, and when we will review whether it is helping?",
  "assessment-prep": "Assessment Prep Checklist\n\n☐ Referral letter\n☐ School or work reports\n☐ Evidence diary pages\n☐ Developmental timeline\n☐ List of current support\n☐ Three biggest concerns with dated examples\n☐ Questions you want answered\n☐ Appointment details and travel plan\n☐ List of medicines and health notes\n☐ Questions for the clinician\n☐ Notebook for notes on the day",
  "developmental-timeline": "Developmental Timeline\n\nPregnancy and birth:\n[Write short dated notes]\n\nFirst words:\n[When first words and sentences came]\n\nEarly milestones:\n[Speech, play, sleep, eating]\n\nRoutines:\n[Sleep, eating, transitions]\n\nFriendships:\n[Play, friends, social situations]\n\nNursery and school:\n[Changes, support tried, what helped]\n\nNow:\n[Current difficulties and what helps]",
- "documents-checklist": "Documents Checklist
-
-School documents:
-☐ Reports  Where kept: ____
-☐ Support plan  Where kept: ____
-
-Medical and referral:
-☐ Referral letter  Where kept: ____
-☐ Assessment letters  Where kept: ____
-
-Evidence:
-☐ Evidence diary  Where kept: ____
-
-Meetings:
-☐ Meeting notes  Where kept: ____
-☐ Relevant emails  Where kept: ____
-
-Bring copies, keep originals safe."
+ "documents-checklist": "Documents Checklist\n\nSchool documents:\n☐ Reports  Where kept: ____\n☐ Support plan  Where kept: ____\n\nMedical and referral:\n☐ Referral letter  Where kept: ____\n☐ Assessment letters  Where kept: ____\n\nEvidence:\n☐ Evidence diary  Where kept: ____\n\nMeetings:\n☐ Meeting notes  Where kept: ____\n☐ Relevant emails  Where kept: ____\n☐ Support plan review notes  Where kept: ____\n☐ Diary pages  Where kept: ____\n\nBring copies, keep originals safe."
 };
 export default function PackPage() {
  const base = siteUrl();
