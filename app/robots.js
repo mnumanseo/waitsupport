@@ -5,3 +5,5 @@ export default function robots() {
  if (host.includes("waitsupport-omega.vercel.app")) return { rules: [{ userAgent: "*", allow: "/" }] };
  return { rules: [{ userAgent: "*", allow: "/", disallow: "/admin/" }], sitemap: "https://waitsupport.co.uk/sitemap.xml" };
 }
+
+// staging robots allow crawl, noindex header blocks indexing
