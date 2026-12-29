@@ -7,3 +7,5 @@ export default function robots() {
 }
 
 // staging robots allow crawl, noindex header blocks indexing
+
+// staging restore
