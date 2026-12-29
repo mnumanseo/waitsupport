@@ -152,8 +152,8 @@ export default function AboutUsPage() {
  Request Letter, the Access to Work Builder, the Follow-up Letter, the
  Evidence Diary, the School Meeting Script, the Assessment Prep Checklist,
  the Developmental Timeline and the Documents
- Checklist. The <Link href="/evidence-pack-builder">Evidence Pack Builder</Link>{" "}
- helps you gather your notes, timeline and documents in one place, and the{" "}
+ Checklist. Every piece opens with a filled, labelled example. The <Link href="/evidence-pack-builder">Evidence Pack Builder</Link>{" "}
+ helps you gather your diary notes, timeline, documents, meeting script and assessment prep in one place, and the{" "}
  <Link href="/access-to-work-builder">Access to Work Builder</Link> helps you prepare
  an Access to Work application.
  </p>

@@ -460,8 +460,7 @@ export default function HomePage() {
  </h2>
  <p className="mt-4 text-lg leading-relaxed text-slate-300">
  The School SENCO Letter is free for everyone and is not
- counted in the nine pieces. The whole Support Pack is free
- too. The pack is for the next steps: work, EHCP, evidence,
+ counted in the nine pieces. The whole Support Pack is free too, and every piece opens with a filled example. The pack is for the next steps: work, EHCP, evidence,
  meetings and assessment prep.
  </p>
  <div className="mt-6 flex flex-wrap gap-3">

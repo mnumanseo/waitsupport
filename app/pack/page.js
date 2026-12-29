@@ -6,10 +6,10 @@ import { siteUrl } from "../../lib/site-url";
 import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 
 export const metadata = {
- openGraph: { title: "Free Support Pack: SENCO, EHCP and Workplace Letters", description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.", url: "https://waitsupport.co.uk/pack", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Free Support Pack: SENCO, EHCP and Workplace Letters", description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ openGraph: { title: "Free Support Pack: EHCP, Workplace and Evidence Tools", description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.", url: "https://waitsupport.co.uk/pack", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Free Support Pack: EHCP, Workplace and Evidence Tools", description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/pack" },
- title: "Free Support Pack: SENCO, EHCP and Workplace Letters",
+ title: "Free Support Pack: EHCP, Workplace and Evidence Tools",
  description: "Nine free pieces in one pack: EHCP, workplace and follow-up letters, evidence diary, meeting script, checklists and Access to Work wording. No sign-up.",
 };
 
@@ -155,11 +155,9 @@ export default function PackPage() {
  />
  <section className="ws-section">
  <p className="ws-eyebrow">The Support Pack</p>
- <h1 className="ws-h1">The Support Pack, free</h1>
+ <h1 className="ws-h1">The Support Pack: nine free pieces, with examples</h1>
  <p className="ws-lead">
- The School SENCO Letter is free for everyone. The Support Pack adds the letters
- and tools for school, work and assessment: support while you wait, not
- assessment-only. Free. No sign-up needed.
+ The School SENCO Letter is free for everyone and is not counted in the nine pieces. The Support Pack adds nine letters and tools for school, work and assessment, and every piece opens with a filled example so you can see what good looks like before you start your own. Free. No sign-up needed.
  </p>
 
  </section>
@@ -179,20 +177,16 @@ export default function PackPage() {
 
  <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Evidence Pack Builder">
  <p className="ws-eyebrow">Inside the pack</p>
- <h2 className="ws-h2">Inside the Evidence Pack Builder</h2>
+ <h2 className="ws-h2">Where each piece lives</h2>
  <p>
- The Evidence Pack Builder is part of the Support Pack and is free.
- It helps you gather your own notes and documents in
- one place, ready for a school meeting or an assessment. You can open it
- now: {" "}
+ Three pieces are letters in the Letter Generator: the Workplace Reasonable Adjustments Letter, the EHCP Section 36 Request Letter and the Follow-up Letter. Five pieces are in the Evidence Pack Builder: the Evidence Diary, School Meeting Script, Assessment Prep Checklist, Developmental Timeline and Documents Checklist. The Access to Work Builder is its own tool. Every piece is free, and every preview shows a filled example first. You can open it now: {" "}
  <Link href="/evidence-pack-builder">open the Evidence Pack Builder →</Link>
  </p>
  <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
  <article className="ws-card">
  <h3 className="ws-h3">Evidence Diary</h3>
  <p>
- A blank diary template you fill in yourself. Five columns: When, Where,
- What happened, What it affected, What helped. Labelled teaching examples show the format: nothing is pre-filled in your diary.
+ Five columns: When, Where, What happened, What it affected, What helped. The preview shows filled example entries across different days so you can see the format. Your own diary starts blank, and nothing from the example is added to it.
  </p>
  </article>
  <article className="ws-card">
@@ -209,7 +203,7 @@ export default function PackPage() {
  </article>
  <article className="ws-card">
  <h3 className="ws-h3">Documents Checklist</h3>
- <p>A tick list of documents to gather:</p>
+ <p>A tick list of documents to gather, with space to note where each one is kept. The preview shows a filled example. In your own checklist, only tick a document once you have it.</p>
  <ul className="ws-tick-list">
  {DOCUMENTS_CHECKLIST.map((d) => (
  <li key={d.label} className="ws-tick">
@@ -220,7 +214,7 @@ export default function PackPage() {
  </ul>
  </article>
  <article className="ws-card"><h3 className="ws-h3">School Meeting Script</h3><p>Opening words, questions, ready replies and a follow-up email.</p></article>
- <article className="ws-card"><h3 className="ws-h3">Assessment Prep Checklist</h3><p>What to take, your three biggest concerns, questions and appointment details.</p></article>
+ <article className="ws-card"><h3 className="ws-h3">Assessment Prep Checklist</h3><p>What to take, your three biggest concerns, questions to ask and your appointment details. The preview shows a filled example with items ticked, ready to copy the format.</p></article>
  <article className="ws-card"><h3 className="ws-h3">Access to Work Builder</h3><p>Barrier and support wording ready to copy into your application.</p></article>
  </div>
  </section>
@@ -273,6 +267,7 @@ export default function PackPage() {
  tool opens straight away, and downloads work straight away.
  </span>
  </li>
+ <li className="ws-tick"><Tick /><span><strong>Examples are for format.</strong> Every preview example is labelled and shows what a finished piece can look like. Replace every detail with your own real information before you copy, download or send anything.</span></li>
  <li className="ws-tick">
  <Tick />
  <span>
