@@ -49,9 +49,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
  const short = headers().get("x-lang") || "en";
  const lang = short === "en" ? "en-GB" : fullCodeForShort(short);
+ const isStaging = (headers().get("host") || "").includes("waitsupport-omega.vercel.app");
  return (
  <html lang={lang}>
  <head>
+ {isStaging && <meta name="robots" content="noindex, nofollow" />}
  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W25JZJR6"></script>
  <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());" }} />
  </head>
