@@ -54,11 +54,11 @@ export default function RootLayout({ children }) {
  <html lang={lang}>
  <head>
  {isStaging && <meta name="robots" content="noindex, nofollow" />}
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W25JZJR6"></script>
- <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());" }} />
+ {!isStaging && <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W25JZJR6"></script>}
+ {!isStaging && <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());" }} />}
  </head>
  <body className={`${openSans.className} ${lora.variable} min-h-screen bg-[#FAF7F2] text-slate-800 antialiased`}>
- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W25JZJR6" height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe></noscript>
+ {!isStaging && <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W25JZJR6" height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe></noscript>}
  <SiteHeader />
  {children}
  <SiteFooter />
