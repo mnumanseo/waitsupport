@@ -307,3 +307,5 @@ export default function PackPage() {
  </main>
  );
 }
+
+// Pack icons are image files in public/icons.
