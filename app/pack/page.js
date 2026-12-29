@@ -20,11 +20,11 @@ const WHO_FOR = {
  ehcp: "Parents, for a child who needs more than school SEN support",
  "access-to-work": "Adults, for work",
  followup: "Parents or adults, after a first letter has been sent",
- "evidence-diary": "Evidence Diary\nNotes about: school\n\nEntry 1\nWhen: 12 November 2026, 11:30am\nWhere: Maths class\nWhat happened: Noise caused a headache\nWhat it affected: Work left incomplete\nWhat helped: Ear defenders helped in 10 minutes\n\nEntry 2, adult example\nWhen: 13 November 2026, 9:00am\nWhere: Open plan office\nWhat happened: Noise and interruptions\nWhat it affected: Report unfinished for 2 hours\nWhat helped: Headphones and written instructions\n\nYour diary is supporting evidence, never proof of diagnosis.",
+ "evidence-diary": "Parents and adults, for school, work or assessment",
  "meeting-script": "Parents, for a school meeting",
- "assessment-prep": "Assessment Prep Checklist\n\n☑ School reports\n☑ Baby book (red book)\n☑ Old reports\n☑ 5 to 6 examples\n☑ Comfort items: ear defenders\n☑ ID\n☑ Referral letter\n\nMy three biggest concerns:\n1. Noise in class, example 12 November 2026.\n2. Transitions without warning, example 18 November 2026.\n3. Homework taking two hours, example 20 November 2026.\n\nQuestions to ask:\n- What support helps while we wait?\n- What happens after assessment?\n- Who do we contact if things get harder?\n\nAppointment details: 9 January 2027, 10:00am, Riverside Assessment Centre. Bus at 9:15am, blue folder packed.",
- "developmental-timeline": "Developmental Timeline\n\nPregnancy and birth: Jamie was born at term in March 2017. Feeding was slow and sleep was broken through the first year.\n\nFirst words: First words came around age 2. Short sentences came at age 3.\n\nNursery: At age 3 Jamie played alongside other children and covered ears at loud sounds. Nursery noted noise sensitivity.\n\nSchool: A visual timetable and quiet space helped. Now age 9, noise and homework are hardest.\n\nRoutines: From age 4, changes of routine caused distress. Warnings helped.\n\nFriendships: At age 6 Jamie had one close friend. Group play and break time were hard.",
- "documents-checklist": "Documents Checklist\n\n☑ School reports  Where kept: Blue folder, section 2\n☑ Nursery reports  Where kept: Blue folder, section 1\n☑ GP referral letter  Where kept: Blue folder, section 3\n☑ Evidence diary  Where kept: Printed pages in blue folder\n☑ Meeting notes  Where kept: Email from SENCO, printed copy in blue folder\n\nBring copies, keep originals safe.",
+ "assessment-prep": "Parents, for the assessment",
+ "developmental-timeline": "Parents, for the assessment",
+ "documents-checklist": "Parents, for meetings and the assessment",
 };
 
 // The actual format of each piece, as it works on this site.

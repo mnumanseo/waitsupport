@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 export default function PackGrid({ items }) {
  const [open, setOpen] = useState(null);
- const piece = open === null ? null : items[open]; const modalRef = useRef(null); useEffect(()=>{ if(modalRef.current) modalRef.current.scrollTop=0; },[open]);
+ const piece = open === null ? null : items[open]; const modalRef = useRef(null); useEffect(()=>{ if(modalRef.current) modalRef.current.scrollTop=0; if(open!==null){document.body.style.overflow="hidden"; const h=(e)=>{if(e.key==="Escape")setOpen(null)}; window.addEventListener("keydown",h); return ()=>{document.body.style.overflow=""; window.removeEventListener("keydown",h)};} },[open]);
  return (<>
  <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:grid-cols-3">
  {items.map((item, i) => (
