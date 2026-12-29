@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 export default function PackGrid({ items }) {
  const [open, setOpen] = useState(null);
- const piece = open === null ? null : items[open];
+ const piece = open === null ? null : items[open]; const modalRef = useRef(null); useEffect(()=>{ if(modalRef.current) modalRef.current.scrollTop=0; },[open]);
  return (<>
  <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:grid-cols-3">
  {items.map((item, i) => (
@@ -21,7 +21,7 @@ export default function PackGrid({ items }) {
  </article>))}
  </div>
  {piece && (
- <div className="fixed inset-0 z-[80] overflow-y-auto bg-black/50 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label={piece.title}>
+ <div ref={modalRef} className="fixed inset-0 z-[80] overflow-y-auto bg-black/50 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label={piece.title}>
  <div className="mx-auto max-w-2xl rounded-2xl bg-white p-5 sm:p-8">
  <div className="flex items-start justify-between gap-3">
  <p className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">Piece {piece.number} of 9</p>
