@@ -131,7 +131,24 @@ const SAMPLES = {
  "meeting-script": "School Meeting Script\n\nMy three biggest concerns:\n1. [Concern with dated example]\n2. [Concern with dated example]\n3. [Concern with dated example]\n\nQuestions to ask:\n- What are you seeing in class, break and lunch?\n- What support will be tried, by whom, from when?\n- When will we review it?\n\nIf school says wait:\nWhile we wait for assessment, can we agree what support will be tried now based on the needs we can already see, and when we will review whether it is helping?",
  "assessment-prep": "Assessment Prep Checklist\n\n☐ Referral letter\n☐ School or work reports\n☐ Evidence diary pages\n☐ Developmental timeline\n☐ List of current support\n☐ Three biggest concerns with dated examples\n☐ Questions you want answered\n☐ Appointment details and travel plan",
  "developmental-timeline": "Developmental Timeline\n\nPregnancy and birth:\n[Write short dated notes]\n\nFirst words:\n[When first words and sentences came]\n\nEarly milestones:\n[Speech, play, sleep, eating]\n\nRoutines:\n[Sleep, eating, transitions]\n\nFriendships:\n[Play, friends, social situations]\n\nNursery and school:\n[Changes, support tried, what helped]\n\nNow:\n[Current difficulties and what helps]",
- "documents-checklist": "Documents Checklist\n\n☐ Reports\n☐ Referral letter\n☐ Evidence diary\n☐ Meeting notes\n☐ Support plan\n☐ Relevant emails\n☐ Assessment letters\n\nNote where each document is kept. Bring copies, keep originals safe."
+ "documents-checklist": "Documents Checklist
+
+School documents:
+☐ Reports  Where kept: ____
+☐ Support plan  Where kept: ____
+
+Medical and referral:
+☐ Referral letter  Where kept: ____
+☐ Assessment letters  Where kept: ____
+
+Evidence:
+☐ Evidence diary  Where kept: ____
+
+Meetings:
+☐ Meeting notes  Where kept: ____
+☐ Relevant emails  Where kept: ____
+
+Bring copies, keep originals safe."
 };
 export default function PackPage() {
  const base = siteUrl();
