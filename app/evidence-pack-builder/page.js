@@ -46,6 +46,7 @@ export default function EvidencePackBuilderPage() {
  const [documentsWhere, setDocumentsWhere] = useState({});
  const [assessmentConcerns, setAssessmentConcerns] = useState("");
  const [assessmentQuestions, setAssessmentQuestions] = useState("");
+ const [appointmentDetails, setAppointmentDetails] = useState("");
 
  const hints = DIARY_HINTS[diaryContext] || DIARY_HINTS.school;
 
@@ -627,7 +628,7 @@ export default function EvidencePackBuilderPage() {
  <strong>{assessmentDone} of {ASSESSMENT_CHECKLIST.items.length}</strong> items ready
  </p>
  {checklist(ASSESSMENT_CHECKLIST.items, assessmentChecked, setAssessmentChecked)}
- <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}><div><label className="ws-label" htmlFor="assessment-concerns">My three biggest concerns</label><textarea id="assessment-concerns" className="ws-input" rows={4} value={assessmentConcerns} onChange={(e) => setAssessmentConcerns(e.target.value)} placeholder="Write your three biggest concerns with dated examples." /></div><div><label className="ws-label" htmlFor="assessment-questions">Questions to ask</label><textarea id="assessment-questions" className="ws-input" rows={4} value={assessmentQuestions} onChange={(e) => setAssessmentQuestions(e.target.value)} placeholder="Write the questions you want answered." /></div></div>
+ <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}><div><label className="ws-label" htmlFor="assessment-concerns">My three biggest concerns</label><textarea id="assessment-concerns" className="ws-input" rows={4} value={assessmentConcerns} onChange={(e) => setAssessmentConcerns(e.target.value)} placeholder="Write your three biggest concerns with dated examples." /></div><div><label className="ws-label" htmlFor="assessment-questions">Questions to ask</label><textarea id="assessment-questions" className="ws-input" rows={4} value={assessmentQuestions} onChange={(e) => setAssessmentQuestions(e.target.value)} placeholder="Write the questions you want answered." /></div><div><label className="ws-label" htmlFor="appointment-details">Appointment details</label><textarea id="appointment-details" className="ws-input" rows={3} value={appointmentDetails} onChange={(e) => setAppointmentDetails(e.target.value)} placeholder="Date, time, place and travel plan." /></div></div>
  </section>
 
  {/* (f) Access to Work Builder */}
