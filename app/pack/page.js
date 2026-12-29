@@ -229,14 +229,14 @@ export default function PackPage() {
  </p>
  <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
  <article className="ws-card">
- <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}>Send it, and keep a copy</h3>
+ <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}><span aria-hidden="true">● </span>Send it, and keep a copy</h3>
  <p>
  Send the letter to the SENCO by email or printed, keep a copy for
  yourself, and write down the date you sent it.
  </p>
  </article>
  <article className="ws-card">
- <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}>Get ready for the meeting</h3>
+ <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}><span aria-hidden="true">● </span>Get ready for the meeting</h3>
  <p>
  The school will often ask for a meeting. Write down the 2 or 3 changes
  that would help most, and start short, dated notes of what happens and
@@ -245,7 +245,7 @@ export default function PackPage() {
  </p>
  </article>
  <article className="ws-card">
- <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}>If you have not heard back</h3>
+ <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}><span aria-hidden="true">● </span>If you have not heard back</h3>
  <p>
  Send a short follow-up, ask for the reasons for the decision in writing,
  and ask for the next step. The Follow-up Letter in the
