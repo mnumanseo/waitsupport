@@ -72,7 +72,7 @@ export default async function sitemap() {
  const url = route ? `${root}/${route}` : root;
  if (seen.has(url.replace(/\/+$/, ""))) continue;
  seen.add(url.replace(/\/+$/, ""));
- entries.push({ url, lastModified: SITE_UPDATED });
+ const blog = BLOGS.find((post) => route === `blog/${post.slug}`); entries.push({ url, lastModified: blog ? new Date(`${blog.updated || blog.date}T00:00:00.000Z`) : SITE_UPDATED });
  }
  // Author page joins the sitemap only after a real name is
  // written in the panel AND its public switch is on.

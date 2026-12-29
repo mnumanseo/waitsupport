@@ -67,7 +67,7 @@ const BANNER_SETS = { "what-to-ask-at-a-senco-meeting": [
 const CTA_MARKER = "<!--ws-cta-banner-->";
 
 function headingText(html) {
- return html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').trim();
+ return html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").trim();
 }
 function addHeadingIds(bodyHtml) {
  const seen = new Map(); const toc = [];
@@ -200,13 +200,13 @@ export default async function BlogPostPage({ params }) {
  {/* No featured image, clean article design (Approved Design v1). */}
  <article className="ws-card mt-5 p-6 sm:p-10">
  <p className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
- Guide · Last reviewed 20 December 2026 · {post.readMinutes} min read
+ Guide · Last reviewed {new Date((post.updated||post.date)+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})} · {post.readMinutes} min read
  {post.jurisdiction ? ` · ${post.jurisdiction}` : ""}
  </p>
  <h1 className="mt-3 text-[32px] font-bold leading-[1.15] tracking-tight text-[#0C2D4D] sm:text-[40px]">
  {post.title}
  </h1>
- <AuthorByline author={author} />
+ <AuthorByline author={author} reviewed={new Date((post.updated||post.date)+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})} />
  <p className="ws-lead mt-4">{post.excerpt}</p>
  {/* Guide body with the CTA banner at its three marked
  placements: after the short answer, after the
@@ -233,7 +233,7 @@ export default async function BlogPostPage({ params }) {
  {/* AdSense slot, add your publisher code here after organic proof.
  AdSense only ever belongs on blog/guide pages like this one,
  never on the Letter Generator. No live ad code yet. */}
- <AuthorBox author={author} slug={post.slug} />
+ <AuthorBox author={author} slug={post.slug} reviewed={new Date((post.updated||post.date)+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})} />
  </article>
 
  <div className="ws-card mt-6 p-6 text-center sm:p-8">

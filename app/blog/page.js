@@ -46,7 +46,7 @@ export default async function BlogListPage() {
  <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
  <span className="flex min-w-0 flex-col gap-1.5">
  <AuthorChip author={author} />
- <span className="text-sm text-slate-500">Last reviewed 20 December 2026</span>
+ <span className="text-sm text-slate-500">Last reviewed {new Date((post.updated||post.date)+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</span>
  </span>
  <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70]">
  Read this guide

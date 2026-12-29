@@ -54,7 +54,7 @@ function AuthorName({ author, className = "" }) {
 }
 
 // Top of every guide: byline box under the title.
-export function AuthorByline({ author }) {
+export function AuthorByline({ author, reviewed = "20 December 2026" }) {
  return (
  <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E9E1D3] bg-[#FBF8F1] px-4 py-3">
  <Initials initials={safeInitials(author)} />
@@ -62,7 +62,7 @@ export function AuthorByline({ author }) {
  By <AuthorName author={author} />
  <span className="block text-slate-500 sm:inline">
  {" "}
- · Last reviewed 20 December 2026
+ · Last reviewed {reviewed}
  </span>
  </p>
  </div>
@@ -72,7 +72,7 @@ export function AuthorByline({ author }) {
 // End of every guide: author box with a two-line bio. Workplace
 // and Access to Work guides name GOV.UK, Acas and Scope as their
 // sources, not the SEND Code of Practice.
-export function AuthorBox({ author, slug = "" }) {
+export function AuthorBox({ author, slug = "", reviewed = "20 December 2026" }) {
  const workGuide =
  slug === "workplace-reasonable-adjustments" ||
  slug === "access-to-work-adhd-autism-without-diagnosis";
@@ -100,7 +100,7 @@ export function AuthorBox({ author, slug = "" }) {
  >
  {bio}
  </p>
- <p className="mt-2 text-sm text-slate-500">Last reviewed 20 December 2026</p>
+ <p className="mt-2 text-sm text-slate-500">Last reviewed {reviewed}</p>
  </div>
  </div>
  );
