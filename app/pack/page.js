@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PackGrid from "../../components/PackGrid";
 import { PACK_ITEMS } from "../../lib/brand";
 import { webApp } from "../../lib/schema";
 import { siteUrl } from "../../lib/site-url";
@@ -74,19 +73,19 @@ const DISPLAY_ITEMS = PACK_ITEMS.flatMap((rawItem) => {
  id: "assessment-prep",
  title: "Assessment Prep Checklist",
  free: true,
- teasers: ["A checklist of what to take to an assessment.","Your three biggest concerns with dated examples.","Questions you want answered on the day."],
+ teasers: ["A checklist of what to take to an assessment."],
  },
  {
  id: "developmental-timeline",
  title: "Developmental Timeline",
  free: true,
- teasers: ["Timeline prompts from pregnancy and birth through nursery and school.","Early milestones and changes over time.","Current difficulties and what helps."],
+ teasers: ["Timeline prompts from pregnancy and birth through nursery and school."],
  },
  {
  id: "documents-checklist",
  title: "Documents Checklist",
  free: true,
- teasers: ["A documents checklist: reports, referral letter, diary and meeting notes.","Tick each document you have.","Note where each document is kept."],
+ teasers: ["A documents checklist: reports, referral letter, diary and meeting notes."],
  },
  ];
 });
@@ -121,35 +120,6 @@ function Tick() {
  );
 }
 
-const GUIDES = { workplace:{href:"/blog/workplace-reasonable-adjustments",title:"Reasonable Adjustments at Work"}, ehcp:{href:"/blog/how-to-request-ehcp-assessment",title:"How to Request an EHC Needs Assessment"}, "access-to-work":{href:"/blog/access-to-work-adhd-autism-without-diagnosis",title:"Access to Work Without a Diagnosis"}, followup:{href:"/blog/what-to-do-if-school-says-no",title:"What to Do If School Says No"}, "evidence-diary":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "meeting-script":{href:"/blog/what-to-ask-at-a-senco-meeting",title:"What to Ask at a SENCO Meeting"}, "assessment-prep":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "developmental-timeline":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "documents-checklist":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"} };
-const SAMPLES = {
- workplace: "Subject: Request for reasonable adjustments at work\n\nDear [manager],\n\nI am writing to ask for reasonable adjustments at work while I wait for an ADHD or autism assessment.\n\nDifficulties I face:\n- Noise and interruptions make it hard to concentrate.\n- Verbal instructions are hard to remember.\n- Changes of routine cause anxiety.\n\nAdjustments that would help:\n- Written instructions in plain words.\n- A quieter workspace or noise-cancelling headphones.\n- Advance notice of changes where possible.\n\nUnder the Equality Act 2010, employers have a duty to make reasonable adjustments.\n\nPlease let me know what can be put in place and when we will review it.\n\nThank you for your time.\nKind regards,\n[Your name]",
- ehcp: "Subject: Request for an EHC needs assessment\n\nDear local authority,\n\nI am requesting an EHC needs assessment for my child.\n\nUnder section 36 of the Children and Families Act 2014, I am requesting an EHC needs assessment. The legal test is whether (1) my child has or may have special educational needs, and (2) it may be necessary for special educational provision to be made for my child in accordance with an EHC plan.\n\nMy child needs:\n- Support to start and finish work.\n- Help with transitions and unstructured time.\n- A calm space when overwhelmed.\n\nThe school has already tried SEN support, as listed in the attached notes.\n\nPlease confirm your decision within 6 weeks.\n\nThank you.\nKind regards,\n[Your name]",
- "access-to-work": "Access to Work wording\n\nBarriers at work:\n- Noise and interruptions.\n- Unclear verbal instructions.\n- Changes of routine.\n\nEffect:\n- Tasks take longer and mistakes increase.\n- Meetings are hard to follow.\n\nSupport that would help:\n- Written instructions in plain words.\n- Quieter workspace.\n- Regular check-ins to confirm priorities.\n\nReady to copy into your application.",
- followup: "Subject: Follow-up to my letter of [date]\n\nDear [name],\n\nI am following up on my letter of [date]. I asked for support based on need while assessment is pending.\n\nUnder the SEND Code of Practice and the Children and Families Act 2014, SEN support should be provided based on need, not a diagnosis.\n\nPlease reply in writing with:\n- What support will be tried.\n- Who is responsible.\n- The review date.\n\nThank you.\nKind regards,\n[Your name]",
- "evidence-diary": "Evidence Diary\n\nWhen: 12 November\nWhere: Maths class\nWhat happened: Noise caused a headache\nWhat it affected: Work left incomplete\nWhat helped: Ear defenders helped in 10 minutes\n\nColumns: When, Where, What happened, What it affected, What helped.\n\nAdult example: When: Monday 9am, Where: open plan office, What happened: noise and interruptions, What it affected: report unfinished for 2 hours, What helped: headphones and written instructions. Teaching example only. Add your own dated entries in the same five columns.",
- "meeting-script": "School Meeting Script\n\nMy three biggest concerns:\n1. [Concern with dated example]\n2. [Concern with dated example]\n3. [Concern with dated example]\n\nQuestions to ask:\n- What are you seeing in class, break and lunch?\n- What support will be tried, by whom, from when?\n- When will we review it?\n\nIf school says wait:\nWhile we wait for assessment, can we agree what support will be tried now based on the needs we can already see, and when we will review whether it is helping?",
- "assessment-prep": "Assessment Prep Checklist\n\n☐ Referral letter\n☐ School or work reports\n☐ Evidence diary pages\n☐ Developmental timeline\n☐ List of current support\n☐ Three biggest concerns with dated examples\n☐ Questions you want answered\n☐ Appointment details and travel plan\n☐ List of medicines and health notes\n☐ Questions for the clinician\n☐ Notebook for notes on the day",
- "developmental-timeline": "Developmental Timeline\n\nPregnancy and birth:\n[Write short dated notes]\n\nFirst words:\n[When first words and sentences came]\n\nEarly milestones:\n[Speech, play, sleep, eating]\n\nRoutines:\n[Sleep, eating, transitions]\n\nFriendships:\n[Play, friends, social situations]\n\nNursery and school:\n[Changes, support tried, what helped]\n\nNow:\n[Current difficulties and what helps]",
- "documents-checklist": "Documents Checklist
-
-School documents:
-☐ Reports  Where kept: ____
-☐ Support plan  Where kept: ____
-
-Medical and referral:
-☐ Referral letter  Where kept: ____
-☐ Assessment letters  Where kept: ____
-
-Evidence:
-☐ Evidence diary  Where kept: ____
-
-Meetings:
-☐ Meeting notes  Where kept: ____
-☐ Relevant emails  Where kept: ____
-
-Bring copies, keep originals safe."
-};
 export default function PackPage() {
  const base = siteUrl();
  const breadcrumbSchema = {
@@ -177,19 +147,65 @@ export default function PackPage() {
  assessment-only. Free. No sign-up needed.
  </p>
 
+ <div className="ws-card" style={{ marginTop: "1.5rem" }}>
+ <p className="ws-h2" style={{ marginTop: 0 }}>
+ Free
+ </p>
+ <p>Free. No sign-up needed. Download or copy your letter before you close the tab.</p>
+ <p style={{ marginTop: "1rem" }}>
+ <Link href="/letter-generator?letter=school#letter-tool" className="ws-btn ws-btn-primary">
+ Start with my free School SENCO Letter
+ </Link>
+ </p>
+ </div>
  </section>
 
  <section className="ws-section" style={{ paddingTop: 0 }} aria-label="What is inside">
  <p className="ws-eyebrow">What is inside</p>
  <h2 className="ws-h2 mt-3">What is inside the pack: nine pieces</h2>
  <p>
- The School SENCO Letter is free for everyone and is not counted in
+ The School SENCO Letter below is free for everyone and is not counted in
  the nine pieces. The Support Pack contains the nine pieces numbered 1 to 9
  below, each listed separately, and every piece is free. School
  and EHCP pieces cover England; workplace pieces
  cover England, Scotland and Wales.
  </p>
- <PackGrid items={DISPLAY_ITEMS.filter((item) => item.id !== "school").map((item, i) => ({ id: item.id, title: item.title, number: i + 1, who: WHO_FOR[item.id], format: FORMAT[item.id], teasers: item.teasers, href: TOOL_LINKS[item.id], when: "While you wait for assessment and need support now.", guide: GUIDES[item.id], sample: SAMPLES[item.id] || item.teasers.join(" ") }))} />
+ <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
+ {DISPLAY_ITEMS.map((item) => {
+ const pieceNumber = item.id !== "school" ? ++pieceIndex : null;
+ return (
+ <article key={item.id} className="ws-card">
+ <div className="flex items-start justify-between gap-3">
+ <h3 className="ws-h3 min-w-0">{item.title}</h3>
+ {item.id === "school" ? (
+ <span className="ws-badge ws-badge-free">FREE</span>
+ ) : (
+ <span className="ws-badge ws-badge-pack">
+ Piece {pieceNumber} of {pieceCount} · Free
+ </span>
+ )}
+ </div>
+ <p>
+ <strong>{WHO_FOR[item.id]}</strong>
+ </p>
+ <p>{FORMAT[item.id]}</p>
+ <ul className="ws-tick-list">
+ {item.teasers.map((t) => (
+ <li key={t} className="ws-tick">
+ <Tick />
+ <span>{t}</span>
+ </li>
+ ))}
+ </ul>
+ <p style={{ marginTop: "1rem" }}>
+ <Link href={TOOL_LINKS[item.id]} className="ws-btn ws-btn-primary">
+ {item.id === "school" ? "Get this letter free" : "Use this piece free"}
+ </Link>
+ </p>
+ </article>
+ );
+ })}
+ </div>
  </section>
 
  <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Evidence Pack Builder">
@@ -246,14 +262,14 @@ export default function PackPage() {
  </p>
  <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
  <article className="ws-card">
- <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}><img src="/icons/send.svg" alt="" width="22" height="22" style={{verticalAlign:"-4px",marginRight:"8px"}} />Send it, and keep a copy</h3>
+ <h3>Send it, and keep a copy</h3>
  <p>
  Send the letter to the SENCO by email or printed, keep a copy for
  yourself, and write down the date you sent it.
  </p>
  </article>
  <article className="ws-card">
- <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}><img src="/icons/meeting.svg" alt="" width="22" height="22" style={{verticalAlign:"-4px",marginRight:"8px"}} />Get ready for the meeting</h3>
+ <h3>Get ready for the meeting</h3>
  <p>
  The school will often ask for a meeting. Write down the 2 or 3 changes
  that would help most, and start short, dated notes of what happens and
@@ -262,7 +278,7 @@ export default function PackPage() {
  </p>
  </article>
  <article className="ws-card">
- <h3 style={{ color: "#0C2D4D", fontWeight: 800, fontSize: "1.15rem", marginBottom: "0.5rem" }}><img src="/icons/followup.svg" alt="" width="22" height="22" style={{verticalAlign:"-4px",marginRight:"8px"}} />If you have not heard back</h3>
+ <h3>If you have not heard back</h3>
  <p>
  Send a short follow-up, ask for the reasons for the decision in writing,
  and ask for the next step. The Follow-up Letter in the
