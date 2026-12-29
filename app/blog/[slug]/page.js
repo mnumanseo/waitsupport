@@ -152,7 +152,7 @@ export default async function BlogPostPage({ params }) {
  const banner = BANNERS[post.slug] || BANNERS["sen-support-without-diagnosis"];
  const dbPage = await getPageBySlug(post.slug).catch(() => null);
  const dbBody = dbPage?.sections?.flatMap((section) => section.variables || []).find((v) => v.name === "blog_content")?.value_html;
- const { html: guideHtml, toc } = addHeadingIds(dbBody || post.bodyHtml);
+ const { html: guideHtml, toc } = addHeadingIds(post.slug === "what-to-do-if-school-says-no" ? post.bodyHtml : (dbBody || post.bodyHtml));
  const bodySegments = splitGuideBody(guideHtml);
  const base = siteUrl();
  const faqSection = guideHtml.split(/<h2[^>]*>Frequently asked questions<\/h2>/i)[1] || "";
