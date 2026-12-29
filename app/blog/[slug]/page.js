@@ -20,6 +20,7 @@ export const dynamic = "force-dynamic";
 // lead to the SENCO Letter (spec); a secondary in-article link
 // points readers who already sent a letter to the Follow-up Letter.
 const BANNERS = {
+ "what-to-ask-at-a-senco-meeting": { heading: "Prepare your words before the meeting", line: "Build a School Meeting Script with your concerns, your questions and the exact sentences you want to say. Free. No sign-up needed.", buttonText: "Build my meeting script", href: "/evidence-pack-builder#school-meeting-script" },
  "sen-support-without-diagnosis": {
  heading: "Turn this into a letter to your child's school",
  line: "Tick what applies to your child, edit the wording, and download a ready-to-send SENCO Letter. Free. No sign-up needed.",
@@ -58,6 +59,11 @@ const BANNERS = {
  },
 };
 
+const BANNER_SETS = { "what-to-ask-at-a-senco-meeting": [
+ { heading: "Prepare your words before the meeting", line: "Build a School Meeting Script with your concerns, your questions and the exact sentences you want to say. Free. No sign-up needed.", buttonText: "Build my meeting script", href: "/evidence-pack-builder#school-meeting-script" },
+ { heading: "Turn your questions into a meeting script", line: "Put your concerns, examples and questions in order before you go in, then take the script with you. Free. No sign-up needed.", buttonText: "Build my meeting script", href: "/evidence-pack-builder#school-meeting-script" },
+ { heading: "Go in with your words ready", line: "Build your School Meeting Script now, with your concerns, your questions and what to say if school says wait. Free. No sign-up needed.", buttonText: "Build my meeting script", href: "/evidence-pack-builder#school-meeting-script" },
+] };
 const CTA_MARKER = "<!--ws-cta-banner-->";
 
 function headingText(html) {
@@ -122,6 +128,7 @@ export default async function BlogPostPage({ params }) {
  const author = displayAuthor(authorFromPage(await getPageBySlug("author").catch(() => null)), params.slug);
  // Every letter and tool is free.
  const CTA = {
+ "what-to-ask-at-a-senco-meeting": { text: "The School Meeting Script is free. Build your concerns, questions and exact sentences before the meeting.", href: "/evidence-pack-builder#school-meeting-script", label: "Build my meeting script" },
  "sen-support-without-diagnosis": { text: "The School SENCO Letter is free. Tick what applies to your child, edit the wording, and download it.", href: "/letter-generator?letter=school#letter-tool", label: "Build my SENCO Letter" },
  "how-to-request-ehcp-assessment": { text: "The EHCP Section 36 Request Letter is free. Tick what applies to your child and build your EHCP Section 36 Request Letter online, ready to edit and download.", href: "/letter-generator?letter=ehcp#letter-tool", label: "Build my EHCP Section 36 Request Letter" },
  "workplace-reasonable-adjustments": { text: "The Workplace Reasonable Adjustments Letter is free. Tick the difficulties that apply and download your letter.", href: "/letter-generator?letter=workplace#letter-tool", label: "Build my workplace letter" },
@@ -133,6 +140,7 @@ export default async function BlogPostPage({ params }) {
  // Sidebar card follows the guide's audience: the workplace guide
  // points to the workplace letter, never the school SENCO Letter.
  const SIDEBAR = {
+ "what-to-ask-at-a-senco-meeting": { heading: "Prepare your words", text: "Build a School Meeting Script with your concerns and questions. Free.", href: "/evidence-pack-builder#school-meeting-script", label: "Build my meeting script" },
  "sen-support-without-diagnosis": { heading: "Start with your letter", text: "Ask the school for SEN support based on need while assessment is still pending. Free.", href: "/letter-generator?letter=school#letter-tool", label: "Build my SENCO Letter" },
  "how-to-request-ehcp-assessment": { heading: "Request an assessment", text: "Build your EHCP Section 36 Request Letter online. Free.", href: "/letter-generator?letter=ehcp#letter-tool", label: "Build my EHCP Section 36 Request Letter" },
  "workplace-reasonable-adjustments": { heading: "Ask for adjustments", text: "Build your Workplace Reasonable Adjustments Letter online. Free.", href: "/letter-generator?letter=workplace#letter-tool", label: "Build my workplace letter" },
@@ -217,7 +225,7 @@ export default async function BlogPostPage({ params }) {
  </details>
  )}
  {index < bodySegments.length - 1 && (
- <BlogCtaBanner {...banner} />
+ <BlogCtaBanner {...(BANNER_SETS[post.slug]?.[index] || banner)} />
  )}
  </Fragment>
  ))}
