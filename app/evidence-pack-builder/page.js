@@ -43,6 +43,10 @@ export default function EvidencePackBuilderPage() {
  const [documentsChecked, setDocumentsChecked] = useState({});
  const [assessmentChecked, setAssessmentChecked] = useState({});
  const [atwAnswers, setAtwAnswers] = useState({});
+ const [documentsWhere, setDocumentsWhere] = useState({});
+ const [assessmentConcerns, setAssessmentConcerns] = useState("");
+ const [assessmentQuestions, setAssessmentQuestions] = useState("");
+ const [appointmentDetails, setAppointmentDetails] = useState("");
 
  const hints = DIARY_HINTS[diaryContext] || DIARY_HINTS.school;
 
@@ -157,7 +161,7 @@ export default function EvidencePackBuilderPage() {
  });
  parts.push("", "Documents Checklist");
  DOCUMENTS_CHECKLIST.forEach((d) => {
- parts.push("- [" + (documentsChecked[d.label] ? "x" : " ") + "] " + d.label);
+ parts.push("- [" + (documentsChecked[d.label] ? "x" : " ") + "] " + d.label + "  Where kept: " + ((documentsWhere[d.label] || "").trim() || "-"));
  });
  parts.push("", MEETING_SCRIPT.title, MEETING_SCRIPT.intro, "", "Before the meeting:");
  MEETING_SCRIPT.before.forEach((b) => parts.push("- " + b));
@@ -529,6 +533,7 @@ export default function EvidencePackBuilderPage() {
  <strong>{documentsDone} of {DOCUMENTS_CHECKLIST.length}</strong> documents gathered
  </p>
  {checklist(DOCUMENTS_CHECKLIST, documentsChecked, setDocumentsChecked)}
+ <div style={{ display: "grid", gap: "0.75rem", marginTop: "1rem" }}>{DOCUMENTS_CHECKLIST.map((d) => (<div key={d.label}><label className="ws-label" htmlFor={`where-${d.label}`}>{d.label}: where kept</label><input id={`where-${d.label}`} className="ws-input" value={documentsWhere[d.label] || ""} onChange={(e) => setDocumentsWhere((prev) => ({ ...prev, [d.label]: e.target.value }))} placeholder="For example: blue folder at home" /></div>))}</div>
  </section>
 
  {/* (d) School Meeting Script */}
@@ -623,6 +628,7 @@ export default function EvidencePackBuilderPage() {
  <strong>{assessmentDone} of {ASSESSMENT_CHECKLIST.items.length}</strong> items ready
  </p>
  {checklist(ASSESSMENT_CHECKLIST.items, assessmentChecked, setAssessmentChecked)}
+ <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}><div><label className="ws-label" htmlFor="assessment-concerns">My three biggest concerns</label><textarea id="assessment-concerns" className="ws-input" rows={4} value={assessmentConcerns} onChange={(e) => setAssessmentConcerns(e.target.value)} placeholder="Write your three biggest concerns with dated examples." /></div><div><label className="ws-label" htmlFor="assessment-questions">Questions to ask</label><textarea id="assessment-questions" className="ws-input" rows={4} value={assessmentQuestions} onChange={(e) => setAssessmentQuestions(e.target.value)} placeholder="Write the questions you want answered." /></div><div><label className="ws-label" htmlFor="appointment-details">Appointment details</label><textarea id="appointment-details" className="ws-input" rows={3} value={appointmentDetails} onChange={(e) => setAppointmentDetails(e.target.value)} placeholder="Date, time, place and travel plan." /></div></div>
  </section>
 
  {/* (f) Access to Work Builder */}
