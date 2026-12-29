@@ -37,7 +37,7 @@ export default function PackGrid({ items }) {
  {piece.guide && <p className="mt-4">Related guide: <Link href={piece.guide.href} className="font-semibold text-[#0b7a70] underline">{piece.guide.title}</Link></p>}
  <div className="mt-5 rounded-xl border border-[#EDE6DA] bg-[#FAF7F2] p-4">
  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Sample page, teaching example</p>
- <p className="mt-2 font-serif leading-relaxed">{piece.sample}</p>
+ <div className="mt-2 max-h-[420px] overflow-y-auto whitespace-pre-line font-serif leading-relaxed">{piece.sample}</div>
  </div>
  <div className="sticky bottom-0 mt-5 flex flex-wrap gap-2 bg-white py-3">
  <Link href={piece.href} className="ws-btn ws-btn-primary">Use this piece free</Link>
