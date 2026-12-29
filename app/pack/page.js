@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PackGrid from "../../components/PackGrid";
 import { PACK_ITEMS } from "../../lib/brand";
 import { webApp } from "../../lib/schema";
 import { siteUrl } from "../../lib/site-url";
@@ -170,42 +171,7 @@ export default function PackPage() {
  and EHCP pieces cover England; workplace pieces
  cover England, Scotland and Wales.
  </p>
- <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
- {DISPLAY_ITEMS.map((item) => {
- const pieceNumber = item.id !== "school" ? ++pieceIndex : null;
- return (
- <article key={item.id} className="ws-card">
- <div className="flex items-start justify-between gap-3">
- <h3 className="ws-h3 min-w-0">{item.title}</h3>
- {item.id === "school" ? (
- <span className="ws-badge ws-badge-free">FREE</span>
- ) : (
- <span className="ws-badge ws-badge-pack">
- Piece {pieceNumber} of {pieceCount} · Free
- </span>
- )}
- </div>
- <p>
- <strong>{WHO_FOR[item.id]}</strong>
- </p>
- <p>{FORMAT[item.id]}</p>
- <ul className="ws-tick-list">
- {item.teasers.map((t) => (
- <li key={t} className="ws-tick">
- <Tick />
- <span>{t}</span>
- </li>
- ))}
- </ul>
- <p style={{ marginTop: "1rem" }}>
- <Link href={TOOL_LINKS[item.id]} className="ws-btn ws-btn-primary">
- {item.id === "school" ? "Get this letter free" : "Use this piece free"}
- </Link>
- </p>
- </article>
- );
- })}
- </div>
+ <PackGrid items={DISPLAY_ITEMS.filter((item) => item.id !== "school").map((item, i) => ({ id: item.id, title: item.title, number: i + 1, who: WHO_FOR[item.id], format: FORMAT[item.id], teasers: item.teasers, href: TOOL_LINKS[item.id], sample: item.teasers.join(" ") }))} />
  </section>
 
  <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Evidence Pack Builder">
