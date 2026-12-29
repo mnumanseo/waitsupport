@@ -121,6 +121,18 @@ function Tick() {
  );
 }
 
+const GUIDES = { workplace:{href:"/blog/workplace-reasonable-adjustments",title:"Reasonable Adjustments at Work"}, ehcp:{href:"/blog/how-to-request-ehcp-assessment",title:"How to Request an EHC Needs Assessment"}, "access-to-work":{href:"/blog/access-to-work-adhd-autism-without-diagnosis",title:"Access to Work Without a Diagnosis"}, followup:{href:"/blog/what-to-do-if-school-says-no",title:"What to Do If School Says No"}, "evidence-diary":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "meeting-script":{href:"/blog/what-to-ask-at-a-senco-meeting",title:"What to Ask at a SENCO Meeting"} };
+const SAMPLES = {
+ workplace: "Dear [manager], I am writing to ask for reasonable adjustments at work while I wait for an ADHD or autism assessment. The difficulties I face are listed below, with the adjustments that would help. Under the Equality Act 2010, employers have a duty to make reasonable adjustments. Please let me know what can be put in place and when we will review it.",
+ ehcp: "Dear local authority, I am requesting an EHC needs assessment for my child. Under section 36 of the Children and Families Act 2014, I am requesting an EHC needs assessment. The legal test is whether (1) my child has or may have special educational needs, and (2) it may be necessary for special educational provision to be made for my child in accordance with an EHC plan. The school has already tried the support listed below.",
+ "access-to-work": "Barriers at work: noise, unclear instructions and changes of routine make it hard to start and finish tasks. Support that would help: written instructions, a quieter workspace and regular check-ins. This wording is ready to copy into your Access to Work application.",
+ followup: "Dear [name], I am following up on my letter of [date]. I asked for support based on need while assessment is pending. Please reply in writing with what support will be tried and the review date.",
+ "evidence-diary": "When: 12 November, maths class. Where: classroom. What happened: noise caused a headache and work was left incomplete. What it affected: finishing classwork. What helped: ear defenders helped within 10 minutes. Teaching example only.",
+ "meeting-script": "My three biggest concerns are listed below, each with a dated example. While we wait for assessment, can we agree what support will be tried now based on the needs we can already see, and when we will review whether it is helping?",
+ "assessment-prep": "Take with you: referral letter, school or work reports, evidence diary pages, developmental timeline, list of current support, and your three biggest concerns with dated examples. Note who you will see, where, and what to bring.",
+ "developmental-timeline": "Pregnancy and birth, early milestones, nursery, starting school, changes over time, current difficulties and what helps. Write short dated notes for each stage, in your own words.",
+ "documents-checklist": "Reports, referral letter, evidence diary, meeting notes, support plan, relevant emails and assessment letters. Tick each document you have and note where it is kept."
+};
 export default function PackPage() {
  const base = siteUrl();
  const breadcrumbSchema = {
@@ -148,30 +160,19 @@ export default function PackPage() {
  assessment-only. Free. No sign-up needed.
  </p>
 
- <div className="ws-card" style={{ marginTop: "1.5rem" }}>
- <p className="ws-h2" style={{ marginTop: 0 }}>
- Free
- </p>
- <p>Free. No sign-up needed. Download or copy your letter before you close the tab.</p>
- <p style={{ marginTop: "1rem" }}>
- <Link href="/letter-generator?letter=school#letter-tool" className="ws-btn ws-btn-primary">
- Start with my free School SENCO Letter
- </Link>
- </p>
- </div>
  </section>
 
  <section className="ws-section" style={{ paddingTop: 0 }} aria-label="What is inside">
  <p className="ws-eyebrow">What is inside</p>
  <h2 className="ws-h2 mt-3">What is inside the pack: nine pieces</h2>
  <p>
- The School SENCO Letter below is free for everyone and is not counted in
+ The School SENCO Letter is free for everyone and is not counted in
  the nine pieces. The Support Pack contains the nine pieces numbered 1 to 9
  below, each listed separately, and every piece is free. School
  and EHCP pieces cover England; workplace pieces
  cover England, Scotland and Wales.
  </p>
- <PackGrid items={DISPLAY_ITEMS.filter((item) => item.id !== "school").map((item, i) => ({ id: item.id, title: item.title, number: i + 1, who: WHO_FOR[item.id], format: FORMAT[item.id], teasers: item.teasers, href: TOOL_LINKS[item.id], sample: item.teasers.join(" ") }))} />
+ <PackGrid items={DISPLAY_ITEMS.filter((item) => item.id !== "school").map((item, i) => ({ id: item.id, title: item.title, number: i + 1, who: WHO_FOR[item.id], format: FORMAT[item.id], teasers: item.teasers, href: TOOL_LINKS[item.id], when: "While you wait for assessment and need support now.", guide: GUIDES[item.id], sample: SAMPLES[item.id] || item.teasers.join(" ") }))} />
  </section>
 
  <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Evidence Pack Builder">

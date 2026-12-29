@@ -563,7 +563,7 @@ export default function HomePage() {
  </span>
  <span className="ws-h3 mt-2">{post.title}</span>
  <span className="ws-muted mt-2">{post.excerpt}</span>
- <span className="mt-3 text-sm text-slate-500">Last reviewed 20 December 2026</span>
+ <span className="mt-3 text-sm text-slate-500">Last reviewed {new Date((post.updated||post.date)+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</span>
  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-[#0b7a70]">
  Read this guide
  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

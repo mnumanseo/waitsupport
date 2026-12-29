@@ -25,14 +25,16 @@ export default function PackGrid({ items }) {
  <div className="mx-auto max-w-2xl rounded-2xl bg-white p-5 sm:p-8">
  <div className="flex items-start justify-between gap-3">
  <p className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">Piece {piece.number} of 9</p>
- <button type="button" onClick={() => setOpen(null)} className="ws-btn ws-btn-navy px-3 py-1" aria-label="Close preview">Close</button>
+ <span className="flex gap-2"><button type="button" onClick={() => setOpen(null)} className="ws-btn ws-btn-navy px-3 py-1">Pack grid</button><button type="button" onClick={() => setOpen(null)} className="ws-btn ws-btn-navy px-3 py-1" aria-label="Close preview">×</button></span>
  </div>
  <img src="/favicon.svg" alt="" className="mt-3 h-11 w-11" />
  <h3 className="ws-h3 mt-2">{piece.title}</h3>
- <p><strong>{piece.who}</strong></p>
+ <p><strong>Who it is for:</strong> {piece.who}</p><p><strong>When to use it:</strong> {piece.when}</p>
  <p>{piece.format}</p>
  <h4 className="mt-4 font-bold text-[#0C2D4D]">What is inside</h4>
  <ul className="ws-tick-list">{piece.teasers.map((t) => <li key={t} className="ws-tick"><span>{t}</span></li>)}</ul>
+ <h4 className="mt-4 font-bold text-[#0C2D4D]">How to use it</h4><ol className="list-decimal pl-5"><li>Open the piece and tick or fill in what applies.</li><li>Edit the wording in your own words.</li><li>Copy, download or print it before you close the tab.</li></ol>
+ {piece.guide && <p className="mt-4">Related guide: <Link href={piece.guide.href} className="font-semibold text-[#0b7a70] underline">{piece.guide.title}</Link></p>}
  <div className="mt-5 rounded-xl border border-[#EDE6DA] bg-[#FAF7F2] p-4">
  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Sample page, teaching example</p>
  <p className="mt-2 font-serif leading-relaxed">{piece.sample}</p>
