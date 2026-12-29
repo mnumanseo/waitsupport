@@ -74,19 +74,19 @@ const DISPLAY_ITEMS = PACK_ITEMS.flatMap((rawItem) => {
  id: "assessment-prep",
  title: "Assessment Prep Checklist",
  free: true,
- teasers: ["A checklist of what to take to an assessment."],
+ teasers: ["A checklist of what to take to an assessment.","Your three biggest concerns with dated examples.","Questions you want answered on the day."],
  },
  {
  id: "developmental-timeline",
  title: "Developmental Timeline",
  free: true,
- teasers: ["Timeline prompts from pregnancy and birth through nursery and school."],
+ teasers: ["Timeline prompts from pregnancy and birth through nursery and school.","Early milestones and changes over time.","Current difficulties and what helps."],
  },
  {
  id: "documents-checklist",
  title: "Documents Checklist",
  free: true,
- teasers: ["A documents checklist: reports, referral letter, diary and meeting notes."],
+ teasers: ["A documents checklist: reports, referral letter, diary and meeting notes.","Tick each document you have.","Note where each document is kept."],
  },
  ];
 });
@@ -121,7 +121,7 @@ function Tick() {
  );
 }
 
-const GUIDES = { workplace:{href:"/blog/workplace-reasonable-adjustments",title:"Reasonable Adjustments at Work"}, ehcp:{href:"/blog/how-to-request-ehcp-assessment",title:"How to Request an EHC Needs Assessment"}, "access-to-work":{href:"/blog/access-to-work-adhd-autism-without-diagnosis",title:"Access to Work Without a Diagnosis"}, followup:{href:"/blog/what-to-do-if-school-says-no",title:"What to Do If School Says No"}, "evidence-diary":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "meeting-script":{href:"/blog/what-to-ask-at-a-senco-meeting",title:"What to Ask at a SENCO Meeting"} };
+const GUIDES = { workplace:{href:"/blog/workplace-reasonable-adjustments",title:"Reasonable Adjustments at Work"}, ehcp:{href:"/blog/how-to-request-ehcp-assessment",title:"How to Request an EHC Needs Assessment"}, "access-to-work":{href:"/blog/access-to-work-adhd-autism-without-diagnosis",title:"Access to Work Without a Diagnosis"}, followup:{href:"/blog/what-to-do-if-school-says-no",title:"What to Do If School Says No"}, "evidence-diary":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "meeting-script":{href:"/blog/what-to-ask-at-a-senco-meeting",title:"What to Ask at a SENCO Meeting"}, "assessment-prep":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "developmental-timeline":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"}, "documents-checklist":{href:"/blog/how-to-keep-an-evidence-diary",title:"How to Keep an Evidence Diary"} };
 const SAMPLES = {
  workplace: "Dear [manager], I am writing to ask for reasonable adjustments at work while I wait for an ADHD or autism assessment. The difficulties I face are listed below, with the adjustments that would help. Under the Equality Act 2010, employers have a duty to make reasonable adjustments. Please let me know what can be put in place and when we will review it.",
  ehcp: "Dear local authority, I am requesting an EHC needs assessment for my child. Under section 36 of the Children and Families Act 2014, I am requesting an EHC needs assessment. The legal test is whether (1) my child has or may have special educational needs, and (2) it may be necessary for special educational provision to be made for my child in accordance with an EHC plan. The school has already tried the support listed below.",
@@ -129,9 +129,9 @@ const SAMPLES = {
  followup: "Dear [name], I am following up on my letter of [date]. I asked for support based on need while assessment is pending. Please reply in writing with what support will be tried and the review date.",
  "evidence-diary": "When: 12 November, maths class. Where: classroom. What happened: noise caused a headache and work was left incomplete. What it affected: finishing classwork. What helped: ear defenders helped within 10 minutes. Teaching example only.",
  "meeting-script": "My three biggest concerns are listed below, each with a dated example. While we wait for assessment, can we agree what support will be tried now based on the needs we can already see, and when we will review whether it is helping?",
- "assessment-prep": "Take with you: referral letter, school or work reports, evidence diary pages, developmental timeline, list of current support, and your three biggest concerns with dated examples. Note who you will see, where, and what to bring.",
- "developmental-timeline": "Pregnancy and birth, early milestones, nursery, starting school, changes over time, current difficulties and what helps. Write short dated notes for each stage, in your own words.",
- "documents-checklist": "Reports, referral letter, evidence diary, meeting notes, support plan, relevant emails and assessment letters. Tick each document you have and note where it is kept."
+ "assessment-prep": "Take with you: referral letter, school or work reports, evidence diary pages, developmental timeline, list of current support, and your three biggest concerns with dated examples. Note who you will see, where, and what to bring. Write your three biggest concerns with one dated example each. List current support and what helps. Add questions you want answered, and leave space for notes during the appointment.",
+ "developmental-timeline": "Pregnancy and birth, early milestones, nursery, starting school, changes over time, current difficulties and what helps. Write short dated notes for each stage, in your own words. Add sleep, eating, play, friendships, school changes and support already tried. Keep it factual and brief, with dates where you have them.",
+ "documents-checklist": "Reports, referral letter, evidence diary, meeting notes, support plan, relevant emails and assessment letters. Tick each document you have and note where it is kept. Include school reports, referral and appointment letters, diary pages, meeting notes, support plans and relevant emails. Bring copies and keep originals safe."
 };
 export default function PackPage() {
  const base = siteUrl();
