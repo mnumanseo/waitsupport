@@ -192,8 +192,7 @@ export default function PackPage() {
  <h3 className="ws-h3">Evidence Diary</h3>
  <p>
  A blank diary template you fill in yourself. Five columns: When, Where,
- What happened, What it affected, What helped. One labelled teaching
- example shows the format: nothing is pre-filled.
+ What happened, What it affected, What helped. Labelled teaching examples show the format: nothing is pre-filled in your diary.
  </p>
  </article>
  <article className="ws-card">
