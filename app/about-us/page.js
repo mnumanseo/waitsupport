@@ -2,11 +2,11 @@ import Link from "next/link";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
- openGraph: { title: "About WaitSupport | ADHD and Autism Support Letters", description: "WaitSupport makes free, needs-led letters and tools for people waiting for ADHD and autism assessment, so support at school and work can start now.", url: "https://waitsupport.co.uk/about-us", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "About WaitSupport | ADHD and Autism Support Letters", description: "WaitSupport makes free, needs-led letters and tools for people waiting for ADHD and autism assessment, so support at school and work can start now.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ openGraph: { title: "WaitSupport: Letters While Waiting for Assessments", description: "WaitSupport makes free SENCO, EHCP, workplace and Access to Work letters for people waiting for ADHD or autism assessment, based on need, not diagnosis.", url: "https://waitsupport.co.uk/about-us", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "WaitSupport: Letters While Waiting for Assessments", description: "WaitSupport makes free SENCO, EHCP, workplace and Access to Work letters for people waiting for ADHD or autism assessment, based on need, not diagnosis.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/about-us" },
- title: "About WaitSupport | ADHD and Autism Support Letters",
- description: "WaitSupport makes free, needs-led letters and tools for people waiting for ADHD and autism assessment, so support at school and work can start now.",
+ title: "WaitSupport: Letters While Waiting for Assessments",
+ description: "WaitSupport makes free SENCO, EHCP, workplace and Access to Work letters for people waiting for ADHD or autism assessment, based on need, not diagnosis.",
 };
 
 export default function AboutUsPage() {

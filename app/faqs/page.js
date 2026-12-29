@@ -4,11 +4,11 @@ import { faqSchema } from "../../lib/schema";
 import { siteUrl } from "../../lib/site-url";
 
 export const metadata = {
- openGraph: { title: "ADHD and Autism Support FAQs While You Wait | WaitSupport", description: "Answers about free ADHD and autism support letters, SENCO and EHCP requests, workplace adjustments and what to do while you wait for assessment.", url: "https://waitsupport.co.uk/faqs", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "ADHD and Autism Support FAQs While You Wait | WaitSupport", description: "Answers about free ADHD and autism support letters, SENCO and EHCP requests, workplace adjustments and what to do while you wait for assessment.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ openGraph: { title: "SENCO, EHCP and Workplace Support FAQs | WaitSupport", description: "Answers on SENCO letters, EHCP requests, workplace adjustments, Access to Work and support while waiting for ADHD or autism assessment in the UK.", url: "https://waitsupport.co.uk/faqs", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "SENCO, EHCP and Workplace Support FAQs | WaitSupport", description: "Answers on SENCO letters, EHCP requests, workplace adjustments, Access to Work and support while waiting for ADHD or autism assessment in the UK.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/faqs" },
- title: "ADHD and Autism Support FAQs While You Wait | WaitSupport",
- description: "Answers about free ADHD and autism support letters, SENCO and EHCP requests, workplace adjustments and what to do while you wait for assessment.",
+ title: "SENCO, EHCP and Workplace Support FAQs | WaitSupport",
+ description: "Answers on SENCO letters, EHCP requests, workplace adjustments, Access to Work and support while waiting for ADHD or autism assessment in the UK.",
 };
 
 const FAQS = [

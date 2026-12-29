@@ -1,9 +1,9 @@
 export const metadata = {
- openGraph: { title: "Cookie Policy | WaitSupport Letters, Tools and Guides", description: "Which cookies WaitSupport uses on its letters, tools and guides, why the admin sign-in cookie is separate, and what happens if analytics is added.", url: "https://waitsupport.co.uk/cookie-policy", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Cookie Policy | WaitSupport Letters, Tools and Guides", description: "Which cookies WaitSupport uses on its letters, tools and guides, why the admin sign-in cookie is separate, and what happens if analytics is added.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ openGraph: { title: "Cookie Policy: Letters, Tools, Guides and Analytics", description: "Which cookies WaitSupport uses across its letters, tools and guides, what the admin sign-in cookie does, and how analytics cookies are explained.", url: "https://waitsupport.co.uk/cookie-policy", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Cookie Policy: Letters, Tools, Guides and Analytics", description: "Which cookies WaitSupport uses across its letters, tools and guides, what the admin sign-in cookie does, and how analytics cookies are explained.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/cookie-policy" },
- title: "Cookie Policy | WaitSupport Letters, Tools and Guides",
- description: "Which cookies WaitSupport uses on its letters, tools and guides, why the admin sign-in cookie is separate, and what happens if analytics is added.",
+ title: "Cookie Policy: Letters, Tools, Guides and Analytics",
+ description: "Which cookies WaitSupport uses across its letters, tools and guides, what the admin sign-in cookie does, and how analytics cookies are explained.",
 };
 
 export default function CookiePolicyPage() {

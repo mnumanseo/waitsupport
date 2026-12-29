@@ -23,11 +23,11 @@ import {
 } from "../components/Icons";
 
 export const metadata = {
- openGraph: { title: "SENCO, EHCP and Workplace Support Letters | WaitSupport", description: "Free SENCO, EHCP, workplace adjustments and Access to Work letters for ADHD and autism while you wait for assessment. Build, edit, download. No sign-up.", url: "https://waitsupport.co.uk", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "SENCO, EHCP and Workplace Support Letters | WaitSupport", description: "Free SENCO, EHCP, workplace adjustments and Access to Work letters for ADHD and autism while you wait for assessment. Build, edit, download. No sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ openGraph: { title: "SENCO, EHCP and Workplace Support Letters | WaitSupport", description: "Support while waiting for an autism or ADHD assessment: free SENCO, EHCP, workplace and Access to Work letters. Build, edit and download, no sign-up.", url: "https://waitsupport.co.uk", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "SENCO, EHCP and Workplace Support Letters | WaitSupport", description: "Support while waiting for an autism or ADHD assessment: free SENCO, EHCP, workplace and Access to Work letters. Build, edit and download, no sign-up.", images: ["https://waitsupport.co.uk/og-image.png"] },
  alternates: { canonical: "/" },
  title: "SENCO, EHCP and Workplace Support Letters | WaitSupport",
- description: "Free SENCO, EHCP, workplace adjustments and Access to Work letters for ADHD and autism while you wait for assessment. Build, edit, download. No sign-up.",
+ description: "Support while waiting for an autism or ADHD assessment: free SENCO, EHCP, workplace and Access to Work letters. Build, edit and download, no sign-up.",
 };
 
 const LETTER_CARDS = [
@@ -563,7 +563,7 @@ export default function HomePage() {
  </span>
  <span className="ws-h3 mt-2">{post.title}</span>
  <span className="ws-muted mt-2">{post.excerpt}</span>
- <span className="mt-3 text-sm text-slate-500">Last reviewed 20 December 2026</span>
+ <span className="mt-3 text-sm text-slate-500">Last reviewed {new Date((post.updated||post.date)+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</span>
  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-[#0b7a70]">
  Read this guide
  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

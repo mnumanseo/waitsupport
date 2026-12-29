@@ -1,8 +1,8 @@
 export const metadata = {
- openGraph: { title: "Privacy Policy | WaitSupport Support Letters and Tools", description: "How WaitSupport handles your information: no sign-up, letters made in your browser, typed words not stored, and no analytics or tracking cookies.", url: "https://waitsupport.co.uk/privacy-policy", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Privacy Policy | WaitSupport Support Letters and Tools", description: "How WaitSupport handles your information: no sign-up, letters made in your browser, typed words not stored, and no analytics or tracking cookies.", images: ["https://waitsupport.co.uk/og-image.png"] },
- title: "Privacy Policy | WaitSupport Support Letters and Tools",
- description: "How WaitSupport handles your information: no sign-up, letters made in your browser, typed words not stored, and no analytics or tracking cookies.",
+ openGraph: { title: "Privacy Policy: Your Letter Words Stay in Your Browser", description: "How WaitSupport handles information from its free letters and tools, what stays in your browser, and how cookies and analytics are explained to you.", url: "https://waitsupport.co.uk/privacy-policy", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Privacy Policy: Your Letter Words Stay in Your Browser", description: "How WaitSupport handles information from its free letters and tools, what stays in your browser, and how cookies and analytics are explained to you.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ title: "Privacy Policy: Your Letter Words Stay in Your Browser",
+ description: "How WaitSupport handles information from its free letters and tools, what stays in your browser, and how cookies and analytics are explained to you.",
  alternates: { canonical: "/privacy-policy" },
 };
 

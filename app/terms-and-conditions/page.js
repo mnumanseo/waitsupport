@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 export const metadata = {
- openGraph: { title: "Terms and Conditions | WaitSupport Letters and Tools", description: "The terms for using WaitSupport free letters and tools, including what the templates can and cannot do and why you should check wording before sending.", url: "https://waitsupport.co.uk/terms-and-conditions", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
- twitter: { card: "summary_large_image", title: "Terms and Conditions | WaitSupport Letters and Tools", description: "The terms for using WaitSupport free letters and tools, including what the templates can and cannot do and why you should check wording before sending.", images: ["https://waitsupport.co.uk/og-image.png"] },
- title: "Terms and Conditions | WaitSupport Letters and Tools",
- description: "The terms for using WaitSupport free letters and tools, including what the templates can and cannot do and why you should check wording before sending.",
+ openGraph: { title: "Terms for Using Our Free SENCO and EHCP Letter Tools", description: "The terms for using WaitSupport free SENCO, EHCP, workplace and Access to Work letters and tools, and why you should check wording before you send it.", url: "https://waitsupport.co.uk/terms-and-conditions", siteName: "WaitSupport", locale: "en_GB", type: "website", images: [{ url: "https://waitsupport.co.uk/og-image.png", width: 1200, height: 630 }] },
+ twitter: { card: "summary_large_image", title: "Terms for Using Our Free SENCO and EHCP Letter Tools", description: "The terms for using WaitSupport free SENCO, EHCP, workplace and Access to Work letters and tools, and why you should check wording before you send it.", images: ["https://waitsupport.co.uk/og-image.png"] },
+ title: "Terms for Using Our Free SENCO and EHCP Letter Tools",
+ description: "The terms for using WaitSupport free SENCO, EHCP, workplace and Access to Work letters and tools, and why you should check wording before you send it.",
  alternates: { canonical: "/terms-and-conditions" },
 };
 
