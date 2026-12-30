@@ -89,8 +89,7 @@ export default function AboutUsPage() {
  <p>
  Our guides are written by the WaitSupport editorial team in plain English. We check
  the law and guidance against official and trusted sources, including GOV.UK, the SEND
- Code of Practice, Acas and Scope, and each guide shows its last reviewed date. The
- current guides were last reviewed on 20 December 2026.
+ Code of Practice, Acas and Scope, and each guide shows its own last reviewed date.
  </p>
  <p>
  When the law or guidance changes, we update the affected guides and letters and change

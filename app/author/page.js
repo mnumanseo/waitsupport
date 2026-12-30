@@ -50,8 +50,7 @@ export default async function AuthorPage() {
  <p>
  Our guides are written in plain English. We check the law and guidance against
  official and trusted sources, including GOV.UK, the SEND Code of Practice, Acas
- and Scope. Each guide shows its last reviewed date. The current guides were
- last reviewed on 20 December 2026.
+ and Scope. Each guide shows its own last reviewed date, and we update that date whenever we check the guide again.
  </p>
  <p>
  When the law or guidance changes, we update the affected guides and letters and
