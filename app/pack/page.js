@@ -74,7 +74,7 @@ const DISPLAY_ITEMS = PACK_ITEMS.flatMap((rawItem) => {
  id: "assessment-prep",
  title: "Assessment Prep Checklist",
  free: true,
- teasers: ["A checklist of what to take to an assessment.","Your three biggest concerns with dated examples.","Questions you want answered on the day."],
+ teasers: ["Inside: a tick list of what to take, space for your three biggest concerns, questions to ask, and your appointment details. The sample shows it filled in, with items ticked."],
  },
  {
  id: "developmental-timeline",
